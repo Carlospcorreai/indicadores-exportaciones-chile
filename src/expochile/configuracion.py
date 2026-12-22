@@ -13,6 +13,7 @@ CLAVES: dict[str, dict[str, type]] = {
         "ultimo_mes_anio_final": int,
         "anio_piloto": int,
         "anio_comparacion_piloto": int,
+        "anio_sensibilidad": int,
     },
     "exportaciones": {"tipos_operacion": list},
     "validacion": {"tolerancia_usd": float},
@@ -99,7 +100,7 @@ def _errores_de_valores(parametros: dict[str, Any]) -> list[str]:
         errores.append("periodo.anio_inicial es posterior a periodo.anio_final")
     if not 1 <= periodo["ultimo_mes_anio_final"] <= 12:
         errores.append("periodo.ultimo_mes_anio_final debe estar entre 1 y 12")
-    for clave in ("anio_piloto", "anio_comparacion_piloto"):
+    for clave in ("anio_piloto", "anio_comparacion_piloto", "anio_sensibilidad"):
         if serie and periodo[clave] not in serie:
             errores.append(f"periodo.{clave} está fuera de la serie")
 

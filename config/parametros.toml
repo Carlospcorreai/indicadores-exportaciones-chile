@@ -8,6 +8,8 @@ anio_final = 2026
 ultimo_mes_anio_final = 11
 anio_piloto = 2024
 anio_comparacion_piloto = 2023
+# Se compara con el año anterior para evaluar los ajustes tardíos del cobre.
+anio_sensibilidad = 2018
 
 [exportaciones]
 # Tipos de operación que Aduanas define como exportación.

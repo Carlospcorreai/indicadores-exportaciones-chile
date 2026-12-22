@@ -6,7 +6,7 @@ Proceso reproducible para descargar, limpiar y validar las operaciones de salida
 
 ## Estado
 
-Fase 1 terminada: descarga, manifiesto, columnas y tablas de referencia. Todavía no hay indicadores.
+Fase 2 terminada: piloto 2024 con limpieza, indicadores básicos, validación e índices de valor unitario contra 2023. Falta extender la serie a 2012–2026.
 
 ## Instalación
 
@@ -24,9 +24,10 @@ make test
 ```sh
 make descargar
 make referencias
+make piloto
 ```
 
-`make descargar` baja unos 117 MB desde el sitio de Aduanas y puede tardar cerca de ocho minutos la primera vez. Después solo descarga lo que cambió y conserva las versiones anteriores. `make referencias` convierte códigos, clasificadores, correlaciones y tablas oficiales a Parquet.
+`make descargar` baja unos 117 MB desde el sitio de Aduanas y puede tardar cerca de ocho minutos la primera vez. Después solo descarga lo que cambió y conserva las versiones anteriores. `make referencias` convierte códigos, clasificadores, correlaciones y tablas oficiales a Parquet. `make piloto` limpia los años necesarios y escribe los resultados en `data/indicadores/piloto/` y `docs/validacion.md`; tarda unos diez segundos.
 
 Los datos de Aduanas quedan en `data/`, fuera del repositorio. `manifest/descargas.csv` registra la URL, la fecha y el SHA-256 de cada archivo.
 
@@ -35,4 +36,6 @@ Los datos de Aduanas quedan en `data/`, fuera del repositorio. `manifest/descarg
 - [`PLAN.md`](PLAN.md): preguntas, datos, arquitectura, fases y validación.
 - [`METODOLOGIA_IVU.md`](METODOLOGIA_IVU.md): cálculo de los índices de valor unitario.
 - [`docs/hallazgos_fase1.md`](docs/hallazgos_fase1.md): qué contienen los archivos y sus limitaciones.
+- [`docs/piloto_2024.md`](docs/piloto_2024.md): resultados del piloto, sensibilidad y límites.
+- [`docs/validacion.md`](docs/validacion.md): contraste con las tablas oficiales.
 - [`config/parametros.toml`](config/parametros.toml): parámetros del proyecto.

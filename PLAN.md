@@ -78,9 +78,9 @@ Leí completos los 25 archivos anuales, en memoria y sin guardarlos.
 | El ajuste IVV se registra en el mes de la exportación original y no en el del informe | Confirmado en la fase 1 |
 | El clasificador 2017 tiene la misma estructura que los de 2012 y 2022 | Confirmado en la fase 1 |
 | Los cambios del arancel se concentran en 2016–2017 y 2021–2022 | Descartado en la fase 1: también cambió en 2020, con efecto en litio |
-| `CANTIDAD_MERCANCIA` es comparable entre años dentro de un mismo código y unidad, y mide peso neto cuando la unidad es kilo | Fase 2 |
+| `CANTIDAD_MERCANCIA` es comparable entre años dentro de un mismo código y unidad, y mide peso neto cuando la unidad es kilo | Confirmado en el piloto: el neto supera al bruto en 0,015% del valor. Falta revisar los demás años |
 | Ninguna de las 19 columnas trae peso neto | Confirmado, pero `CANTIDAD_MERCANCIA` lo entrega con la unidad 6 (kilo neto), entre 91% y 97% del valor |
-| El cruce de código, país y mes conserva cobertura suficiente entre años | Fase 2 |
+| El cruce de código, país y mes conserva cobertura suficiente entre años | Confirmado en el piloto: 90,9% del valor de bienes de 2024 y 86,1% en no cobre |
 
 ## 4. Arquitectura
 
@@ -153,7 +153,7 @@ Los IVU siguen el *Export and Import Price Index Manual* del FMI (2009). El deta
 1. **Unidad de cálculo:** código de 8 dígitos, país de destino y mes. Se compara cada mes con el mismo mes del año anterior y se agrega por año. Los cátodos de cobre se calculan sin separar por país.
 2. **Partes de la variación total:** valor unitario, cantidad, productos nuevos o discontinuados, celdas sin par comparable y **no descomponible** (servicios, bienes únicos o muy diferenciados, y registros sin cantidad válida o con valor neto no positivo). Deben sumar exactamente la variación observada.
 3. **Cambios de arancel (2016–2017, 2019–2020 y 2021–2022):** se agrupan los códigos vinculados en familias comparables, con tablas de correspondencia oficiales. Lo que no se pueda vincular se informa como tal.
-4. **Homogeneidad:** los productos se clasifican en utilizables, con reserva y no utilizables según la dispersión de sus valores unitarios. Los criterios se fijan en el piloto.
+4. **Homogeneidad:** los productos se clasifican en utilizables, con reserva y no utilizables según la dispersión de sus valores unitarios. Los criterios se fijaron en el piloto.
 5. **Sensibilidad:** repetir con 6 dígitos, sin separar por país, con año completo, con peso bruto, sin el grupo B (productos con reserva), sin atípicos y con precio internacional del cobre.
 6. **Valores unitarios extremos:** se detectan sobre las variaciones, con mediana y cuartiles. Se marcan, no se eliminan automáticamente, y se muestra el resultado con y sin ellos.
 7. **Control:** cobertura, distancia entre Laspeyres y Paasche, y comparación del índice encadenado con el directo.
@@ -170,13 +170,13 @@ Los IVU siguen el *Export and Import Price Index Manual* del FMI (2009). El deta
 |---|---|---|
 | **0. Base (terminada)** | Instalar `uv`, crear estructura, git local y configuración | `make test` corre en limpio |
 | **1. Descarga y referencias (terminada)** | Enlaces, manifiesto, `esquemas.toml` con las 19 columnas, códigos, clasificadores y tablas oficiales | 15 archivos anuales y 67 de referencia con SHA-256; una segunda ejecución no descarga nada |
-| **2. Piloto 2024** | Limpieza, indicadores y validación. Se agregan los datos de 2023 para probar el IVU y fijar cantidad, umbrales y cobertura | Criterios del IVU fijados; diferencia de hasta US$ 1 por código y mes contra la tabla mensual oficial, o explicada |
+| **2. Piloto 2024 (terminada)** | Limpieza, indicadores y validación. Se agregan los datos de 2023 para probar el IVU y fijar cantidad, umbrales y cobertura | Criterios del IVU fijados; diferencia de hasta US$ 1 por código y mes contra la tabla mensual oficial, o explicada |
 | **3. Serie 2012–2026** | Dos esquemas, familias arancelarias y conciliación anual | Todas las diferencias documentadas, incluido el −3,34% de 2020 |
 | **4. Valor unitario y cantidad** | Fisher, LMDI y sensibilidad según `METODOLOGIA_IVU.md` | Las partes suman la variación total en cada año |
 | **5. Informe y documentos** | Informe Quarto, README y metodología | `make all` reproduce todo desde cero |
 | **6. Publicación** | Revisión final y GitHub Pages | Tu autorización explícita antes de subir algo |
 
-Me detengo al cerrar la fase 2 para mostrarte los resultados del piloto antes de extender la serie.
+El piloto está en `docs/piloto_2024.md`. La extensión de la serie requiere tu aprobación.
 
 ## 9. Validación y reproducibilidad
 
@@ -220,12 +220,14 @@ Me detengo al cerrar la fase 2 para mostrarte los resultados del piloto antes de
 | Los archivos de 2018–2025 no incorporan los ajustes tardíos: el segundo semestre queda con valores provisorios | Conciliar por código y mes; mostrar cuánto cambia la conclusión. Afecta al cobre (sobre todo en 2020), al litio (2023) y al eslabón 2017–2018 |
 | El cambio de arancel genera efectos falsos | Familias comparables y prueba a 6 dígitos |
 | El valor unitario refleja mezcla y no precio | Celdas por país y mes, prueba de homogeneidad y lenguaje prudente |
-| El cruce por país y mes deja muchas celdas sin par | Medir la cobertura en el piloto y pasar a trimestre si es baja |
+| El cruce por país y mes deja muchas celdas sin par | El piloto supera el mínimo de 80%, así que se mantiene el mes. El proceso se detiene si un año no lo cumple |
+| Pocos registros con valores inverosímiles distorsionan el índice de no cobre | Mostrar el resultado con y sin atípicos, y listar esos registros sin corregirlos |
 
 ## 12. Decisiones pendientes
 
 Para la fase 3:
-- Cómo tratar los ajustes tardíos en el IVU. Propongo usar los archivos en el cálculo principal y agregar una sensibilidad con el valor llevado a la cifra oficial revisada: por código y mes en 2018–2021, y por código y año en 2022–2024. El piloto lo prueba con cobre y litio.
+- Cómo tratar los ajustes tardíos en el IVU. Propongo usar los archivos en el cálculo principal y agregar una sensibilidad con el valor llevado a la cifra oficial revisada: por código y mes en 2018–2021, y por código y año en 2022–2024. En el piloto, ambas cifras difieren hasta 0,7 puntos en cobre 2023–2024 y 4,8 en litio.
+- Cómo presentar no cobre. Propongo mostrar siempre el resultado con y sin atípicos, y el litio como subíndice propio.
 
 No bloquean el avance:
 - Si envías la consulta a OIRS sobre reutilización de los datos. Puedo redactarla.
@@ -239,15 +241,16 @@ No bloquean el avance:
 - **Salida:** informe web reproducible en Quarto.
 - **Ejecución:** en tu Mac, con un comando.
 - **Metodología de los IVU:** según el manual del FMI, como se detalla en `METODOLOGIA_IVU.md`. Aprobada el 22 de diciembre de 2026. La agregación entre productos se pondera por valor FOB.
-- **Fases 0 y 1:** aprobadas y terminadas el 22 de diciembre de 2026.
+- **Fases 0, 1 y 2:** aprobadas y terminadas el 22 de diciembre de 2026.
+- **Criterios del IVU:** fijados antes de calcular el índice (`METODOLOGIA_IVU.md`, sección 11).
 
-Las fases 2 a 6 son una propuesta sujeta a tu aprobación.
+Las fases 3 a 6 son una propuesta sujeta a tu aprobación.
 
 ## 14. Preguntas pendientes
 
 **Para ti**
-1. ¿Apruebas la fase 2, o quieres cambiar algo?
-2. ¿Apruebas la sensibilidad propuesta para los ajustes tardíos (sección 12)? Se necesita en la fase 3.
+1. ¿Quieres que prepare el detalle de la fase 3?
+2. ¿Apruebas las propuestas de la sección 12 sobre ajustes tardíos y no cobre? Se necesitan en la fase 3.
 3. ¿Quieres consultar a Aduanas (OIRS) sobre la reutilización de los datos?
 4. ¿Te sirve la licencia MIT para el código?
 5. ¿Qué nombre y visibilidad tendrá el repositorio en GitHub? Se puede decidir en la fase 6.
@@ -259,6 +262,6 @@ Las fases 2 a 6 son una propuesta sujeta a tu aprobación.
 
 ## 15. Próximo paso
 
-Revisar y aprobar la fase 2: limpieza de 2024 y 2023, indicadores básicos, validación contra la tabla oficial y criterios del IVU.
+Revisar los resultados del piloto y decidir si se prepara la fase 3: serie 2012–2026, familias arancelarias y conciliación anual.
 
-Estado al 22 de diciembre de 2026: metodología de los IVU aprobada; fases 0 y 1 terminadas; fases 2 a 6 sin aprobar. Los datos de Aduanas están en `data/`, fuera de git.
+Estado al 22 de diciembre de 2026: metodología de los IVU aprobada; fases 0, 1 y 2 terminadas; fases 3 a 6 sin aprobar. Los datos de Aduanas están en `data/`, fuera de git.

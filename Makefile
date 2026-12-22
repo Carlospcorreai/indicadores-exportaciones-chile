@@ -1,4 +1,4 @@
-.PHONY: setup test descargar referencias
+.PHONY: setup test descargar referencias piloto
 
 # Instala Python 3.13 y las librerías con las versiones de uv.lock.
 setup:
@@ -15,3 +15,7 @@ descargar: setup
 # Convierte códigos, clasificadores, correlaciones y tablas oficiales a Parquet.
 referencias: setup
 	uv run --locked python -m expochile.cli referencias
+
+# Limpia los años del piloto y calcula indicadores, validación, IVU y sensibilidad.
+piloto: setup
+	uv run --locked python -m expochile.cli piloto

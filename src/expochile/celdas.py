@@ -7,6 +7,10 @@ import duckdb
 from expochile.base import leer_sql
 
 
+class ErrorCriterio(RuntimeError):
+    """Los datos no cumplen un criterio fijado en el piloto."""
+
+
 def preparar(
     con: duckdb.DuckDBPyConnection, parametros: dict[str, Any], capitulos_c: list[str]
 ) -> None:
@@ -57,3 +61,26 @@ def construir(con: duckdb.DuckDBPyConnection, anio_actual: int, filas: str) -> N
     ).fetchall()[0][0]
     if repetidas:
         raise AssertionError("la clasificación cambió la cantidad de celdas")
+
+
+def revisar_criterios(con: duckdb.DuckDBPyConnection, parametros: dict[str, Any]) -> None:
+    """Comprueba la cobertura de no cobre y el valor marcado como atípico."""
+    criterios = parametros["ivu"]["criterios"]
+    cobertura, atipicos = con.execute(
+        """
+        SELECT
+            least(
+                sum(v0) FILTER (estado = 'pareada' AND grupo = 'No cobre')
+                    / sum(v0) FILTER (coalesce(motivo, '') <> 'servicio' AND grupo = 'No cobre'),
+                sum(v1) FILTER (estado = 'pareada' AND grupo = 'No cobre')
+                    / sum(v1) FILTER (coalesce(motivo, '') <> 'servicio' AND grupo = 'No cobre')
+            ),
+            sum(v0 + v1) FILTER (atipico) / sum(v0 + v1) FILTER (estado = 'pareada')
+        FROM celdas_clasificadas
+        """
+    ).fetchall()[0]
+    print(f"cobertura no cobre: {cobertura:.1%}; valor atípico: {atipicos or 0:.1%}")
+    if cobertura < criterios["cobertura_minima"]:
+        raise ErrorCriterio(f"cobertura no cobre de {cobertura:.1%}: corresponde usar trimestre")
+    if (atipicos or 0) > criterios["atipicos_valor_max"]:
+        raise ErrorCriterio(f"atípicos por {atipicos:.1%} del valor: corresponde subir C")

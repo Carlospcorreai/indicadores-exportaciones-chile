@@ -1,6 +1,7 @@
 # Datos de Aduanas: no se publican ni se versionan
 data/crudos/
 data/limpios/
+data/indicadores/piloto/
 
 # Bases DuckDB
 *.duckdb
