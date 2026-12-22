@@ -11,6 +11,7 @@ CRUDOS = RAIZ / "data" / "crudos"
 MANIFIESTO = RAIZ / "manifest" / "descargas.csv"
 FUENTES = RAIZ / "config" / "fuentes.toml"
 ESQUEMAS = RAIZ / "config" / "esquemas.toml"
+GRUPO_C = RAIZ / "config" / "grupo_c.toml"
 REFERENCIAS = RAIZ / "data" / "limpios" / "referencias"
 
 

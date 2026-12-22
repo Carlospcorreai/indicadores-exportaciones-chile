@@ -1,6 +1,6 @@
 # Parámetros del proyecto. El detalle está en PLAN.md y METODOLOGIA_IVU.md.
-# Los valores de [ivu.provisorio] se fijan en el piloto (fase 2) y no se
-# cambian después de ver la serie completa.
+# Los valores de [ivu.criterios] se fijaron en el piloto (fase 2), antes de
+# calcular el índice, y no se cambian después de ver la serie completa.
 
 [periodo]
 anio_inicial = 2012
@@ -31,12 +31,33 @@ digitos_codigo = 8
 separar_por_pais = true
 # Los cátodos se calculan sin separar por país (METODOLOGIA_IVU.md, sección 4).
 catodos_separar_por_pais = false
+codigos_catodos = ["74031100"]
 
-[ivu.provisorio]
-# "mes" o "trimestre", según la cobertura que muestre el piloto.
+[ivu.criterios]
 frecuencia_celda = "mes"
-# Falta confirmar si existe peso neto en los archivos (fase 1).
-prioridad_cantidad = ["peso_neto", "CANTIDAD_MERCANCIA", "PESO_BRUTO_KG"]
+# Se pasa a trimestre si las celdas pareadas cubren menos de esta parte del
+# valor de bienes no cobre.
+cobertura_minima = 0.80
+# CANTIDAD_MERCANCIA entrega el peso neto con la unidad 6. El peso bruto solo
+# reemplaza una cantidad ausente.
+prioridad_cantidad = ["CANTIDAD_MERCANCIA", "PESO_BRUTO_KG"]
+# Grupo A: al menos esta parte del valor del código, en ambos años, está en
+# celdas con coeficiente de variación de hasta coeficiente_variacion_max.
 coeficiente_variacion_max = 0.5
+valor_homogeneo_min = 0.80
+# Atípicos: más de C veces la distancia entre la mediana y el cuartil.
 atipicos_c = 4.0
-# atipicos_distancia_minima: sin valor hasta calibrarla en el piloto.
+atipicos_distancia_minima = 0.10
+atipicos_min_celdas = 20
+atipicos_valor_max = 0.05
+# Diferencia máxima, en puntos porcentuales, para mantener el archivo como
+# cálculo principal frente a las cifras oficiales revisadas.
+sensibilidad_max_pp = 1.0
+
+# Solo equivalencias exactas: unidad = [unidad base, factor].
+[ivu.conversiones]
+4 = ["6", 1000.0]    # tonelada métrica neta a kilo neto
+7 = ["6", 0.001]     # gramo neto a kilo neto
+11 = ["10", 12.0]    # docena a unidad
+13 = ["10", 1000.0]  # mil piezas a unidad
+3 = ["20", 1000.0]   # mil kWh a kWh

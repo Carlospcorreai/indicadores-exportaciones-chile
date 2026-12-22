@@ -43,8 +43,8 @@ def test_falta_una_seccion(parametros):
 
 
 def test_falta_una_clave(parametros):
-    del parametros["ivu"]["provisorio"]["atipicos_c"]
-    with pytest.raises(ErrorConfiguracion, match=r"falta ivu\.provisorio\.atipicos_c"):
+    del parametros["ivu"]["criterios"]["atipicos_c"]
+    with pytest.raises(ErrorConfiguracion, match=r"falta ivu\.criterios\.atipicos_c"):
         validar(parametros)
 
 

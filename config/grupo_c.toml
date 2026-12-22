@@ -1,0 +1,26 @@
+# Grupo C: bienes únicos o muy diferenciados, que no entran al IVU.
+# Lista fijada el 22-12-2026, antes de calcular cualquier índice.
+# Los capítulos se excluyen completos.
+
+[capitulos]
+84 = "Maquinaria y aparatos mecánicos"
+85 = "Máquinas y aparatos eléctricos"
+86 = "Material ferroviario y contenedores"
+87 = "Vehículos y sus partes"
+88 = "Aeronaves y sus partes"
+89 = "Naves y estructuras flotantes"
+90 = "Instrumentos y aparatos de precisión"
+97 = "Obras de arte y antigüedades"
+00 = "Códigos especiales de Aduanas"
+99 = "Códigos especiales de Aduanas"
+
+[revision]
+# Códigos de estos capítulos con más de US$ 50 MM en 2023 o 2024. Se revisó si
+# alguno era un producto homogéneo que debiera volver al índice. Ninguno lo es.
+00160000 = "Código especial; se mantiene excluido"
+86090000 = "Contenedores, medidos en unidades de distinto tipo"
+85171400 = "Teléfonos, medidos en unidades de distinto modelo"
+87084000 = "Cajas de cambio y sus partes"
+99999999 = "Código especial sin producto definido"
+84749090 = "Partes de máquinas para tratar minerales"
+88079000 = "Partes de aeronaves"

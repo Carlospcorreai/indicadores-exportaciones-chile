@@ -25,13 +25,21 @@ CLAVES: dict[str, dict[str, type]] = {
         "digitos_codigo": int,
         "separar_por_pais": bool,
         "catodos_separar_por_pais": bool,
+        "codigos_catodos": list,
     },
-    "ivu.provisorio": {
+    "ivu.criterios": {
         "frecuencia_celda": str,
+        "cobertura_minima": float,
         "prioridad_cantidad": list,
         "coeficiente_variacion_max": float,
+        "valor_homogeneo_min": float,
         "atipicos_c": float,
+        "atipicos_distancia_minima": float,
+        "atipicos_min_celdas": int,
+        "atipicos_valor_max": float,
+        "sensibilidad_max_pp": float,
     },
+    "ivu.conversiones": {},
 }
 
 
@@ -114,12 +122,18 @@ def _errores_de_valores(parametros: dict[str, Any]) -> list[str]:
     if ivu["valor_base"] <= 0:
         errores.append("ivu.valor_base debe ser positivo")
 
-    provisorio = ivu["provisorio"]
-    if provisorio["frecuencia_celda"] not in ("mes", "trimestre"):
-        errores.append("ivu.provisorio.frecuencia_celda debe ser mes o trimestre")
-    if not provisorio["prioridad_cantidad"]:
-        errores.append("ivu.provisorio.prioridad_cantidad está vacía")
-    for clave in ("coeficiente_variacion_max", "atipicos_c"):
-        if provisorio[clave] <= 0:
-            errores.append(f"ivu.provisorio.{clave} debe ser positivo")
+    criterios = ivu["criterios"]
+    if criterios["frecuencia_celda"] not in ("mes", "trimestre"):
+        errores.append("ivu.criterios.frecuencia_celda debe ser mes o trimestre")
+    if criterios["prioridad_cantidad"] != ["CANTIDAD_MERCANCIA", "PESO_BRUTO_KG"]:
+        errores.append("ivu.criterios.prioridad_cantidad no corresponde al método")
+    for clave, tipo in CLAVES["ivu.criterios"].items():
+        if tipo in (int, float) and criterios[clave] <= 0:
+            errores.append(f"ivu.criterios.{clave} debe ser positivo")
+    for clave in ("cobertura_minima", "valor_homogeneo_min", "atipicos_valor_max"):
+        if criterios[clave] > 1:
+            errores.append(f"ivu.criterios.{clave} debe ser una proporción")
+    for unidad, regla in ivu["conversiones"].items():
+        if not (len(regla) == 2 and isinstance(regla[0], str) and regla[1] > 0):
+            errores.append(f"ivu.conversiones.{unidad} debe ser [unidad, factor]")
     return errores

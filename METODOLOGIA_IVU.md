@@ -186,16 +186,20 @@ Dos ejemplos del manual tienen erratas y no deben copiarse tal como están impre
 - **Tabla 6.1:** las cantidades del período t suman 52 (12 + 10 + 30), no 49. El valor unitario medio es 43,27 y el índice, 102,07; el manual imprime 45,92 y 108,33. La conclusión se mantiene: el IVU sube aunque ningún precio cambió.
 - **Tabla 2.1:** las cantidades de los dos períodos están intercambiadas respecto del texto. Con la tabla impresa el IVU es 1,48. Al intercambiarlas resulta 4,6/1,7 = 2,71, como dice §2.16, frente a una variación real de 2,0.
 
-## 11. Decisiones para el piloto 2024
+## 11. Criterios fijados en el piloto
 
-El piloto necesita también los datos de 2023, porque un índice compara dos años. Con ambos se resuelve:
+Se fijaron con los datos de 2023 y 2024 antes de calcular cualquier índice y están en `config/parametros.toml` y `config/grupo_c.toml`. No se cambian después de ver la serie completa. Todos los umbrales son **[criterio propio]**.
 
-1. Si `CANTIDAD_MERCANCIA` es fiable, código por código. La fase 1 confirmó que entrega el peso neto cuando la unidad es 6.
-2. Qué parte del valor queda en celdas comparables al cruzar código, país y mes. Si la cobertura de no cobre resulta baja, se pasa a trimestre antes de eliminar el país (§6.22 admite ambas frecuencias).
-3. Qué umbral de dispersión y qué valor de C usar.
-4. Qué códigos forman el grupo C.
+| Criterio | Regla | Resultado del piloto |
+|---|---|---|
+| Cantidad | `CANTIDAD_MERCANCIA`; el peso bruto solo reemplaza una cantidad ausente | El neto supera al bruto en códigos que suman 0,015% del valor. La razón entre neto y bruto cambia más de 5% entre años en códigos que suman 0,5%. Ningún bien necesitó el peso bruto |
+| Unidad | Una sola por celda, igual en ambos años. Solo se convierten equivalencias exactas | Ninguna celda la incumple |
+| Frecuencia | Mensual si las celdas pareadas cubren al menos 80% del valor de bienes no cobre | 86,5% en 2023 y 86,1% en 2024. Se mantiene el mes |
+| Grupo C | Capítulos 84 a 90 y 97, y códigos especiales (00 y 99) | US$ 2.539 MM en 2023 y 2.470 MM en 2024 |
+| Grupo A | Al menos 80% del valor del código, en ambos años, en celdas con coeficiente de variación de hasta 0,5. Las celdas con una sola fila no aportan evidencia y cuentan en contra | Cátodos y concentrados quedan en A. En no cobre, 53% del valor pareado de 2024 queda en B |
+| Atípicos | C = 4 y distancia mínima de 10% entre la mediana y el cuartil. Con menos de 20 celdas, el código se compara con su partida o su capítulo. C sube solo si se marca más de 5% del valor | Se marca 15% de las celdas, que suman 2,8% del valor |
 
-Los umbrales se fijan con el piloto y no se cambian después de ver la serie completa.
+El grupo B es grande en no cobre. Incluye cerezas, carbonato de litio y vino embotellado, cuyos valores unitarios varían mucho dentro de una misma celda. El resultado sin grupo B debe leerse junto al principal.
 
 ## Referencias
 
