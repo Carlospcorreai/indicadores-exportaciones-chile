@@ -38,6 +38,8 @@ Porcentaje de filas con valor ajustado distinto del original, en las modalidades
 | 2024 | 83 | 77 | 61 | 23 | 4 |
 | 2025 | 84 | 79 | 63 | 22 | 2 |
 
+Un porcentaje alto significa que la mayoría de las filas **ya tiene** su valor ajustado. En enero de 2024, 83% de las filas está ajustado; en diciembre, solo 4%. Medido por valor, 95% en enero y 9% en diciembre.
+
 Los archivos de 2012 a 2017 están ajustados en todos los meses. Los de 2018 a 2025 parecen generados al cierre de cada año y no actualizados después, por lo que el segundo semestre conserva en gran parte valores provisorios.
 
 Las tablas oficiales por código sí incluyen revisiones posteriores:
@@ -48,9 +50,22 @@ Las tablas oficiales por código sí incluyen revisiones posteriores:
 | 2022 a 2024 | Igual al archivo | Difiere: el archivo está −1,23%, +1,22% y +0,46% |
 | 2025 | Igual al archivo | Igual al archivo |
 
-Esto explica probablemente la mayor parte de las diferencias de 2018 a 2024. Queda por explicar mayo de 2019, donde el archivo está 7,9% por encima de la tabla oficial.
+La diferencia entre el archivo y la tabla anual se concentra en pocos productos, distintos en cada año:
 
-**Consecuencia para el IVU.** El efecto valor unitario puede distorsionarse, sobre todo en cobre, cuando el precio se mueve entre el embarque y la liquidación. El eslabón 2017-2018 es el más expuesto, porque compara un año ajustado con otro que lo está solo en parte.
+| Año | Archivo menos tabla (US$ MM) | Cobre (US$ MM) | Principales códigos |
+|---|---|---|---|
+| 2017 | −53 | −45 | Concentrados de cobre |
+| 2018 | −86 | +67 | Cerezas (08092919), cobre sin refinar |
+| 2019 | +666 | +50 | Semillas de maíz (10051010 y 10051090) y de girasol (12060010) |
+| 2020 | −2.382 | −1.976 | Concentrados y cátodos de cobre |
+| 2021 | −1.299 | −436 | Concentrados de cobre, hierro, cerezas y litio |
+| 2022 | −1.217 | −286 | Concentrados de cobre, celulosa y litio |
+| 2023 | +1.165 | +42 | Litio (28369190, 28369130 y 28252011), unos +1.180 |
+| 2024 | +464 | +201 | Concentrados de cobre y litio |
+
+Los ajustes tardíos son una explicación verosímil para el cobre, el litio, la celulosa y la fruta, que se venden con precio por definir. En 2019 la causa parece otra: en mayo, las tres semillas suman US$ 504 MM en el archivo y 79 MM en la tabla oficial, lo que apunta a una corrección de valores. Eso explica casi todo el +7,9% de ese mes.
+
+**Consecuencia para el IVU.** El efecto valor unitario puede distorsionarse cuando el precio se mueve entre el embarque y la liquidación. En el eslabón 2023-2024 el producto más expuesto es el litio. En el cobre la diferencia anual es menor de 0,5% en cátodos y concentrados para 2017, 2018, 2023 y 2024, aunque llega a 3,5% en algunos meses de 2018. El eslabón 2017-2018 requiere atención porque compara un año ajustado con otro que lo está solo en parte. El piloto mide ambos casos.
 
 ## 4. Clasificadores de productos
 

@@ -74,7 +74,7 @@ Leí completos los 25 archivos anuales, en memoria y sin guardarlos.
 
 | Supuesto | Se confirma en |
 |---|---|
-| Las diferencias de 2017–2024 se deben a revisiones posteriores de Aduanas que no llegaron a los archivos | Muy probable desde 2018 (`docs/hallazgos_fase1.md`, sección 3). Se concilia en la fase 3 |
+| Las diferencias de 2017–2024 se deben a revisiones posteriores de Aduanas que no llegaron a los archivos | Parcialmente: es verosímil en cobre, litio, celulosa y fruta, pero en 2019 la diferencia viene de semillas (`docs/hallazgos_fase1.md`, sección 3). Se concilia en la fase 3 |
 | El ajuste IVV se registra en el mes de la exportación original y no en el del informe | Confirmado en la fase 1 |
 | El clasificador 2017 tiene la misma estructura que los de 2012 y 2022 | Confirmado en la fase 1 |
 | Los cambios del arancel se concentran en 2016–2017 y 2021–2022 | Descartado en la fase 1: también cambió en 2020, con efecto en litio |
@@ -217,7 +217,7 @@ Me detengo al cerrar la fase 2 para mostrarte los resultados del piloto antes de
 | Riesgo | Respuesta |
 |---|---|
 | Cambian los enlaces, nombres o columnas | Leer enlaces desde la página y detener el proceso ante un esquema desconocido |
-| Los archivos de 2018–2025 no incorporan los ajustes tardíos: el segundo semestre queda con valores provisorios | Conciliar por código y mes; mostrar cuánto cambia la conclusión. Afecta sobre todo al cobre y al eslabón 2017–2018 |
+| Los archivos de 2018–2025 no incorporan los ajustes tardíos: el segundo semestre queda con valores provisorios | Conciliar por código y mes; mostrar cuánto cambia la conclusión. Afecta al cobre (sobre todo en 2020), al litio (2023) y al eslabón 2017–2018 |
 | El cambio de arancel genera efectos falsos | Familias comparables y prueba a 6 dígitos |
 | El valor unitario refleja mezcla y no precio | Celdas por país y mes, prueba de homogeneidad y lenguaje prudente |
 | El cruce por país y mes deja muchas celdas sin par | Medir la cobertura en el piloto y pasar a trimestre si es baja |
@@ -225,7 +225,7 @@ Me detengo al cerrar la fase 2 para mostrarte los resultados del piloto antes de
 ## 12. Decisiones pendientes
 
 Para la fase 3:
-- Cómo tratar los ajustes tardíos en el IVU. Propongo usar los archivos en el cálculo principal y agregar una sensibilidad con el valor llevado a la cifra oficial revisada: por código y mes en 2018–2021, y por código y año en 2022–2024.
+- Cómo tratar los ajustes tardíos en el IVU. Propongo usar los archivos en el cálculo principal y agregar una sensibilidad con el valor llevado a la cifra oficial revisada: por código y mes en 2018–2021, y por código y año en 2022–2024. El piloto lo prueba con cobre y litio.
 
 No bloquean el avance:
 - Si envías la consulta a OIRS sobre reutilización de los datos. Puedo redactarla.
@@ -253,7 +253,7 @@ Las fases 2 a 6 son una propuesta sujeta a tu aprobación.
 5. ¿Qué nombre y visibilidad tendrá el repositorio en GitHub? Se puede decidir en la fase 6.
 
 **Por resolver con los datos**
-1. ¿Cuánto de las diferencias de 2017–2024 se debe a ajustes tardíos, y qué explica mayo de 2019 (+7,9%)?
+1. ¿Cuánto de las diferencias de 2017–2024 se debe a ajustes tardíos? Mayo de 2019 (+7,9%) ya se explicó: son semillas de maíz y girasol.
 2. ¿Qué códigos arancelarios cambian entre versiones y cuáles no se pueden vincular?
 3. ¿Cuál es la cifra del Banco Central en su fuente original y qué explica la diferencia con Aduanas?
 

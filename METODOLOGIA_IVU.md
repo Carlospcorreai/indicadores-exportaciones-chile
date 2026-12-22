@@ -1,6 +1,6 @@
 # Metodología de los índices de valor unitario (IVU) de exportaciones
 
-Metodología aprobada por Carlos el 22 de diciembre de 2026. Complementa las secciones 6 y 7 de `PLAN.md`. No se ha escrito código ni calculado ningún indicador con datos de Aduanas.
+Metodología aprobada por Carlos el 22 de diciembre de 2026. Complementa las secciones 6 y 7 de `PLAN.md`. Las reglas se fijan antes de calcular los índices; el piloto 2023-2024 está en `docs/piloto_2024.md`.
 
 **Fuente principal:** FMI y otros (2009), *Export and Import Price Index Manual: Theory and Practice*. Las citas van por párrafo: §2.14 es el párrafo 14 del capítulo 2. Lo marcado como **[criterio propio]** es una decisión para este proyecto que el manual no prescribe.
 
@@ -34,9 +34,9 @@ El manual es crítico con los IVU y el informe debe decirlo.
 
 **Cantidad, en orden de preferencia:**
 
-1. Peso neto, si existe. El plan no lo menciona; hay que confirmarlo en las 19 columnas.
-2. `CANTIDAD_MERCANCIA`, cuando el código usa una sola unidad de medida en los dos períodos. El IVU cambia si se mezclan unidades (§2.25, §2.26).
-3. `PESO_BRUTO_KG` como respaldo **[criterio propio]**, identificado en los resultados con el porcentaje del valor que depende de él.
+1. Peso neto. Ninguna columna lleva ese nombre, pero `CANTIDAD_MERCANCIA` lo entrega cuando la unidad de medida es 6 (kilo neto). Cubre entre 91% y 97% del valor exportado (`docs/hallazgos_fase1.md`, sección 1).
+2. `CANTIDAD_MERCANCIA` en otra unidad, cuando el código usa una sola unidad de medida en los dos períodos. El IVU cambia si se mezclan unidades (§2.25, §2.26).
+3. `PESO_BRUTO_KG` como respaldo **[criterio propio]**, solo si falta la cantidad, e identificado en los resultados con el porcentaje del valor que depende de él. No rescata celdas con unidades mezcladas o distintas entre años, que pasan a "no descomponible" (sección 5.1).
 
 La elección se hace por código y se mantiene fija en los dos años de cada comparación. En el piloto se compara `CANTIDAD_MERCANCIA` con el peso bruto en los códigos medidos en kilos: una razón estable y no mayor que 1 apoya su uso.
 
@@ -110,7 +110,8 @@ Los subíndices son cobre refinado, concentrados, total cobre, no cobre y total.
 
 ### 5.3 Descomposición en dólares
 
-    ΔV total = efecto valor unitario + efecto cantidad + nuevos y discontinuados + no descomponible
+    ΔV total = efecto valor unitario + efecto cantidad + nuevos y discontinuados
+               + sin celda comparable + no descomponible
 
 Los dos primeros se calculan con LMDI sobre las mismas celdas del Fisher. LMDI es una decisión del plan basada en otra literatura: su referencia debe citarse aparte. El reparto se contrasta con ln PF y ln QF, y se informa la diferencia.
 
@@ -141,13 +142,17 @@ Ninguna celda se elimina automáticamente. Solo se corrige un error demostrable,
 
 ## 8. Cambios de arancel
 
-En 2016-2017 y 2021-2022 se usan las familias comparables del plan. El manual advierte que un cambio de clasificación puede hacer que no tenga sentido enlazar las series y recomienda recalcular hacia atrás al menos un año (§10.149).
+En 2016-2017, 2019-2020 y 2021-2022 se usan las familias comparables del plan. El cambio de 2020 viene del Decreto 458/2019, vigente desde el 1 de enero de ese año. Afecta 41 pares de códigos, entre ellos los del carbonato y el hidróxido de litio.
+
+Las familias se construyen con las tablas de correlación de Aduanas (2012-2017-2020 y 2017-2022). Aduanas advierte que son referenciales y que algunas correspondencias son parciales: un código nuevo puede contener solo parte de las mercancías del anterior.
+
+El manual advierte que un cambio de clasificación puede hacer que no tenga sentido enlazar las series y recomienda recalcular hacia atrás al menos un año (§10.149).
 
 - Correspondencia de uno a uno: se enlaza directamente.
 - Varios códigos con la misma unidad y grupo A: se agrupan solo para ese eslabón, y luego se vuelve al código detallado.
 - Familias heterogéneas o con unidades distintas: "no descomponible".
 
-Los dos eslabones se publican con su cobertura.
+Los tres eslabones se publican con su cobertura.
 
 ## 9. Control de calidad
 
@@ -185,7 +190,7 @@ Dos ejemplos del manual tienen erratas y no deben copiarse tal como están impre
 
 El piloto necesita también los datos de 2023, porque un índice compara dos años. Con ambos se resuelve:
 
-1. Si existe peso neto y si `CANTIDAD_MERCANCIA` es fiable.
+1. Si `CANTIDAD_MERCANCIA` es fiable, código por código. La fase 1 confirmó que entrega el peso neto cuando la unidad es 6.
 2. Qué parte del valor queda en celdas comparables al cruzar código, país y mes. Si la cobertura de no cobre resulta baja, se pasa a trimestre antes de eliminar el país (§6.22 admite ambas frecuencias).
 3. Qué umbral de dispersión y qué valor de C usar.
 4. Qué códigos forman el grupo C.
