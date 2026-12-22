@@ -136,7 +136,7 @@ Filtro común: 13 tipos de operación. V = `FOBUS_AJUSTADO_IVV` (US$). Para el p
 | Cobre y no cobre | Categorías oficiales "Cobre" y "Minerales de cobre y sus concentrados" | El alambre de cobre se informa aparte | 1 |
 | **Efecto valor unitario** (aproxima el efecto precio) | Σ L(V₁,V₀) · ln(p₁/p₀), con p = V/Q | Solo celdas presentes en ambos años | 1 |
 | **Efecto cantidad** | Σ L(V₁,V₀) · ln(Q₁/Q₀) | Igual que el anterior | 1 |
-| Índices de valor unitario (IVU) y de cantidad | Fisher: √(Laspeyres × Paasche), comparando cada mes con el mismo mes del año anterior y encadenado por año | No es un índice de precios; la deriva se revisa | 1 |
+| Índices de valor unitario (IVU) y de cantidad | Fisher: √(Laspeyres × Paasche), con relativos de valor unitario ponderados por valor FOB, comparando cada mes con el mismo mes del año anterior y encadenado por año | No es un índice de precios; la deriva se revisa | 1 |
 | IVU mensual | Fisher a 12 meses y de año móvil | No se encadena mes a mes | 1 |
 | Ranking y participación | Vᵢ / ΣV por producto, país, región, aduana y vía | Región 20, 0 y vacía van aparte | 2, 3 y 4 |
 | Concentración | HHI = Σ sᵢ² | Depende del nivel arancelario | 2 y 3 |
@@ -238,7 +238,7 @@ No bloquean el avance:
 - **Período y foco:** 2012 a 2026, todo el país.
 - **Salida:** informe web reproducible en Quarto.
 - **Ejecución:** en tu Mac, con un comando.
-- **Metodología de los IVU:** según el manual del FMI, como se detalla en `METODOLOGIA_IVU.md`. Aprobada el 22 de diciembre de 2026.
+- **Metodología de los IVU:** según el manual del FMI, como se detalla en `METODOLOGIA_IVU.md`. Aprobada el 22 de diciembre de 2026. La agregación entre productos se pondera por valor FOB.
 - **Fases 0 y 1:** aprobadas y terminadas el 22 de diciembre de 2026.
 
 Las fases 2 a 6 son una propuesta sujeta a tu aprobación.

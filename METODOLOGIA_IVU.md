@@ -75,10 +75,24 @@ La lista del grupo C se fija antes de ver los resultados del índice y se versio
 
 Cada par de años se compara mes con mes, solo con las celdas presentes en ambos (conjunto M). Cada combinación de celda y mes cuenta como un producto (§23.35 a §23.37).
 
-    Laspeyres   PL = Σ u(t)·q(t−1)  / Σ u(t−1)·q(t−1)     (16.5)
-    Paasche     PP = Σ u(t)·q(t)    / Σ u(t−1)·q(t)       (16.6)
-    Fisher      PF = √(PL · PP)                            (§16.21, §23.36)
-    Cantidad    QF = [V(t)/V(t−1)] / PF                    (16.4)
+La agregación entre productos se pondera por valor FOB (decisión de Carlos, 22 de diciembre de 2026). Para cada celda i:
+
+    Relativo      r(i) = u(i,t) / u(i,t−1)
+    Ponderador    s(i,t) = V(i,t) / Σ V(j,t), con V en FOB y j en M     (16.7)
+
+    Laspeyres     PL = Σ s(i,t−1) · r(i)                                (16.8, §16.14)
+    Paasche       PP = 1 / Σ [ s(i,t) / r(i) ]                          (16.9, §16.15)
+    Fisher        PF = √(PL · PP)                                       (§16.21, §23.36, §23.37)
+    Cantidad      QF = [V(t)/V(t−1)] / PF                               (16.4)
+
+Laspeyres es un promedio aritmético de relativos con el FOB del año anterior, y Paasche, un promedio armónico con el FOB del año corriente. Fisher usa así el FOB de ambos años.
+
+**Equivalencia.** Esta forma da el mismo resultado que la escrita con cantidades (ecuaciones 16.5 y 16.6), porque en cada celda V = u · q. La fórmula aprobada no cambia.
+
+**Unidades de medida.** Las cantidades de productos distintos nunca se suman. Los relativos no tienen unidad, de modo que se pueden agregar productos medidos en kilos, litros o unidades. Fisher cumple la prueba de invariancia ante cambios de unidad (prueba T10, §17.57). Quedan dos condiciones:
+
+- Dentro de cada celda, la unidad debe ser la misma en los dos años. Si cambia sin una conversión exacta, la celda pasa a "no descomponible".
+- Dentro de cada celda, o de cada familia arancelaria, solo se suman cantidades en la misma unidad (§2.26, §10.87). La ponderación por FOB no corrige una mezcla de unidades ni de calidades en ese nivel.
 
 Las sumas recorren todas las celdas y meses de M, y V se mide sobre M. Los eslabones anuales se multiplican, con 2012 = 100 (§16.78).
 
