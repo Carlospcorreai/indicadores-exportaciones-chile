@@ -1,0 +1,163 @@
+# Páginas de Aduanas y reglas para reconocer cada archivo.
+# Los nombres cambian entre años: los enlaces se leen siempre desde la página.
+#
+# por_anio = true   el texto del enlace es el año; debe haber uno por cada año
+#                   desde "desde" hasta periodo.anio_final.
+# por_anio = false  debe haber exactamente un enlace que cumpla el patrón.
+
+host = "www.aduana.cl"
+
+[paginas]
+salidas = "https://www.aduana.cl/base-de-datos-operaciones-de-salida/aduana/2024-11-12/153724.html"
+codigo = "https://www.aduana.cl/exportacion-por-codigo-arancelario/aduana/2018-12-14/095532.html"
+producto = "https://www.aduana.cl/exportacion-por-productos/aduana/2020-04-02/091449.html"
+arancel = "https://www.aduana.cl/arancel-aduanero-2022/aduana/2021-12-19/163240.html"
+
+[[reglas]]
+pagina = "salidas"
+grupo = "salidas"
+clave = "salidas"
+patron = '\.(zip|rar|csv)$'
+por_anio = true
+desde = 2012
+
+[[reglas]]
+pagina = "salidas"
+grupo = "referencias"
+clave = "tabla_codigos"
+patron = '^tablas_de_codigos.*\.xlsx$'
+por_anio = false
+
+# Tablas oficiales por código arancelario
+[[reglas]]
+pagina = "codigo"
+grupo = "oficial_codigo"
+clave = "codigo_monto_mensual"
+patron = '(monto|mto).*\.xlsx$'
+por_anio = true
+desde = 2014
+
+[[reglas]]
+pagina = "codigo"
+grupo = "oficial_codigo"
+clave = "codigo_peso_mensual"
+patron = 'peso.*\.xlsx$'
+por_anio = true
+desde = 2014
+
+[[reglas]]
+pagina = "codigo"
+grupo = "oficial_codigo"
+clave = "codigo_monto_anual_2002"
+patron = '_monto_2002_\d{4}\.xlsx$'
+por_anio = false
+
+[[reglas]]
+pagina = "codigo"
+grupo = "oficial_codigo"
+clave = "codigo_monto_anual_2022"
+patron = '_monto_2022_\d{4}\.xlsx$'
+por_anio = false
+
+[[reglas]]
+pagina = "codigo"
+grupo = "oficial_codigo"
+clave = "codigo_peso_anual_2002"
+patron = '_peso_2002_\d{4}\.xlsx$'
+por_anio = false
+
+[[reglas]]
+pagina = "codigo"
+grupo = "oficial_codigo"
+clave = "codigo_peso_anual_2022"
+patron = '_peso_2022_\d{4}\.xlsx$'
+por_anio = false
+
+# Tablas oficiales por producto
+[[reglas]]
+pagina = "producto"
+grupo = "oficial_producto"
+clave = "producto_monto_mensual"
+patron = 'monto.*\.xlsx$'
+por_anio = true
+desde = 2014
+
+[[reglas]]
+pagina = "producto"
+grupo = "oficial_producto"
+clave = "producto_peso_mensual"
+patron = 'peso.*\.xlsx$'
+por_anio = true
+desde = 2014
+
+[[reglas]]
+pagina = "producto"
+grupo = "oficial_producto"
+clave = "producto_monto_anual_2012"
+patron = '_monto_2012_\d{4}\.xlsx$'
+por_anio = false
+
+[[reglas]]
+pagina = "producto"
+grupo = "oficial_producto"
+clave = "producto_monto_anual_2022"
+patron = '_monto_2022_\d{4}\.xlsx$'
+por_anio = false
+
+[[reglas]]
+pagina = "producto"
+grupo = "oficial_producto"
+clave = "producto_peso_anual_2012"
+patron = '_peso_2012_\d{4}\.xlsx$'
+por_anio = false
+
+[[reglas]]
+pagina = "producto"
+grupo = "oficial_producto"
+clave = "producto_peso_anual_2022"
+patron = '_peso_2022_\d{4}\.xlsx$'
+por_anio = false
+
+# Clasificadores de productos
+[[reglas]]
+pagina = "producto"
+grupo = "referencias"
+clave = "clasificador_2012"
+patron = '^clasificador2012.*\.xlsx$'
+por_anio = false
+
+[[reglas]]
+pagina = "producto"
+grupo = "referencias"
+clave = "clasificador_2017"
+patron = '^clasificador2017.*\.xlsx$'
+por_anio = false
+
+[[reglas]]
+pagina = "producto"
+grupo = "referencias"
+clave = "clasificador_2022"
+patron = '^clasificador2022.*\.xlsx$'
+por_anio = false
+
+# Correlaciones entre versiones del arancel
+[[reglas]]
+pagina = "arancel"
+grupo = "referencias"
+clave = "correlacion_2012_2017_2020"
+patron = '^correlaciones_2012_2017_2020.*\.xlsx$'
+por_anio = false
+
+[[reglas]]
+pagina = "arancel"
+grupo = "referencias"
+clave = "correlacion_2017_2020"
+patron = '^correlaciones_2017_2020.*\.xlsx$'
+por_anio = false
+
+[[reglas]]
+pagina = "arancel"
+grupo = "referencias"
+clave = "correlacion_2017_2022"
+patron = '^tabla_correlacion_2017_+2022.*\.xlsx$'
+por_anio = false

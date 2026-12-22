@@ -32,7 +32,7 @@ Las preguntas 2 a 5 quedan como extensiones. Sus indicadores básicos se calcula
 Leí completos los 25 archivos anuales, en memoria y sin guardarlos.
 
 **Formato**
-- Cada archivo pesa cerca de 5 MB comprimido y unos 25 MB en CSV. Los 15 años elegidos suman unos 75 MB de descarga.
+- Cada archivo pesa cerca de 5 MB comprimido y unos 25 MB en CSV. Los 15 años elegidos suman unos 97 MB de descarga, porque el de 2024 se publica sin comprimir.
 - Separador `;`, coma decimal, 19 columnas, encabezado en todos los años. No apareció ningún carácter que impida leerlos como UTF-8.
 - Hay dos esquemas. En 2012–2020 el valor ajustado se llama `FOB_US_IVV` y cambia el orden de las columnas; en 2021–2026 se llama `FOBUS_AJUSTADO_IVV`. Hay que leer por nombre, nunca por posición.
 - `bsdtar`, incluido en macOS, abre los `.rar` y los `.zip`.
@@ -74,12 +74,12 @@ Leí completos los 25 archivos anuales, en memoria y sin guardarlos.
 
 | Supuesto | Se confirma en |
 |---|---|
-| Las diferencias de 2017–2024 se deben a revisiones posteriores de Aduanas que no llegaron a los archivos | Fase 3 |
-| El ajuste IVV se registra en el mes de la exportación original y no en el del informe | Fase 1 |
-| El clasificador 2017 tiene la misma estructura que los de 2012 y 2022 | Fase 1 |
-| Los cambios del arancel se concentran en 2016–2017 y 2021–2022 | Fase 3 |
+| Las diferencias de 2017–2024 se deben a revisiones posteriores de Aduanas que no llegaron a los archivos | Muy probable desde 2018 (`docs/hallazgos_fase1.md`, sección 3). Se concilia en la fase 3 |
+| El ajuste IVV se registra en el mes de la exportación original y no en el del informe | Confirmado en la fase 1 |
+| El clasificador 2017 tiene la misma estructura que los de 2012 y 2022 | Confirmado en la fase 1 |
+| Los cambios del arancel se concentran en 2016–2017 y 2021–2022 | Descartado en la fase 1: también cambió en 2020, con efecto en litio |
 | `CANTIDAD_MERCANCIA` es comparable entre años dentro de un mismo código y unidad, y mide peso neto cuando la unidad es kilo | Fase 2 |
-| Ninguna de las 19 columnas trae peso neto | Fase 1 |
+| Ninguna de las 19 columnas trae peso neto | Confirmado, pero `CANTIDAD_MERCANCIA` lo entrega con la unidad 6 (kilo neto), entre 91% y 97% del valor |
 | El cruce de código, país y mes conserva cobertura suficiente entre años | Fase 2 |
 
 ## 4. Arquitectura
@@ -89,21 +89,21 @@ Leí completos los 25 archivos anuales, en memoria y sin guardarlos.
 ```
 indicadores-exportaciones-chile/
 ├── README.md  Makefile  pyproject.toml  uv.lock  .gitignore
-├── config/        parametros.toml (años, tipos de operación, tolerancias, IVU), esquemas.toml (fase 1)
+├── config/        parametros.toml (años, tipos de operación, tolerancias, IVU), fuentes.toml, esquemas.toml
 ├── data/          crudos/  limpios/  indicadores/     (crudos y limpios fuera de git)
 ├── manifest/      descargas.csv (año, URL, nombre, fecha, bytes, SHA-256, Last-Modified)
-├── src/expochile/ configuracion.py  descarga.py  limpieza.py  referencias.py  indicadores.py  validacion.py  cli.py
+├── src/expochile/ configuracion.py  enlaces.py  descarga.py  esquemas.py  limpieza.py  referencias.py  indicadores.py  validacion.py  cli.py
 ├── sql/           un archivo por indicador
 ├── tests/         pruebas con datos sintéticos
-├── docs/          metodologia.md  diccionario_datos.md  validacion.md
+├── docs/          hallazgos_fase1.md  metodologia.md  diccionario_datos.md  validacion.md
 └── informe/       informe.qmd
 ```
 
-**Comandos:** `make all` ejecuta todo y `make actualizar` hace el ciclo mensual.
+**Comandos:** `make descargar` y `make referencias` ya funcionan. `make all` ejecuta todo y `make actualizar` hace el ciclo mensual.
 
 **Actualización sin duplicados**
 1. Leer los enlaces desde la página de Aduanas, sin suponer nombres.
-2. Descargar y calcular el SHA-256. Si no cambió, no hacer nada.
+2. Consultar los encabezados del sitio y descargar solo lo que cambió. Calcular el SHA-256.
 3. Si cambió, guardar el archivo nuevo junto al anterior y registrarlo en el manifiesto.
 4. Reemplazar completa la partición de ese año, nunca agregar filas.
 
@@ -152,7 +152,7 @@ Los IVU siguen el *Export and Import Price Index Manual* del FMI (2009). El deta
 
 1. **Unidad de cálculo:** código de 8 dígitos, país de destino y mes. Se compara cada mes con el mismo mes del año anterior y se agrega por año. Los cátodos de cobre se calculan sin separar por país.
 2. **Partes de la variación total:** valor unitario, cantidad, productos nuevos o discontinuados, celdas sin par comparable y **no descomponible** (servicios, bienes únicos o muy diferenciados, y registros sin cantidad válida o con valor neto no positivo). Deben sumar exactamente la variación observada.
-3. **Cambios de arancel (2016–2017 y 2021–2022):** se agrupan los códigos vinculados en familias comparables, con tablas de correspondencia oficiales. Lo que no se pueda vincular se informa como tal.
+3. **Cambios de arancel (2016–2017, 2019–2020 y 2021–2022):** se agrupan los códigos vinculados en familias comparables, con tablas de correspondencia oficiales. Lo que no se pueda vincular se informa como tal.
 4. **Homogeneidad:** los productos se clasifican en utilizables, con reserva y no utilizables según la dispersión de sus valores unitarios. Los criterios se fijan en el piloto.
 5. **Sensibilidad:** repetir con 6 dígitos, sin separar por país, con año completo, con peso bruto, sin el grupo B (productos con reserva), sin atípicos y con precio internacional del cobre.
 6. **Valores unitarios extremos:** se detectan sobre las variaciones, con mediana y cuartiles. Se marcan, no se eliminan automáticamente, y se muestra el resultado con y sin ellos.
@@ -169,7 +169,7 @@ Los IVU siguen el *Export and Import Price Index Manual* del FMI (2009). El deta
 | Fase | Trabajo | Criterio de término |
 |---|---|---|
 | **0. Base (terminada)** | Instalar `uv`, crear estructura, git local y configuración | `make test` corre en limpio |
-| **1. Descarga y referencias** | Enlaces, manifiesto, `esquemas.toml` con las 19 columnas, códigos, clasificadores y tablas oficiales | 15 archivos con SHA-256; una segunda ejecución no descarga nada |
+| **1. Descarga y referencias (terminada)** | Enlaces, manifiesto, `esquemas.toml` con las 19 columnas, códigos, clasificadores y tablas oficiales | 15 archivos anuales y 67 de referencia con SHA-256; una segunda ejecución no descarga nada |
 | **2. Piloto 2024** | Limpieza, indicadores y validación. Se agregan los datos de 2023 para probar el IVU y fijar cantidad, umbrales y cobertura | Criterios del IVU fijados; diferencia de hasta US$ 1 por código y mes contra la tabla mensual oficial, o explicada |
 | **3. Serie 2012–2026** | Dos esquemas, familias arancelarias y conciliación anual | Todas las diferencias documentadas, incluido el −3,34% de 2020 |
 | **4. Valor unitario y cantidad** | Fisher, LMDI y sensibilidad según `METODOLOGIA_IVU.md` | Las partes suman la variación total en cada año |
@@ -188,7 +188,7 @@ Me detengo al cerrar la fase 2 para mostrarte los resultados del piloto antes de
 - Fisher contra las tablas 6.2, 23.14 y 23.16 del manual del FMI, y LMDI contra ejemplos resueltos a mano.
 
 **Contraste con cifras oficiales**
-- Monto y peso por código contra las tablas de Aduanas "Exportación por Código Arancelario".
+- Monto y peso por código contra las tablas de Aduanas "Exportación por Código Arancelario": por mes desde 2014, y solo por año en 2012 y 2013.
 - Cobre y litio contra "Exportación por Productos".
 - Total y cobre contra el Banco Central, como referencia externa. La prensa atribuye al Banco Central US$ 107.004 MM en 2025, frente a US$ 108.073 MM aquí; falta tomar la cifra desde la fuente y explicar la diferencia de cobertura.
 - IVU contra el índice de valor unitario de exportaciones del Banco Central, y cátodos contra el precio internacional del cobre.
@@ -217,14 +217,17 @@ Me detengo al cerrar la fase 2 para mostrarte los resultados del piloto antes de
 | Riesgo | Respuesta |
 |---|---|
 | Cambian los enlaces, nombres o columnas | Leer enlaces desde la página y detener el proceso ante un esquema desconocido |
-| Los archivos no incorporan revisiones posteriores (2020) | Conciliar por código y mes; mostrar cuánto cambia la conclusión |
+| Los archivos de 2018–2025 no incorporan los ajustes tardíos: el segundo semestre queda con valores provisorios | Conciliar por código y mes; mostrar cuánto cambia la conclusión. Afecta sobre todo al cobre y al eslabón 2017–2018 |
 | El cambio de arancel genera efectos falsos | Familias comparables y prueba a 6 dígitos |
 | El valor unitario refleja mezcla y no precio | Celdas por país y mes, prueba de homogeneidad y lenguaje prudente |
 | El cruce por país y mes deja muchas celdas sin par | Medir la cobertura en el piloto y pasar a trimestre si es baja |
 
 ## 12. Decisiones pendientes
 
-No bloquean el inicio:
+Para la fase 3:
+- Cómo tratar los ajustes tardíos en el IVU. Propongo usar los archivos en el cálculo principal y agregar una sensibilidad con el valor llevado a la cifra oficial revisada: por código y mes en 2018–2021, y por código y año en 2022–2024.
+
+No bloquean el avance:
 - Si envías la consulta a OIRS sobre reutilización de los datos. Puedo redactarla.
 - Licencia del código. Propongo MIT.
 - Nombre y visibilidad del repositorio en GitHub, en la fase 6.
@@ -236,27 +239,26 @@ No bloquean el inicio:
 - **Salida:** informe web reproducible en Quarto.
 - **Ejecución:** en tu Mac, con un comando.
 - **Metodología de los IVU:** según el manual del FMI, como se detalla en `METODOLOGIA_IVU.md`. Aprobada el 22 de diciembre de 2026.
-- **Fase 0:** aprobada y terminada el 22 de diciembre de 2026.
+- **Fases 0 y 1:** aprobadas y terminadas el 22 de diciembre de 2026.
 
-Las fases 1 a 6 son una propuesta sujeta a tu aprobación.
+Las fases 2 a 6 son una propuesta sujeta a tu aprobación.
 
 ## 14. Preguntas pendientes
 
 **Para ti**
-1. ¿Apruebas la fase 1, o quieres cambiar algo? La metodología de los IVU y la fase 0 ya están aprobadas.
-2. ¿Quieres consultar a Aduanas (OIRS) sobre la reutilización de los datos?
-3. ¿Te sirve la licencia MIT para el código?
-4. ¿Qué nombre y visibilidad tendrá el repositorio en GitHub? Se puede decidir en la fase 6.
+1. ¿Apruebas la fase 2, o quieres cambiar algo?
+2. ¿Apruebas la sensibilidad propuesta para los ajustes tardíos (sección 12)? Se necesita en la fase 3.
+3. ¿Quieres consultar a Aduanas (OIRS) sobre la reutilización de los datos?
+4. ¿Te sirve la licencia MIT para el código?
+5. ¿Qué nombre y visibilidad tendrá el repositorio en GitHub? Se puede decidir en la fase 6.
 
 **Por resolver con los datos**
-1. ¿Por qué el archivo de 2020 difiere en −3,34% de la tabla oficial, y a qué se deben las diferencias menores de 2017–2019 y 2021–2024?
-2. ¿En qué mes se registra el ajuste IVV (la variación del valor informada después de exportar)?
-3. ¿El clasificador 2017 tiene la misma estructura que los de 2012 y 2022?
-4. ¿Qué códigos arancelarios cambian entre versiones y cuáles no se pueden vincular?
-5. ¿Cuál es la cifra del Banco Central en su fuente original y qué explica la diferencia con Aduanas?
+1. ¿Cuánto de las diferencias de 2017–2024 se debe a ajustes tardíos, y qué explica mayo de 2019 (+7,9%)?
+2. ¿Qué códigos arancelarios cambian entre versiones y cuáles no se pueden vincular?
+3. ¿Cuál es la cifra del Banco Central en su fuente original y qué explica la diferencia con Aduanas?
 
 ## 15. Próximo paso
 
-Revisar y aprobar la fase 1: descarga de los 15 archivos anuales, manifiesto, esquemas de columnas, códigos, clasificadores y tablas oficiales.
+Revisar y aprobar la fase 2: limpieza de 2024 y 2023, indicadores básicos, validación contra la tabla oficial y criterios del IVU.
 
-Estado al 22 de diciembre de 2026: metodología de los IVU aprobada; fase 0 terminada; fases 1 a 6 sin aprobar; ningún dato de Aduanas guardado.
+Estado al 22 de diciembre de 2026: metodología de los IVU aprobada; fases 0 y 1 terminadas; fases 2 a 6 sin aprobar. Los datos de Aduanas están en `data/`, fuera de git.
