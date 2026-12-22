@@ -1,0 +1,21 @@
+[project]
+name = "expochile"
+version = "0.1.0"
+description = "Indicadores de exportaciones de Chile con datos del Servicio Nacional de Aduanas"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = ["duckdb>=1.4"]
+
+[dependency-groups]
+dev = ["pytest>=8.4"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/expochile"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"

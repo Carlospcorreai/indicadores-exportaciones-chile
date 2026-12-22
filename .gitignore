@@ -1,0 +1,22 @@
+# Datos de Aduanas: no se publican ni se versionan
+data/crudos/
+data/limpios/
+
+# Bases DuckDB
+*.duckdb
+*.duckdb.wal
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Quarto
+.quarto/
+informe/_site/
+informe/*_files/
+informe/*.html
+
+# macOS
+.DS_Store

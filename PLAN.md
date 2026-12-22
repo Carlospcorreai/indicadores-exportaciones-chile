@@ -1,6 +1,6 @@
 # Plan: indicadores de exportaciones de Chile con datos de Aduanas
 
-Carpeta del proyecto: `/Users/ccorreai/Documents/indicadores-exportaciones-chile` (hoy solo contiene `PROMPT_INICIAL.md` y no es un repositorio git).
+Carpeta del proyecto: `/Users/ccorreai/Documents/indicadores-exportaciones-chile` (repositorio git local, sin copia remota).
 
 ## Contexto
 
@@ -84,15 +84,15 @@ Leí completos los 25 archivos anuales, en memoria y sin guardarlos.
 
 ## 4. Arquitectura
 
-**Stack:** Python 3.13 con `uv` (versiones fijadas en `uv.lock`), DuckDB, Parquet, pytest, Quarto y `make`. DuckDB basta de sobra para unos 4,6 millones de filas y permite dejar cada indicador como SQL legible. Hay que instalar `uv`. No se usará el Python 3.15 del sistema, para no depender de su compatibilidad con las librerías.
+**Stack:** Python 3.13 con `uv` (versiones fijadas en `uv.lock`), DuckDB, Parquet, pytest, Quarto y `make`. DuckDB basta de sobra para unos 4,6 millones de filas y permite dejar cada indicador como SQL legible. `uv` instala su propio Python 3.13. No se usa el Python 3.15 del sistema, para no depender de su compatibilidad con las librerías.
 
 ```
 indicadores-exportaciones-chile/
 ├── README.md  Makefile  pyproject.toml  uv.lock  .gitignore
-├── config/        parametros.toml (años, tipos de operación, tolerancias), esquemas.toml
+├── config/        parametros.toml (años, tipos de operación, tolerancias, IVU), esquemas.toml (fase 1)
 ├── data/          crudos/  limpios/  indicadores/     (crudos y limpios fuera de git)
 ├── manifest/      descargas.csv (año, URL, nombre, fecha, bytes, SHA-256, Last-Modified)
-├── src/expochile/ descarga.py  limpieza.py  referencias.py  indicadores.py  validacion.py  cli.py
+├── src/expochile/ configuracion.py  descarga.py  limpieza.py  referencias.py  indicadores.py  validacion.py  cli.py
 ├── sql/           un archivo por indicador
 ├── tests/         pruebas con datos sintéticos
 ├── docs/          metodologia.md  diccionario_datos.md  validacion.md
@@ -154,7 +154,7 @@ Los IVU siguen el *Export and Import Price Index Manual* del FMI (2009). El deta
 2. **Partes de la variación total:** valor unitario, cantidad, productos nuevos o discontinuados, celdas sin par comparable y **no descomponible** (servicios, bienes únicos o muy diferenciados, y registros sin cantidad válida o con valor neto no positivo). Deben sumar exactamente la variación observada.
 3. **Cambios de arancel (2016–2017 y 2021–2022):** se agrupan los códigos vinculados en familias comparables, con tablas de correspondencia oficiales. Lo que no se pueda vincular se informa como tal.
 4. **Homogeneidad:** los productos se clasifican en utilizables, con reserva y no utilizables según la dispersión de sus valores unitarios. Los criterios se fijan en el piloto.
-5. **Sensibilidad:** repetir con 6 dígitos, sin separar por país, con año completo, con peso bruto y con precio internacional del cobre.
+5. **Sensibilidad:** repetir con 6 dígitos, sin separar por país, con año completo, con peso bruto, sin el grupo B (productos con reserva), sin atípicos y con precio internacional del cobre.
 6. **Valores unitarios extremos:** se detectan sobre las variaciones, con mediana y cuartiles. Se marcan, no se eliminan automáticamente, y se muestra el resultado con y sin ellos.
 7. **Control:** cobertura, distancia entre Laspeyres y Paasche, y comparación del índice encadenado con el directo.
 
@@ -168,8 +168,8 @@ Los IVU siguen el *Export and Import Price Index Manual* del FMI (2009). El deta
 
 | Fase | Trabajo | Criterio de término |
 |---|---|---|
-| **0. Base** | Instalar `uv`, crear estructura, git local y configuración | `make test` corre en limpio |
-| **1. Descarga y referencias** | Enlaces, manifiesto, códigos, clasificadores y tablas oficiales | 15 archivos con SHA-256; una segunda ejecución no descarga nada |
+| **0. Base (terminada)** | Instalar `uv`, crear estructura, git local y configuración | `make test` corre en limpio |
+| **1. Descarga y referencias** | Enlaces, manifiesto, `esquemas.toml` con las 19 columnas, códigos, clasificadores y tablas oficiales | 15 archivos con SHA-256; una segunda ejecución no descarga nada |
 | **2. Piloto 2024** | Limpieza, indicadores y validación. Se agregan los datos de 2023 para probar el IVU y fijar cantidad, umbrales y cobertura | Criterios del IVU fijados; diferencia de hasta US$ 1 por código y mes contra la tabla mensual oficial, o explicada |
 | **3. Serie 2012–2026** | Dos esquemas, familias arancelarias y conciliación anual | Todas las diferencias documentadas, incluido el −3,34% de 2020 |
 | **4. Valor unitario y cantidad** | Fisher, LMDI y sensibilidad según `METODOLOGIA_IVU.md` | Las partes suman la variación total en cada año |
@@ -236,13 +236,14 @@ No bloquean el inicio:
 - **Salida:** informe web reproducible en Quarto.
 - **Ejecución:** en tu Mac, con un comando.
 - **Metodología de los IVU:** según el manual del FMI, como se detalla en `METODOLOGIA_IVU.md`. Aprobada el 22 de diciembre de 2026.
+- **Fase 0:** aprobada y terminada el 22 de diciembre de 2026.
 
-El resto del plan es una propuesta sujeta a tu aprobación.
+Las fases 1 a 6 son una propuesta sujeta a tu aprobación.
 
 ## 14. Preguntas pendientes
 
 **Para ti**
-1. ¿Apruebas el resto del plan y el inicio de la fase 0, o quieres cambiar algo? La metodología de los IVU ya está aprobada.
+1. ¿Apruebas la fase 1, o quieres cambiar algo? La metodología de los IVU y la fase 0 ya están aprobadas.
 2. ¿Quieres consultar a Aduanas (OIRS) sobre la reutilización de los datos?
 3. ¿Te sirve la licencia MIT para el código?
 4. ¿Qué nombre y visibilidad tendrá el repositorio en GitHub? Se puede decidir en la fase 6.
@@ -256,6 +257,6 @@ El resto del plan es una propuesta sujeta a tu aprobación.
 
 ## 15. Próximo paso
 
-Revisar y aprobar el resto del plan, o pedir cambios. Con la aprobación comienza la fase 0: instalar `uv`, crear la estructura de carpetas e iniciar el repositorio git local.
+Revisar y aprobar la fase 1: descarga de los 15 archivos anuales, manifiesto, esquemas de columnas, códigos, clasificadores y tablas oficiales.
 
-Estado al 22 de diciembre de 2026: metodología de los IVU aprobada; resto del plan sin aprobar; nada ejecutado.
+Estado al 22 de diciembre de 2026: metodología de los IVU aprobada; fase 0 terminada; fases 1 a 6 sin aprobar; ningún dato de Aduanas guardado.

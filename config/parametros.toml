@@ -1,0 +1,42 @@
+# Parámetros del proyecto. El detalle está en PLAN.md y METODOLOGIA_IVU.md.
+# Los valores de [ivu.provisorio] se fijan en el piloto (fase 2) y no se
+# cambian después de ver la serie completa.
+
+[periodo]
+anio_inicial = 2012
+anio_final = 2026
+ultimo_mes_anio_final = 11
+anio_piloto = 2024
+anio_comparacion_piloto = 2023
+
+[exportaciones]
+# Tipos de operación que Aduanas define como exportación.
+tipos_operacion = [
+    "200", "201", "202", "203", "204", "205", "206", "207",
+    "210", "211", "212", "213",
+    "216",
+]
+
+[validacion]
+# Diferencia máxima, por código y mes, contra la tabla mensual oficial.
+tolerancia_usd = 1.0
+
+[ivu]
+formula = "fisher"
+comparacion = "mismo_mes_anio_anterior"
+encadenamiento = "anual"
+anio_base = 2012
+valor_base = 100.0
+digitos_codigo = 8
+separar_por_pais = true
+# Los cátodos se calculan sin separar por país (METODOLOGIA_IVU.md, sección 4).
+catodos_separar_por_pais = false
+
+[ivu.provisorio]
+# "mes" o "trimestre", según la cobertura que muestre el piloto.
+frecuencia_celda = "mes"
+# Falta confirmar si existe peso neto en los archivos (fase 1).
+prioridad_cantidad = ["peso_neto", "CANTIDAD_MERCANCIA", "PESO_BRUTO_KG"]
+coeficiente_variacion_max = 0.5
+atipicos_c = 4.0
+# atipicos_distancia_minima: sin valor hasta calibrarla en el piloto.

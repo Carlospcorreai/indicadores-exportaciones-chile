@@ -1,0 +1,125 @@
+"""Lectura y validación de config/parametros.toml."""
+
+import tomllib
+from pathlib import Path
+from typing import Any
+
+RUTA_PARAMETROS = Path(__file__).resolve().parents[2] / "config" / "parametros.toml"
+
+CLAVES: dict[str, dict[str, type]] = {
+    "periodo": {
+        "anio_inicial": int,
+        "anio_final": int,
+        "ultimo_mes_anio_final": int,
+        "anio_piloto": int,
+        "anio_comparacion_piloto": int,
+    },
+    "exportaciones": {"tipos_operacion": list},
+    "validacion": {"tolerancia_usd": float},
+    "ivu": {
+        "formula": str,
+        "comparacion": str,
+        "encadenamiento": str,
+        "anio_base": int,
+        "valor_base": float,
+        "digitos_codigo": int,
+        "separar_por_pais": bool,
+        "catodos_separar_por_pais": bool,
+    },
+    "ivu.provisorio": {
+        "frecuencia_celda": str,
+        "prioridad_cantidad": list,
+        "coeficiente_variacion_max": float,
+        "atipicos_c": float,
+    },
+}
+
+
+class ErrorConfiguracion(ValueError):
+    """La configuración está incompleta o tiene valores no válidos."""
+
+
+def cargar(ruta: Path = RUTA_PARAMETROS) -> dict[str, Any]:
+    """Lee los parámetros y los devuelve solo si son válidos."""
+    try:
+        with ruta.open("rb") as archivo:
+            parametros = tomllib.load(archivo)
+    except tomllib.TOMLDecodeError as error:
+        raise ErrorConfiguracion(f"{ruta} no es un TOML válido: {error}") from error
+    validar(parametros)
+    return parametros
+
+
+def anios(parametros: dict[str, Any]) -> list[int]:
+    """Años de la serie, incluidos el inicial y el final."""
+    periodo = parametros["periodo"]
+    return list(range(periodo["anio_inicial"], periodo["anio_final"] + 1))
+
+
+def validar(parametros: dict[str, Any]) -> None:
+    """Lanza ErrorConfiguracion con todos los problemas encontrados."""
+    errores = _errores_de_claves(parametros)
+    if not errores:
+        errores = _errores_de_valores(parametros)
+    if errores:
+        raise ErrorConfiguracion("Configuración no válida: " + "; ".join(errores))
+
+
+def _errores_de_claves(parametros: dict[str, Any]) -> list[str]:
+    errores = []
+    for seccion, claves in CLAVES.items():
+        tabla: Any = parametros
+        for parte in seccion.split("."):
+            tabla = tabla.get(parte) if isinstance(tabla, dict) else None
+        if not isinstance(tabla, dict):
+            errores.append(f"falta la sección [{seccion}]")
+            continue
+        for clave, tipo in claves.items():
+            if clave not in tabla:
+                errores.append(f"falta {seccion}.{clave}")
+            # type() y no isinstance(): en Python, True también es un int.
+            elif type(tabla[clave]) is not tipo:
+                errores.append(f"{seccion}.{clave} debe ser de tipo {tipo.__name__}")
+    return errores
+
+
+def _errores_de_valores(parametros: dict[str, Any]) -> list[str]:
+    errores = []
+    periodo = parametros["periodo"]
+    serie = anios(parametros)
+    if not serie:
+        errores.append("periodo.anio_inicial es posterior a periodo.anio_final")
+    if not 1 <= periodo["ultimo_mes_anio_final"] <= 12:
+        errores.append("periodo.ultimo_mes_anio_final debe estar entre 1 y 12")
+    for clave in ("anio_piloto", "anio_comparacion_piloto"):
+        if serie and periodo[clave] not in serie:
+            errores.append(f"periodo.{clave} está fuera de la serie")
+
+    tipos = parametros["exportaciones"]["tipos_operacion"]
+    if not tipos:
+        errores.append("exportaciones.tipos_operacion está vacío")
+    elif not all(isinstance(t, str) and len(t) == 3 and t.isdecimal() for t in tipos):
+        errores.append("exportaciones.tipos_operacion debe tener textos de 3 dígitos")
+    else:
+        repetidos = sorted({t for t in tipos if tipos.count(t) > 1})
+        if repetidos:
+            errores.append(f"tipos de operación repetidos: {', '.join(repetidos)}")
+
+    if parametros["validacion"]["tolerancia_usd"] < 0:
+        errores.append("validacion.tolerancia_usd no puede ser negativa")
+
+    ivu = parametros["ivu"]
+    if serie and ivu["anio_base"] not in serie:
+        errores.append("ivu.anio_base está fuera de la serie")
+    if ivu["valor_base"] <= 0:
+        errores.append("ivu.valor_base debe ser positivo")
+
+    provisorio = ivu["provisorio"]
+    if provisorio["frecuencia_celda"] not in ("mes", "trimestre"):
+        errores.append("ivu.provisorio.frecuencia_celda debe ser mes o trimestre")
+    if not provisorio["prioridad_cantidad"]:
+        errores.append("ivu.provisorio.prioridad_cantidad está vacía")
+    for clave in ("coeficiente_variacion_max", "atipicos_c"):
+        if provisorio[clave] <= 0:
+            errores.append(f"ivu.provisorio.{clave} debe ser positivo")
+    return errores
