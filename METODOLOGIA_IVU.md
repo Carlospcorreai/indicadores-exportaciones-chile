@@ -1,0 +1,184 @@
+# Metodología de los índices de valor unitario (IVU) de exportaciones
+
+Metodología aprobada por Carlos el 22 de diciembre de 2026. Complementa las secciones 6 y 7 de `PLAN.md`. No se ha escrito código ni calculado ningún indicador con datos de Aduanas.
+
+**Fuente principal:** FMI y otros (2009), *Export and Import Price Index Manual: Theory and Practice*. Las citas van por párrafo: §2.14 es el párrafo 14 del capítulo 2. Lo marcado como **[criterio propio]** es una decisión para este proyecto que el manual no prescribe.
+
+## 1. Alcance del índice
+
+El manual es crítico con los IVU y el informe debe decirlo.
+
+- Un IVU mezcla variaciones de precio y de composición, por lo que no es un índice de precios (§2.1, §2.23, §10.88).
+- El manual recomienda avanzar hacia encuestas de precios a empresas o índices híbridos (§2.50, §2.74, §2.84). Este proyecto no dispone de esa encuesta.
+- En Alemania y Japón, entre 1996 y 2006, el IVU y el índice de precios discreparon de forma sustancial. En cerca del 25% de las comparaciones mensuales tuvieron signo distinto (§2.47).
+- Si solo hay IVU, la estrategia es mejorarlos con estratificación detallada, detección de atípicos sin eliminación automática y mejores fórmulas (§2.67 a §2.73, §2.76).
+
+**Consecuencia para la redacción.** Los resultados se llaman "índice de valor unitario" e "índice de cantidad", y los efectos, "efecto valor unitario" y "efecto cantidad". La pregunta del proyecto se mantiene y el informe explica que el valor unitario aproxima el precio.
+
+## 2. Contraste con el plan
+
+| Tema | Plan del 22 de diciembre | Manual | Propuesta |
+|---|---|---|---|
+| Cantidad | `PESO_BRUTO_KG`; `CANTIDAD_MERCANCIA` como sensibilidad | Solo peso neto y otras unidades sirven para el índice (§5.12) | **Contradicción.** Invertir el orden, con prueba previa en el piloto |
+| Unidad de cálculo | Código de 8 dígitos y año | Código por país de destino y mes o trimestre (§6.17, §6.22) | **Cambio.** Código, país y mes |
+| Estacionalidad | No se trata | Cada producto en cada mes es un producto anual distinto (§23.35) | **Vacío.** Comparar cada mes con el mismo mes del año anterior |
+| Homogeneidad | Se menciona como limitación | Probar la dispersión antes de usar el valor unitario (§6.19 a §6.22) | **Vacío.** Clasificar los productos en tres grupos |
+| Fórmula | Fisher encadenado y LMDI | Fisher, Törnqvist o Walsh (§2.73); encadenamiento anual (§10.168) | Coincide. Fisher es el índice principal. El manual no trata LMDI, que se conserva para repartir dólares |
+| Atípicos | Se marcan y se muestra con y sin ellos | Detectar sin eliminar automáticamente (§2.76, §10.188) | Coincide. Se fija el método |
+| Productos nuevos | Categoría aparte | Los índices suponen que no hay productos nuevos ni desaparecidos (§16.8, nota 4) | Coincide |
+| Nombre | Índices y efectos de precio | El IVU no es un índice de precios (§10.88) | Ajustar los nombres |
+
+## 3. Datos de entrada
+
+**Valor.** `FOBUS_AJUSTADO_IVV`. La valoración FOB es la recomendada para exportaciones (§4.15, §5.7). Los servicios quedan fuera del IVU, porque la aduana no entrega para ellos una cantidad utilizable (§2.35, §5.14).
+
+**Cantidad, en orden de preferencia:**
+
+1. Peso neto, si existe. El plan no lo menciona; hay que confirmarlo en las 19 columnas.
+2. `CANTIDAD_MERCANCIA`, cuando el código usa una sola unidad de medida en los dos períodos. El IVU cambia si se mezclan unidades (§2.25, §2.26).
+3. `PESO_BRUTO_KG` como respaldo **[criterio propio]**, identificado en los resultados con el porcentaje del valor que depende de él.
+
+La elección se hace por código y se mantiene fija en los dos años de cada comparación. En el piloto se compara `CANTIDAD_MERCANCIA` con el peso bruto en los códigos medidos en kilos: una razón estable y no mayor que 1 apoya su uso.
+
+**Condiciones de cada celda.** Valor y cantidad positivos en ambos períodos, como supone la teoría del índice (§17.97). Los ajustes negativos se suman dentro de su celda. Si el neto no es positivo, la celda pasa a "no descomponible".
+
+**Moneda.** El manual mide el precio que enfrenta el residente, en moneda nacional (§11.140), y admite índices en moneda extranjera como complemento (§11.141). Se mantiene el dólar porque la pregunta se refiere a exportaciones en dólares **[criterio propio]**. La versión en pesos queda como extensión.
+
+## 4. Celda elemental
+
+Una celda es la combinación de código de 8 dígitos (o familia arancelaria), país de destino y mes. Su valor unitario es:
+
+    u(i,m,t) = Σ V / Σ Q        (ecuación 2.1, §2.14)
+
+**Destino.** Separar por país reduce el efecto de composición (§2.68, §2.85), con dos límites:
+
+- En un producto homogéneo vendido a distintos precios según el país, el cambio de destino es un cambio legítimo del precio medio. Separar por país lo ocultaría (§2.69).
+- Desagregar puede aumentar el sesgo cuando los sesgos dentro de los grupos y entre ellos tienen signos opuestos (Apéndice 2.1, §2.89 y §2.90).
+
+Por eso los cátodos de cobre refinado se calculan sin separar por país y el resto se separa por país **[criterio propio]**. Se publican ambas variantes para cobre y no cobre.
+
+**Prueba de homogeneidad.** El manual propone calcular el coeficiente de variación de los valores unitarios de cada celda y revisar las que superen 0,5 (§6.22). Aclara que las pruebas son ilustrativas y que los parámetros se calibran con datos propios (§6.17).
+
+Aquí hay una limitación: el manual usa documentos individuales y cada fila de esta base ya es un grupo agregado. La dispersión medida será en general menor que la real, así que aprobar la prueba es una señal débil de homogeneidad.
+
+| Grupo | Criterio **[criterio propio]** | Uso |
+|---|---|---|
+| A. Utilizable | Coeficiente de hasta 0,5 de forma sistemática y unidad única | Entra al índice |
+| B. Con reserva | Coeficiente mayor que 0,5 o serie errática | Entra al índice principal, con resultado aparte que lo excluye |
+| C. No utilizable | Bienes únicos o muy diferenciados, como naves y maquinaria (§2.8, §2.36, §5.10), o sin cantidad válida | Va a "no descomponible" |
+
+La lista del grupo C se fija antes de ver los resultados del índice y se versiona en `config/`. No se imputan precios al grupo C: se informa cuánto valor representa. El manual permite imputar con la variación de productos similares (§2.57, §2.58), y esa opción queda como sensibilidad.
+
+## 5. Fórmulas
+
+### 5.1 Índice anual principal
+
+Cada par de años se compara mes con mes, solo con las celdas presentes en ambos (conjunto M). Cada combinación de celda y mes cuenta como un producto (§23.35 a §23.37).
+
+    Laspeyres   PL = Σ u(t)·q(t−1)  / Σ u(t−1)·q(t−1)     (16.5)
+    Paasche     PP = Σ u(t)·q(t)    / Σ u(t−1)·q(t)       (16.6)
+    Fisher      PF = √(PL · PP)                            (§16.21, §23.36)
+    Cantidad    QF = [V(t)/V(t−1)] / PF                    (16.4)
+
+Las sumas recorren todas las celdas y meses de M, y V se mide sobre M. Los eslabones anuales se multiplican, con 2012 = 100 (§16.78).
+
+- **Por qué Fisher:** trata ambos períodos de forma simétrica y la aduana entrega cantidades corrientes, lo que permite calcularlo (§2.73, §10.92).
+- **Por qué encadenar por año:** actualiza las ponderaciones y facilita incorporar productos (§2.73, §10.168).
+- **2026:** se compara enero a noviembre con los mismos meses de 2025. El eslabón se rotula como parcial.
+
+Los subíndices son cobre refinado, concentrados, total cobre, no cobre y total.
+
+### 5.2 Índices mensuales
+
+- **Variación a 12 meses:** Fisher de cada mes contra el mismo mes del año anterior (§23.16).
+- **Año móvil:** últimos 12 meses contra los 12 anteriores. Es el indicador más fiable de la tendencia anual con frecuencia mensual (§23.45, §23.98).
+- **No se encadena mes a mes**, por la deriva que producen los datos estacionales o volátiles (§10.92, §16.83 nota 62, capítulo 2 nota 30).
+
+### 5.3 Descomposición en dólares
+
+    ΔV total = efecto valor unitario + efecto cantidad + nuevos y discontinuados + no descomponible
+
+Los dos primeros se calculan con LMDI sobre las mismas celdas del Fisher. LMDI es una decisión del plan basada en otra literatura: su referencia debe citarse aparte. El reparto se contrasta con ln PF y ln QF, y se informa la diferencia.
+
+Las contribuciones de cada producto al Fisher se obtienen con su descomposición aditiva exacta (§17.70 a §17.73, ecuaciones 17.38 a 17.43).
+
+Con cruces por país y mes aparecerán más celdas sin pareja que con el código anual. Un código que siguió exportándose, pero cambió de destino o de mes, se informa como "sin celda comparable". La etiqueta "nuevo o discontinuado" queda para los códigos ausentes en todo el año.
+
+## 6. Cobre
+
+El manual no trata el contenido metálico, los cargos de tratamiento y refinación ni los precios provisorios. Lo que sigue combina sus principios con criterio propio.
+
+- **Cátodos:** es el caso más favorable para un IVU. Se contrasta con el precio internacional; el manual acepta la Bolsa de Metales de Londres como fuente secundaria (§11.66) y advierte que difiere de los precios de transacción (§11.67).
+- **Concentrados:** se calculan aparte. La ley, la humedad y los cargos de tratamiento cambian el valor por kilo sin que cambie el precio del cobre. El coeficiente de variación y la distancia al precio internacional se publican junto al índice.
+- **Sensibilidad híbrida:** se reemplaza el IVU de cátodos por el precio internacional dentro del índice agregado (§2.51 a §2.55, §12.57).
+- **Ventas "bajo condición":** los meses recientes son provisorios. Cada actualización recalcula la serie y conserva la versión anterior. El manual admite revisar los índices cuando llegan mejores datos (§10.160).
+
+## 7. Atípicos
+
+La detección se aplica a las variaciones de valor unitario, no a sus niveles (§10.180).
+
+1. Calcular la razón R de cada celda contra el mismo mes del año anterior.
+2. Transformarla para tratar igual alzas y bajas: S = 1 − Rm/R si R < Rm; S = R/Rm − 1 si R ≥ Rm, con Rm la mediana del grupo (§10.192).
+3. Marcar las celdas que se alejan más de C veces la distancia entre la mediana y los cuartiles. Se parte con C = 4 y se ensayan otros valores (§10.190, §10.191).
+4. Fijar una distancia mínima, para no marcar cambios pequeños, y agrupar códigos afines si hay pocas observaciones (§10.192). El 5% del manual es para cambios mensuales; aquí se calibra en el piloto.
+5. Ordenar las celdas marcadas por su impacto en el índice y revisar primero las mayores (§10.197).
+
+Ninguna celda se elimina automáticamente. Solo se corrige un error demostrable, como una cantidad desplazada por un factor de 10, y queda registrado. El índice principal conserva las celdas marcadas y se publica otro sin ellas. Aquí no es posible verificar con el exportador, como pide el manual (§2.71), y el informe lo declara.
+
+## 8. Cambios de arancel
+
+En 2016-2017 y 2021-2022 se usan las familias comparables del plan. El manual advierte que un cambio de clasificación puede hacer que no tenga sentido enlazar las series y recomienda recalcular hacia atrás al menos un año (§10.149).
+
+- Correspondencia de uno a uno: se enlaza directamente.
+- Varios códigos con la misma unidad y grupo A: se agrupan solo para ese eslabón, y luego se vuelve al código detallado.
+- Familias heterogéneas o con unidades distintas: "no descomponible".
+
+Los dos eslabones se publican con su cobertura.
+
+## 9. Control de calidad
+
+| Control | Qué se informa | Referencia |
+|---|---|---|
+| Cobertura | Porcentaje del valor en celdas comparables, por año y grupo | §2.39 |
+| Distancia entre Laspeyres y Paasche | PL/PP por eslabón | §16.84, §16.86 |
+| Deriva | Encadenado contra comparación directa 2012-2025, sobre familias arancelarias comparables | §16.85, §16.97, §23.98 |
+| Identidad | PF × QF = V(t)/V(t−1) | §16.9 |
+| Precio internacional | IVU de cátodos contra el precio del cobre | §11.66, §12.57 |
+| Referencia nacional | Contra el IVU de exportaciones del Banco Central | Ver abajo |
+
+La comparación directa importa porque el precio del cobre sube y baja, y encadenar no es apropiado cuando los precios oscilan (§16.85). Si la distancia es grande, se publican ambas series y se explica.
+
+**Banco Central de Chile.** Publica IVU trimestrales de exportaciones, calculados con registros de Aduanas mediante un Laspeyres de base móvil empalmado ([Estudio Económico Estadístico N.° 59](https://www.bcentral.cl/contenido/-/details/estudio-economico-estadistico-n-59)). Según ese estudio, las exportaciones se calculan por ítem arancelario, y el cobre y la fruta quedan exentos de algunos filtros. Las diferencias de fórmula, celda y filtros impiden esperar una coincidencia exacta. Para acercar la comparación se calculará también un Laspeyres por código.
+
+**Sensibilidades del índice**, de una en una: sin separar por país; año completo en vez de mes; peso bruto en todos los códigos; sin grupo B; sin atípicos; 6 dígitos; cobre con precio internacional. Se presenta el rango de resultados junto a la estimación principal.
+
+## 10. Pruebas numéricas con ejemplos del manual
+
+Repliqué estos ejemplos para usarlos como pruebas automáticas.
+
+| Ejemplo | Resultado esperado | Réplica |
+|---|---|---|
+| Tabla 6.2, ítems 1 a 3 | PL 83,08; PP 96,20; PF 89,40 | Coincide |
+| Tablas 23.1 y 23.2, encadenado, 1973 | PL 1,3994; PP 1,3791; PF 1,3892 (tabla 23.16) | Coincide, también 1971 y 1972 |
+| Las mismas, base fija, 1973 | PL 1,4144; PP 1,3536; PF 1,3837 (tabla 23.14) | Coincide, también 1971 y 1972 |
+
+Dos ejemplos del manual tienen erratas y no deben copiarse tal como están impresos:
+
+- **Tabla 6.1:** las cantidades del período t suman 52 (12 + 10 + 30), no 49. El valor unitario medio es 43,27 y el índice, 102,07; el manual imprime 45,92 y 108,33. La conclusión se mantiene: el IVU sube aunque ningún precio cambió.
+- **Tabla 2.1:** las cantidades de los dos períodos están intercambiadas respecto del texto. Con la tabla impresa el IVU es 1,48. Al intercambiarlas resulta 4,6/1,7 = 2,71, como dice §2.16, frente a una variación real de 2,0.
+
+## 11. Decisiones para el piloto 2024
+
+El piloto necesita también los datos de 2023, porque un índice compara dos años. Con ambos se resuelve:
+
+1. Si existe peso neto y si `CANTIDAD_MERCANCIA` es fiable.
+2. Qué parte del valor queda en celdas comparables al cruzar código, país y mes. Si la cobertura de no cobre resulta baja, se pasa a trimestre antes de eliminar el país (§6.22 admite ambas frecuencias).
+3. Qué umbral de dispersión y qué valor de C usar.
+4. Qué códigos forman el grupo C.
+
+Los umbrales se fijan con el piloto y no se cambian después de ver la serie completa.
+
+## Referencias
+
+- FMI, OIT, OCDE, Eurostat, CEPE y Banco Mundial (2009). *Export and Import Price Index Manual: Theory and Practice*. Capítulos usados: 2, 4, 5, 6, 10, 11, 12, 16, 17 y 23. [Ficha del FMI](https://www.imf.org/en/publications/manuals-guides/issues/2016/12/31/export-and-import-price-index-manual-theory-and-practice-19587).
+- Méndez, M. I. *Metodología de Cálculo de Índices de Valor Unitario de Exportaciones e Importaciones de Bienes*. Estudio Económico Estadístico N.° 59, Banco Central de Chile. Conviene confirmar en el PDF los detalles sobre filtros antes de citarlos.
