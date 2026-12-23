@@ -172,11 +172,11 @@ Los IVU siguen el *Export and Import Price Index Manual* del FMI (2009). El deta
 | **1. Descarga y referencias (terminada)** | Enlaces, manifiesto, `esquemas.toml` con las 19 columnas, códigos, clasificadores y tablas oficiales | 15 archivos anuales y 67 de referencia con SHA-256; una segunda ejecución no descarga nada |
 | **2. Piloto 2024 (terminada)** | Limpieza, indicadores y validación. Se agregan los datos de 2023 para probar el IVU y fijar cantidad, umbrales y cobertura | Criterios del IVU fijados; diferencia de hasta US$ 1 por código y mes contra la tabla mensual oficial, o explicada |
 | **3. Serie 2012–2026 (terminada)** | Dos esquemas, familias arancelarias y conciliación anual | Todas las diferencias documentadas, incluido el −3,34% de 2020 |
-| **4. Valor unitario y cantidad** | Fisher, LMDI y sensibilidad según `METODOLOGIA_IVU.md` | Las partes suman la variación total en cada año |
+| **4. Valor unitario y cantidad (terminada)** | Fisher, LMDI y sensibilidad según `METODOLOGIA_IVU.md` | Las partes suman la variación total en cada año |
 | **5. Informe y documentos** | Informe Quarto, README y metodología | `make all` reproduce todo desde cero |
 | **6. Publicación** | Revisión final y GitHub Pages | Tu autorización explícita antes de subir algo |
 
-El piloto está en `docs/piloto_2024.md`. La serie está en `docs/serie_2012_2026.md`. La fase 4 requiere tu aprobación.
+El piloto está en `docs/piloto_2024.md`. La serie está en `docs/serie_2012_2026.md`. Los índices están en `docs/indices_2012_2026.md`. La fase 5 requiere tu aprobación.
 
 ## 9. Validación y reproducibilidad
 
@@ -225,7 +225,9 @@ El piloto está en `docs/piloto_2024.md`. La serie está en `docs/serie_2012_202
 
 ## 12. Decisiones pendientes
 
-Para la fase 4: revisar y aprobar su detalle.
+Para la fase 5: preparar, revisar y aprobar su detalle.
+
+Antes de publicar (fase 6): leer las condiciones de uso del cuadro del Banco Central.
 
 No bloquean el avance:
 - Si envías la consulta a OIRS sobre reutilización de los datos. Puedo redactarla.
@@ -241,6 +243,7 @@ No bloquean el avance:
 - **Metodología de los IVU:** según el manual del FMI, como se detalla en `METODOLOGIA_IVU.md`. Aprobada el 22 de diciembre de 2026. La agregación entre productos se pondera por valor FOB.
 - **Fases 0, 1 y 2:** aprobadas y terminadas el 22 de diciembre de 2026.
 - **Fase 3:** aprobada y terminada el 23 de diciembre de 2026.
+- **Fase 4:** aprobada y terminada el 23 de diciembre de 2026. La respuesta principal cubre 2012–2025; 2025–2026 va aparte y es provisorio. Las series del Banco Mundial y del Banco Central se usan solo como contraste.
 - **Criterios del IVU:** fijados antes de calcular el índice (`METODOLOGIA_IVU.md`, sección 11).
 - **Ajustes tardíos:** el archivo es el cálculo principal y las cifras oficiales revisadas son la sensibilidad (por código y mes en 2018–2021, por código y año en 2022–2024). Si difieren más de 1 punto, se muestran ambas. Aprobado el 23 de diciembre de 2026.
 - **Frecuencia:** trimestres para no cobre en 2012–2013 y 2013–2014, con el cálculo mensual como sensibilidad. El cobre es mensual. Aprobado el 23 de diciembre de 2026.
@@ -248,12 +251,12 @@ No bloquean el avance:
 - **Registros inverosímiles:** la cifra oficial es la principal y al lado se muestra el total sin los registros marcados. Aprobado el 23 de diciembre de 2026.
 - **No cobre:** se muestra siempre con y sin atípicos, y con el litio como subíndice propio. Aprobado el 23 de diciembre de 2026.
 
-Las fases 4 a 6 son una propuesta sujeta a tu aprobación.
+Las fases 5 y 6 son una propuesta sujeta a tu aprobación.
 
 ## 14. Preguntas pendientes
 
 **Para ti**
-1. ¿Apruebas el detalle de la fase 4?
+1. ¿Preparo el detalle de la fase 5?
 2. ¿Quieres consultar a Aduanas (OIRS) sobre la reutilización de los datos?
 3. ¿Te sirve la licencia MIT para el código?
 4. ¿Qué nombre y visibilidad tendrá el repositorio en GitHub? Se puede decidir en la fase 6.
@@ -263,6 +266,6 @@ Las fases 4 a 6 son una propuesta sujeta a tu aprobación.
 
 ## 15. Próximo paso
 
-Revisar y aprobar el detalle de la fase 4: índices, descomposición y sensibilidad de la serie.
+Preparar el detalle de la fase 5: informe Quarto y documentos.
 
-Estado al 23 de diciembre de 2026: metodología de los IVU aprobada; fases 0 a 3 terminadas; fases 4 a 6 sin aprobar. Los datos de Aduanas están en `data/`, fuera de git.
+Estado al 23 de diciembre de 2026: metodología de los IVU aprobada; fases 0 a 4 terminadas; fases 5 y 6 sin aprobar. Los datos de Aduanas están en `data/`, fuera de git.

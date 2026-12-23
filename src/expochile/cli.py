@@ -4,6 +4,8 @@ import argparse
 import sys
 from typing import Any
 
+import duckdb
+
 from expochile import (
     base,
     celdas,
@@ -12,7 +14,10 @@ from expochile import (
     configuracion,
     descarga,
     esquemas,
+    externas,
     indicadores,
+    indices,
+    informe_indices,
     limpieza,
     referencias,
     resultados,
@@ -26,12 +31,16 @@ MANIFIESTO = RAIZ / "manifest" / "descargas.csv"
 FUENTES = RAIZ / "config" / "fuentes.toml"
 ESQUEMAS = RAIZ / "config" / "esquemas.toml"
 GRUPO_C = RAIZ / "config" / "grupo_c.toml"
+EXTERNAS = RAIZ / "config" / "externas.toml"
+MANIFIESTO_EXTERNAS = RAIZ / "manifest" / "externas.csv"
 REFERENCIAS = RAIZ / "data" / "limpios" / "referencias"
 SALIDAS = RAIZ / "data" / "limpios" / "salidas"
 PILOTO = RAIZ / "data" / "indicadores" / "piloto"
+INDICES = RAIZ / "data" / "indicadores" / "indices"
 SERIE = RAIZ / "data" / "indicadores" / "serie"
 VALIDACION = RAIZ / "docs" / "validacion.md"
 CONCILIACION = RAIZ / "docs" / "conciliacion.md"
+DETALLE_INDICES = RAIZ / "docs" / "indices_detalle.md"
 
 
 def descargar() -> None:
@@ -161,12 +170,65 @@ def serie() -> None:
             print(f"AVISO: {eslabon} cubre {min(anterior, actual):.1%} de no cobre")
 
 
+def descargar_externas() -> None:
+    config = descarga.cargar_fuentes(EXTERNAS)
+    cuenta = externas.actualizar(config, CRUDOS, MANIFIESTO_EXTERNAS)
+    print(", ".join(f"{estado}: {n}" for estado, n in cuenta.items()))
+
+
+def calcular_indices() -> None:
+    """Índices, descomposición, sensibilidad y contrastes de toda la serie."""
+    parametros = configuracion.cargar()
+    anios = configuracion.anios(parametros)
+    faltan = [a for a in anios if not (SALIDAS / f"{a}.parquet").exists()]
+    if faltan or not (REFERENCIAS / "oficial_codigo.parquet").exists():
+        raise limpieza.ErrorLimpieza("Faltan datos limpios: ejecuta make serie")
+    config = descarga.cargar_fuentes(EXTERNAS)
+    precio, central = externas.cargar(config, CRUDOS, MANIFIESTO_EXTERNAS)
+    precios = {(anio, mes): valor for anio, mes, valor in precio}
+    capitulos = base.cargar_capitulos_c(GRUPO_C)
+    inicio, respuesta = parametros["ivu"]["anio_base"], parametros["lectura"]["anio_respuesta"]
+    pares = [*((a - 1, a) for a in anios if a > inicio), (inicio, respuesta)]
+    trabajos = [
+        indices.Trabajo(parametros, capitulos, SALIDAS, REFERENCIAS, anterior, actual, precios)
+        for anterior, actual in pares
+    ]
+    *eslabones, directa = indices.calcular_todos(trabajos)
+    anual = indices.anual(eslabones, parametros)
+    mensual = indices.mensual(eslabones)
+    trimestral = {(serie, anio, t): valor for serie, anio, t, valor in central}
+    tablas = {
+        "anual": (indices.COLUMNAS_ANUAL, anual),
+        "descomposicion": (indices.COLUMNAS_DESCOMPOSICION, indices.descomposicion(eslabones)),
+        "mensual": (indices.COLUMNAS_MENSUAL, mensual),
+        "productos": (indices.COLUMNAS_PRODUCTOS, indices.productos(eslabones)),
+        "robustez": (indices.COLUMNAS_ROBUSTEZ, indices.robustez(anual, parametros)),
+        "directa": (
+            indices.COLUMNAS_DIRECTA,
+            indices.comparar_directa(anual, directa, parametros),
+        ),
+        "contrastes": (
+            indices.COLUMNAS_CONTRASTE,
+            indices.contrastes(
+                [*mensual, *indices.laspeyres_por_codigo(eslabones)], precios, trimestral
+            ),
+        ),
+    }
+    with duckdb.connect(config={"threads": 1}) as con:
+        for nombre, (columnas, filas) in tablas.items():
+            base.guardar_filas(con, columnas, filas, INDICES, nombre)
+            print(f"{nombre}: {len(filas)} filas")
+    informe_indices.escribir(tablas, parametros, DETALLE_INDICES)
+
+
 COMANDOS = {
     "descargar": descargar,
     "esquemas": verificar_esquemas,
     "referencias": construir_referencias,
     "piloto": piloto,
     "serie": serie,
+    "externas": descargar_externas,
+    "indices": calcular_indices,
 }
 ERRORES = (
     configuracion.ErrorConfiguracion,
@@ -176,6 +238,7 @@ ERRORES = (
     limpieza.ErrorLimpieza,
     celdas.ErrorCriterio,
     referencias.ErrorReferencia,
+    externas.ErrorExternas,
 )
 
 

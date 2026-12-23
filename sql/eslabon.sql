@@ -3,7 +3,7 @@
 CREATE OR REPLACE TABLE filas_ivu AS
 WITH filas AS (
     SELECT * FROM origen_ivu
-    WHERE anio IN (getvariable('anio_actual') - 1, getvariable('anio_actual'))
+    WHERE anio IN (getvariable('anio_anterior'), getvariable('anio_actual'))
         AND mes <= (SELECT max(mes) FROM salidas WHERE anio = getvariable('anio_actual'))
 )
 SELECT

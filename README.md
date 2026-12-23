@@ -6,7 +6,9 @@ Proceso reproducible para descargar, limpiar y validar las operaciones de salida
 
 ## Estado
 
-Fase 3 terminada: serie 2012–2026 con limpieza, indicadores básicos, familias arancelarias y conciliación con Aduanas. El índice de valor unitario existe solo para el piloto 2023–2024.
+Fase 4 terminada: índices de valor unitario y de cantidad, y descomposición en dólares, para 2012–2026.
+
+Entre 2012 y 2025, 87% del aumento de las exportaciones de cobre corresponde al valor unitario y 71% del aumento de no cobre corresponde a la cantidad. Los resultados, sus variantes y sus límites están en [`docs/indices_2012_2026.md`](docs/indices_2012_2026.md).
 
 ## Instalación
 
@@ -26,11 +28,13 @@ make descargar
 make referencias
 make piloto
 make serie
+make externas
+make indices
 ```
 
-`make descargar` baja unos 117 MB desde el sitio de Aduanas y puede tardar cerca de ocho minutos la primera vez. Después solo descarga lo que cambió y conserva las versiones anteriores. `make referencias` convierte códigos, clasificadores, correlaciones y tablas oficiales a Parquet. `make piloto` limpia los años necesarios y escribe los resultados en `data/indicadores/piloto/`; tarda unos diez segundos. `make serie` procesa los 15 años en menos de un minuto y escribe `data/indicadores/serie/`, `docs/validacion.md` y `docs/conciliacion.md`.
+`make descargar` baja unos 117 MB desde el sitio de Aduanas y puede tardar cerca de ocho minutos la primera vez. Después solo descarga lo que cambió y conserva las versiones anteriores. `make referencias` convierte códigos, clasificadores, correlaciones y tablas oficiales a Parquet. `make piloto` limpia los años necesarios y escribe los resultados en `data/indicadores/piloto/`; tarda unos diez segundos. `make serie` procesa los 15 años en menos de un minuto y escribe `data/indicadores/serie/`, `docs/validacion.md` y `docs/conciliacion.md`. `make externas` descarga las dos series de contraste, del Banco Mundial y del Banco Central. `make indices` tarda cerca de un minuto con cuatro procesos, usa unos 3 GB de memoria y escribe `data/indicadores/indices/` y `docs/indices_detalle.md`.
 
-Los datos de Aduanas quedan en `data/`, fuera del repositorio. `manifest/descargas.csv` registra la URL, la fecha y el SHA-256 de cada archivo.
+Los datos de Aduanas quedan en `data/`, fuera del repositorio. `manifest/descargas.csv` registra la URL, la fecha y el SHA-256 de cada archivo, y `manifest/externas.csv` hace lo mismo con las series de contraste.
 
 ## Documentos
 
@@ -39,6 +43,8 @@ Los datos de Aduanas quedan en `data/`, fuera del repositorio. `manifest/descarg
 - [`docs/hallazgos_fase1.md`](docs/hallazgos_fase1.md): qué contienen los archivos y sus limitaciones.
 - [`docs/piloto_2024.md`](docs/piloto_2024.md): resultados del piloto, sensibilidad y límites.
 - [`docs/serie_2012_2026.md`](docs/serie_2012_2026.md): serie, registros inverosímiles, conciliación y cobertura.
+- [`docs/indices_2012_2026.md`](docs/indices_2012_2026.md): cuánto se debe a valor unitario y cuánto a cantidad.
+- [`docs/indices_detalle.md`](docs/indices_detalle.md): todas las tablas de índices, variantes y contrastes.
 - [`docs/conciliacion.md`](docs/conciliacion.md): diferencias anuales con Aduanas, por código.
 - [`docs/validacion.md`](docs/validacion.md): contraste con las tablas oficiales.
 - [`config/parametros.toml`](config/parametros.toml): parámetros del proyecto.

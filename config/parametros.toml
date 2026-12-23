@@ -23,6 +23,18 @@ tipos_operacion = [
 # Diferencia máxima, por código y mes, contra la tabla mensual oficial.
 tolerancia_usd = 1.0
 
+[revisiones]
+# Años en que la tabla mensual de Aduanas trae las cifras revisadas. En los demás
+# se usa la tabla anual, y en 2025 y 2026 todavía no hay revisión.
+anios_mensuales = [2018, 2019, 2020, 2021]
+
+[lectura]
+# Reglas de METODOLOGIA_IVU.md, sección 12. Se fijaron antes de calcular la serie.
+anio_respuesta = 2025
+laspeyres_paasche_min = 0.95
+laspeyres_paasche_max = 1.05
+distancia_directa_max = 0.05
+
 [registros_inverosimiles]
 # Se marca un registro que cumple las tres condiciones: FOB mínimo en US$, valor
 # unitario contra la mediana de su código en el año y FOB ajustado contra el

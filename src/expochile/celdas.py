@@ -58,20 +58,34 @@ def fijar(con: duckdb.DuckDBPyConnection, nombre: str, valor: str | float) -> No
     con.execute(f"SET VARIABLE {nombre} = {literal}")
 
 
-def construir(con: duckdb.DuckDBPyConnection, anio_actual: int, filas: str) -> None:
+def construir(
+    con: duckdb.DuckDBPyConnection,
+    anio_actual: int,
+    filas: str,
+    *,
+    anio_anterior: int | None = None,
+    frecuencia: str | None = None,
+    seis_digitos: bool = False,
+) -> None:
     """Crea celdas y celdas_clasificadas a partir de una consulta de filas.
 
     La consulta debe entregar las columnas de exportaciones con el FOB y la
-    cantidad de la variante que se quiere calcular.
+    cantidad de la variante que se quiere calcular. La frecuencia puede ser mes,
+    trimestre (solo no cobre) o anio; si falta, se aplica la regla del eslabón.
     """
     fijar(con, "anio_actual", anio_actual)
-    trimestral = con.execute(
-        "SELECT count(*) FROM eslabones_trimestrales WHERE anio = $1", [anio_actual]
-    ).fetchall()[0][0]
-    general = con.execute("SELECT getvariable('frecuencia_general')").fetchall()[0][0]
-    fijar(con, "frecuencia", "trimestre" if trimestral else general)
+    fijar(con, "anio_anterior", anio_actual - 1 if anio_anterior is None else anio_anterior)
+    if frecuencia is None:
+        trimestral = con.execute(
+            "SELECT count(*) FROM eslabones_trimestrales WHERE anio = $1", [anio_actual]
+        ).fetchall()[0][0]
+        general = con.execute("SELECT getvariable('frecuencia_general')").fetchall()[0][0]
+        frecuencia = "trimestre" if trimestral else general
+    fijar(con, "frecuencia", frecuencia)
     con.execute(f"CREATE OR REPLACE TEMP VIEW origen_ivu AS {filas}")
     con.execute(leer_sql("eslabon"))
+    if seis_digitos:
+        con.execute(leer_sql("seis_digitos"))
     con.execute(leer_sql("celdas"))
     con.execute(leer_sql("clasificar_celdas"))
     con.execute(leer_sql("familias_excluidas"))

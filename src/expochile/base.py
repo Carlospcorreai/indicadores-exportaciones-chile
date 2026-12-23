@@ -1,6 +1,8 @@
 """Conexión de DuckDB con las tablas limpias, y ejecución de los SQL."""
 
+import csv
 import os
+import tempfile
 import tomllib
 from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
@@ -17,10 +19,13 @@ MAXIMO_CSV = 1_000_000
 
 @contextmanager
 def conectar(
-    parametros: dict[str, Any], salidas: Sequence[Path], referencias: Path
+    parametros: dict[str, Any],
+    salidas: Sequence[Path],
+    referencias: Path,
+    ajustes: dict[str, Any] | None = None,
 ) -> Iterator[duckdb.DuckDBPyConnection]:
     """Registra las salidas de los años pedidos, las referencias y exportaciones."""
-    with duckdb.connect() as con:
+    with duckdb.connect(config=ajustes or {}) as con:
         con.read_parquet([str(ruta) for ruta in salidas]).create_view("salidas")
         for ruta in sorted(referencias.glob("*.parquet")):
             con.read_parquet(str(ruta)).create_view(ruta.stem)
@@ -58,3 +63,21 @@ def guardar(con: duckdb.DuckDBPyConnection, consulta: str, destino: Path, nombre
 def cargar_capitulos_c(ruta: Path) -> list[str]:
     with ruta.open("rb") as archivo:
         return list(tomllib.load(archivo)["capitulos"])
+
+
+def guardar_filas(
+    con: duckdb.DuckDBPyConnection,
+    columnas: dict[str, str],
+    filas: Sequence[tuple[Any, ...]],
+    destino: Path,
+    nombre: str,
+) -> None:
+    """Guarda registros calculados en Python. Pasa por un CSV: es mucho más rápido."""
+    with tempfile.TemporaryDirectory() as carpeta:
+        ruta = Path(carpeta) / "filas.csv"
+        with ruta.open("w", encoding="utf-8", newline="") as archivo:
+            escritor = csv.writer(archivo)
+            escritor.writerow(columnas)
+            escritor.writerows(filas)
+        con.read_csv(str(ruta), header=True, columns=columnas).create_view("filas", replace=True)
+        guardar(con, "SELECT * FROM filas", destino, nombre)

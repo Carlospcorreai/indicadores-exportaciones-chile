@@ -1,0 +1,22 @@
+# Series externas, solo para contrastar los índices. No entran al cálculo
+# principal. Los datos quedan en data/ y no se publican.
+
+[banco_mundial]
+# Commodity Price Data. La página del Banco Mundial enlaza la licencia CC BY 4.0.
+pagina = "https://www.worldbank.org/en/research/commodity-markets"
+host = "thedocs.worldbank.org"
+patron = '^CMO-Historical-Data-Monthly\.xlsx$'
+hoja = "Monthly Prices"
+columna = "Copper"
+unidad = "($/mt)"
+
+[banco_central]
+# Índice de precios de exportaciones, trimestral, 2018 = 100. Revisar las
+# condiciones de uso antes de publicar cualquier cifra.
+pagina = "https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_BDP/MN_BDP42/BP6M_IND_EXPORT_CR2018_B"
+
+[banco_central.series]
+"F068.U23.INP.A1.0.C.Z.Z.Z.Z.Z.18.0.T" = "Total cobre"
+"F068.U23.INP.A2.0.C.Z.Z.Z.Z.Z.18.0.T" = "Cobre refinado"
+"F068.U23.INP.A3.0.C.Z.Z.Z.Z.Z.18.0.T" = "Concentrados de cobre"
+"F068.U23.INP.Z.0.C.Z.Z.Z.Z.Z.18.0.T" = "Total"

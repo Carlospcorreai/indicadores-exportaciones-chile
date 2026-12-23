@@ -72,6 +72,15 @@ def test_piloto_fuera_de_la_serie(parametros):
         validar(parametros)
 
 
+def test_reglas_de_lectura_coherentes(parametros):
+    parametros["revisiones"]["anios_mensuales"] = [2011]
+    parametros["lectura"] |= {"anio_respuesta": 2012, "laspeyres_paasche_min": 1.1}
+    with pytest.raises(ErrorConfiguracion) as error:
+        validar(parametros)
+    for texto in ("anios_mensuales", "anio_respuesta", "Laspeyres/Paasche"):
+        assert texto in str(error.value)
+
+
 def test_archivo_mal_formado(tmp_path):
     ruta = tmp_path / "parametros.toml"
     ruta.write_text("[periodo\n", encoding="utf-8")

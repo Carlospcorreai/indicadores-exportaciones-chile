@@ -17,6 +17,13 @@ CLAVES: dict[str, dict[str, type]] = {
     },
     "exportaciones": {"tipos_operacion": list},
     "validacion": {"tolerancia_usd": float},
+    "revisiones": {"anios_mensuales": list},
+    "lectura": {
+        "anio_respuesta": int,
+        "laspeyres_paasche_min": float,
+        "laspeyres_paasche_max": float,
+        "distancia_directa_max": float,
+    },
     "registros_inverosimiles": {
         "fob_minimo": float,
         "veces_mediana": float,
@@ -123,6 +130,14 @@ def _errores_de_valores(parametros: dict[str, Any]) -> list[str]:
 
     if parametros["validacion"]["tolerancia_usd"] < 0:
         errores.append("validacion.tolerancia_usd no puede ser negativa")
+
+    if not set(parametros["revisiones"]["anios_mensuales"]) <= set(serie):
+        errores.append("revisiones.anios_mensuales tiene años fuera de la serie")
+    lectura = parametros["lectura"]
+    if serie and lectura["anio_respuesta"] not in serie[1:]:
+        errores.append("lectura.anio_respuesta está fuera de la serie")
+    if not 0 < lectura["laspeyres_paasche_min"] < 1 < lectura["laspeyres_paasche_max"]:
+        errores.append("lectura: los límites de Laspeyres/Paasche deben rodear a 1")
 
     for clave, valor in parametros["registros_inverosimiles"].items():
         if valor <= 0:

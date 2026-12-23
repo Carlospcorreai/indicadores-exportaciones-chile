@@ -7,7 +7,8 @@ WITH filas AS (
         f.codigo,
         CASE WHEN f.codigo IN (SELECT codigo FROM codigos_sin_pais) THEN 'TODOS'
              ELSE coalesce(f.pais, '') END AS pais,
-        CASE WHEN getvariable('frecuencia') = 'trimestre' AND f.grupo = 'No cobre'
+        CASE WHEN getvariable('frecuencia') = 'anio' THEN 0
+             WHEN getvariable('frecuencia') = 'trimestre' AND f.grupo = 'No cobre'
                  THEN (f.mes + 2) // 3
              ELSE f.mes END AS periodo,
         f.es_servicio,
@@ -21,7 +22,7 @@ WITH filas AS (
     FROM filas_ivu AS f
     LEFT JOIN conversiones AS c ON c.unidad = f.unidad
     WHERE f.fob IS NOT NULL
-        AND f.anio IN (getvariable('anio_actual') - 1, getvariable('anio_actual'))
+        AND f.anio IN (getvariable('anio_anterior'), getvariable('anio_actual'))
 ),
 sumas AS (
     SELECT

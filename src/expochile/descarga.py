@@ -4,6 +4,9 @@ import csv
 import hashlib
 import http.client
 import os
+import ssl
+import subprocess
+import sys
 import time
 import tomllib
 import urllib.error
@@ -11,6 +14,7 @@ import urllib.request
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
+from functools import cache
 from pathlib import Path
 from typing import Any
 
@@ -24,6 +28,7 @@ AGENTE = "expochile/0.1"
 INTENTOS = 4
 ESPERA_S = 2.0
 TIEMPO_MAX_S = 60
+RAICES_MACOS = "/System/Library/Keychains/SystemRootCertificates.keychain"
 FIRMAS = {".zip": b"PK\x03\x04", ".xlsx": b"PK\x03\x04", ".rar": b"Rar!"}
 
 Fila = dict[str, str]
@@ -64,12 +69,28 @@ def rutas_vigentes(manifiesto: Path, crudos: Path) -> dict[str, Path]:
     return rutas
 
 
+@cache
+def _contexto() -> ssl.SSLContext:
+    """Verificación normal de certificados, más las raíces propias de macOS.
+
+    El archivo que usa Python en macOS no trae todas las raíces del sistema.
+    """
+    contexto = ssl.create_default_context()
+    if sys.platform == "darwin":
+        raices = subprocess.run(
+            ["/usr/bin/security", "find-certificate", "-a", "-p", RAICES_MACOS],
+            capture_output=True, text=True, check=True,
+        )  # fmt: skip
+        contexto.load_verify_locations(cadata=raices.stdout)
+    return contexto
+
+
 def _abrir(url: str, metodo: str = "GET") -> Any:
     """Abre la URL con reintentos ante fallas de red o del servidor."""
     pedido = urllib.request.Request(url, method=metodo, headers={"User-Agent": AGENTE})
     for intento in range(1, INTENTOS + 1):
         try:
-            return urllib.request.urlopen(pedido, timeout=TIEMPO_MAX_S)
+            return urllib.request.urlopen(pedido, timeout=TIEMPO_MAX_S, context=_contexto())
         except urllib.error.HTTPError as error:
             if error.code < 500 or intento == INTENTOS:
                 raise ErrorDescarga(f"{url}: HTTP {error.code}") from error
@@ -151,7 +172,7 @@ def _problema(ruta: Path, nombre: str, esperado: str) -> str:
     return ""
 
 
-def _guardar_manifiesto(ruta: Path, filas: list[Fila]) -> None:
+def guardar_manifiesto(ruta: Path, filas: list[Fila]) -> None:
     ruta.parent.mkdir(parents=True, exist_ok=True)
     temporal = ruta.with_suffix(".tmp")
     with temporal.open("w", encoding="utf-8", newline="") as archivo:
@@ -204,9 +225,9 @@ def actualizar(
             filas.append(nueva)
             estado = "modificados" if actual else "nuevos"
             if actual:
-                informar(f"AVISO: {recurso.clave} cambió en el sitio de Aduanas")
+                informar(f"AVISO: {recurso.clave} cambió en el sitio de origen")
         cuenta[estado] += 1
-        _guardar_manifiesto(manifiesto, filas)
+        guardar_manifiesto(manifiesto, filas)
         informar(f"{recurso.clave}: {recurso.nombre} ({int(nueva['bytes']) / 1e6:.1f} MB)")
     return cuenta
 

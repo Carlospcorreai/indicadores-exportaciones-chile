@@ -62,3 +62,41 @@ def crear_tabla(con: duckdb.DuckDBPyConnection) -> None:
     ]
     if filas:
         con.executemany("INSERT INTO familias VALUES (?, ?, ?, ?, ?)", filas)
+
+
+def crear_directa(con: duckdb.DuckDBPyConnection, anterior: int, actual: int) -> None:
+    """Familias que comparan dos años con todos los cambios de arancel entre ellos.
+
+    Une las correlaciones de cada versión: un código intermedio puede vincular
+    códigos antiguos y nuevos que ninguna tabla relaciona de forma directa.
+    """
+    versiones = con.execute(
+        "SELECT version_arancel($1), version_arancel($2)", [anterior, actual]
+    ).fetchall()[0]
+    pares = con.execute(
+        """
+        SELECT DISTINCT version_origen, version_destino, codigo_origen, codigo_destino
+        FROM correlacion_arancel
+        WHERE codigo_origen IS NOT NULL AND codigo_destino IS NOT NULL ORDER BY ALL
+        """
+    ).fetchall()
+
+    def nodo(version: int, codigo: str) -> str:
+        etapa = {versiones[0]: "antes", versiones[1]: "despues"}.get(version, "medio")
+        return f"{etapa}:{codigo}"
+
+    # agrupar() trabaja con dos lados; aquí todos los nodos van en ambos.
+    enlaces = [(nodo(o, a), nodo(d, b)) for o, d, a, b in pares]
+    enlaces += [(n, n) for n in sorted({n for par in enlaces for n in par})]
+    filas = []
+    for nodos, _ in agrupar(enlaces):
+        antiguos = [n.split(":")[1] for n in nodos if n.startswith("antes:")]
+        nuevos = [n.split(":")[1] for n in nodos if n.startswith("despues:")]
+        if not antiguos or not nuevos or (antiguos == nuevos and len(antiguos) == 1):
+            continue
+        clase = tipo(antiguos, nuevos)
+        filas += [(actual, anterior, c, nuevos[0], clase) for c in antiguos]
+        filas += [(actual, actual, c, nuevos[0], clase) for c in nuevos]
+    con.execute("DELETE FROM familias WHERE eslabon = $1", [actual])
+    if filas:
+        con.executemany("INSERT INTO familias VALUES (?, ?, ?, ?, ?)", filas)
