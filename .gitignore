@@ -2,6 +2,7 @@
 data/crudos/
 data/limpios/
 data/indicadores/piloto/
+data/indicadores/serie/
 
 # Bases DuckDB
 *.duckdb

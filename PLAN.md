@@ -74,7 +74,7 @@ Leí completos los 25 archivos anuales, en memoria y sin guardarlos.
 
 | Supuesto | Se confirma en |
 |---|---|
-| Las diferencias de 2017–2024 se deben a revisiones posteriores de Aduanas que no llegaron a los archivos | Parcialmente: es verosímil en cobre, litio, celulosa y fruta, pero en 2019 la diferencia viene de semillas (`docs/hallazgos_fase1.md`, sección 3). Se concilia en la fase 3 |
+| Las diferencias de 2017–2024 se deben a revisiones posteriores de Aduanas que no llegaron a los archivos | Parcialmente: es verosímil en cobre, litio, celulosa y fruta, pero en 2019 la diferencia viene de semillas (`docs/hallazgos_fase1.md`, sección 3). Conciliado por código en `docs/conciliacion.md` |
 | El ajuste IVV se registra en el mes de la exportación original y no en el del informe | Confirmado en la fase 1 |
 | El clasificador 2017 tiene la misma estructura que los de 2012 y 2022 | Confirmado en la fase 1 |
 | Los cambios del arancel se concentran en 2016–2017 y 2021–2022 | Descartado en la fase 1: también cambió en 2020, con efecto en litio |
@@ -171,12 +171,12 @@ Los IVU siguen el *Export and Import Price Index Manual* del FMI (2009). El deta
 | **0. Base (terminada)** | Instalar `uv`, crear estructura, git local y configuración | `make test` corre en limpio |
 | **1. Descarga y referencias (terminada)** | Enlaces, manifiesto, `esquemas.toml` con las 19 columnas, códigos, clasificadores y tablas oficiales | 15 archivos anuales y 67 de referencia con SHA-256; una segunda ejecución no descarga nada |
 | **2. Piloto 2024 (terminada)** | Limpieza, indicadores y validación. Se agregan los datos de 2023 para probar el IVU y fijar cantidad, umbrales y cobertura | Criterios del IVU fijados; diferencia de hasta US$ 1 por código y mes contra la tabla mensual oficial, o explicada |
-| **3. Serie 2012–2026** | Dos esquemas, familias arancelarias y conciliación anual | Todas las diferencias documentadas, incluido el −3,34% de 2020 |
+| **3. Serie 2012–2026 (terminada)** | Dos esquemas, familias arancelarias y conciliación anual | Todas las diferencias documentadas, incluido el −3,34% de 2020 |
 | **4. Valor unitario y cantidad** | Fisher, LMDI y sensibilidad según `METODOLOGIA_IVU.md` | Las partes suman la variación total en cada año |
 | **5. Informe y documentos** | Informe Quarto, README y metodología | `make all` reproduce todo desde cero |
 | **6. Publicación** | Revisión final y GitHub Pages | Tu autorización explícita antes de subir algo |
 
-El piloto está en `docs/piloto_2024.md`. La extensión de la serie requiere tu aprobación.
+El piloto está en `docs/piloto_2024.md`. La serie está en `docs/serie_2012_2026.md`. La fase 4 requiere tu aprobación.
 
 ## 9. Validación y reproducibilidad
 
@@ -220,14 +220,13 @@ El piloto está en `docs/piloto_2024.md`. La extensión de la serie requiere tu 
 | Los archivos de 2018–2025 no incorporan los ajustes tardíos: el segundo semestre queda con valores provisorios | Conciliar por código y mes; mostrar cuánto cambia la conclusión. Afecta al cobre (sobre todo en 2020), al litio (2023) y al eslabón 2017–2018 |
 | El cambio de arancel genera efectos falsos | Familias comparables y prueba a 6 dígitos |
 | El valor unitario refleja mezcla y no precio | Celdas por país y mes, prueba de homogeneidad y lenguaje prudente |
-| El cruce por país y mes deja muchas celdas sin par | El piloto supera el mínimo de 80%, así que se mantiene el mes. El proceso se detiene si un año no lo cumple |
+| El cruce por país y mes deja muchas celdas sin par | El piloto supera el mínimo de 80%, así que se mantiene el mes. El piloto se detiene si no lo cumple; `make serie` avisa qué eslabones quedan bajo el mínimo |
 | Pocos registros con valores inverosímiles distorsionan el índice de no cobre | Mostrar el resultado con y sin atípicos, y listar esos registros sin corregirlos |
 
 ## 12. Decisiones pendientes
 
-Para la fase 3:
-- Cómo tratar los ajustes tardíos en el IVU. Propongo usar los archivos en el cálculo principal y agregar una sensibilidad con el valor llevado a la cifra oficial revisada: por código y mes en 2018–2021, y por código y año en 2022–2024. En el piloto, ambas cifras difieren hasta 0,7 puntos en cobre 2023–2024 y 4,8 en litio.
-- Cómo presentar no cobre. Propongo mostrar siempre el resultado con y sin atípicos, y el litio como subíndice propio.
+Para la fase 4:
+- Familias que solo dividen o unen códigos. La regla vigente las excluye si no cumplen el grupo A, y deja 2016–2017 (75,3%) y 2021–2022 (79,6%) bajo el mínimo de 80% en no cobre. Propongo aplicar esa prueba solo a las familias n a n.
 
 No bloquean el avance:
 - Si envías la consulta a OIRS sobre reutilización de los datos. Puedo redactarla.
@@ -242,26 +241,28 @@ No bloquean el avance:
 - **Ejecución:** en tu Mac, con un comando.
 - **Metodología de los IVU:** según el manual del FMI, como se detalla en `METODOLOGIA_IVU.md`. Aprobada el 22 de diciembre de 2026. La agregación entre productos se pondera por valor FOB.
 - **Fases 0, 1 y 2:** aprobadas y terminadas el 22 de diciembre de 2026.
+- **Fase 3:** aprobada y terminada el 23 de diciembre de 2026.
 - **Criterios del IVU:** fijados antes de calcular el índice (`METODOLOGIA_IVU.md`, sección 11).
+- **Ajustes tardíos:** el archivo es el cálculo principal y las cifras oficiales revisadas son la sensibilidad (por código y mes en 2018–2021, por código y año en 2022–2024). Si difieren más de 1 punto, se muestran ambas. Aprobado el 23 de diciembre de 2026.
+- **Frecuencia:** trimestres para no cobre en 2012–2013 y 2013–2014, con el cálculo mensual como sensibilidad. El cobre es mensual. Aprobado el 23 de diciembre de 2026.
+- **Registros inverosímiles:** la cifra oficial es la principal y al lado se muestra el total sin los registros marcados. Aprobado el 23 de diciembre de 2026.
+- **No cobre:** se muestra siempre con y sin atípicos, y con el litio como subíndice propio. Aprobado el 23 de diciembre de 2026.
 
-Las fases 3 a 6 son una propuesta sujeta a tu aprobación.
+Las fases 4 a 6 son una propuesta sujeta a tu aprobación.
 
 ## 14. Preguntas pendientes
 
 **Para ti**
-1. ¿Quieres que prepare el detalle de la fase 3?
-2. ¿Apruebas las propuestas de la sección 12 sobre ajustes tardíos y no cobre? Se necesitan en la fase 3.
-3. ¿Quieres consultar a Aduanas (OIRS) sobre la reutilización de los datos?
-4. ¿Te sirve la licencia MIT para el código?
-5. ¿Qué nombre y visibilidad tendrá el repositorio en GitHub? Se puede decidir en la fase 6.
+1. ¿Apruebas el cambio propuesto para las familias arancelarias (sección 12)? Se necesita en la fase 4.
+2. ¿Quieres consultar a Aduanas (OIRS) sobre la reutilización de los datos?
+3. ¿Te sirve la licencia MIT para el código?
+4. ¿Qué nombre y visibilidad tendrá el repositorio en GitHub? Se puede decidir en la fase 6.
 
 **Por resolver con los datos**
-1. ¿Cuánto de las diferencias de 2017–2024 se debe a ajustes tardíos? Mayo de 2019 (+7,9%) ya se explicó: son semillas de maíz y girasol.
-2. ¿Qué códigos arancelarios cambian entre versiones y cuáles no se pueden vincular?
-3. ¿Cuál es la cifra del Banco Central en su fuente original y qué explica la diferencia con Aduanas?
+1. ¿Cuál es la cifra del Banco Central en su fuente original y qué explica la diferencia con Aduanas?
 
 ## 15. Próximo paso
 
-Revisar los resultados del piloto y decidir si se prepara la fase 3: serie 2012–2026, familias arancelarias y conciliación anual.
+Decidir el tratamiento de las familias arancelarias y revisar el detalle de la fase 4: índices, descomposición y sensibilidad de la serie.
 
-Estado al 22 de diciembre de 2026: metodología de los IVU aprobada; fases 0, 1 y 2 terminadas; fases 3 a 6 sin aprobar. Los datos de Aduanas están en `data/`, fuera de git.
+Estado al 23 de diciembre de 2026: metodología de los IVU aprobada; fases 0 a 3 terminadas; fases 4 a 6 sin aprobar. Los datos de Aduanas están en `data/`, fuera de git.

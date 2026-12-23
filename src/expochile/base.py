@@ -9,7 +9,10 @@ from typing import Any
 
 import duckdb
 
+from expochile import familias
+
 SQL = Path(__file__).resolve().parents[2] / "sql"
+MAXIMO_CSV = 1_000_000
 
 
 @contextmanager
@@ -25,6 +28,7 @@ def conectar(
         tipos = [(tipo,) for tipo in parametros["exportaciones"]["tipos_operacion"]]
         con.executemany("INSERT INTO tipos_exportacion VALUES (?)", tipos)
         con.execute(leer_sql("exportaciones"))
+        familias.crear_tabla(con)
         yield con
 
 
@@ -33,10 +37,14 @@ def leer_sql(nombre: str) -> str:
 
 
 def guardar(con: duckdb.DuckDBPyConnection, consulta: str, destino: Path, nombre: str) -> int:
-    """Escribe el resultado en Parquet y CSV, y devuelve la cantidad de filas."""
+    """Escribe el resultado en Parquet y CSV, y devuelve la cantidad de filas.
+
+    Las tablas de más de un millón de filas quedan solo en Parquet.
+    """
     destino.mkdir(parents=True, exist_ok=True)
     con.execute(f"CREATE OR REPLACE TEMP TABLE resultado AS {consulta.strip().rstrip(';')}")
-    for extension in ("parquet", "csv"):
+    filas = int(con.execute("SELECT count(*) FROM resultado").fetchall()[0][0])
+    for extension in ("parquet", "csv") if filas <= MAXIMO_CSV else ("parquet",):
         parcial = destino / f"{nombre}.{extension}.parcial"
         tabla = con.table("resultado")
         if extension == "parquet":
@@ -44,7 +52,7 @@ def guardar(con: duckdb.DuckDBPyConnection, consulta: str, destino: Path, nombre
         else:
             tabla.write_csv(str(parcial))
         os.replace(parcial, destino / f"{nombre}.{extension}")
-    return int(con.execute("SELECT count(*) FROM resultado").fetchall()[0][0])
+    return filas
 
 
 def cargar_capitulos_c(ruta: Path) -> list[str]:

@@ -17,6 +17,11 @@ CLAVES: dict[str, dict[str, type]] = {
     },
     "exportaciones": {"tipos_operacion": list},
     "validacion": {"tolerancia_usd": float},
+    "registros_inverosimiles": {
+        "fob_minimo": float,
+        "veces_mediana": float,
+        "veces_original": float,
+    },
     "ivu": {
         "formula": str,
         "comparacion": str,
@@ -30,6 +35,8 @@ CLAVES: dict[str, dict[str, type]] = {
     },
     "ivu.criterios": {
         "frecuencia_celda": str,
+        "eslabones_trimestrales": list,
+        "familias_con_prueba": list,
         "cobertura_minima": float,
         "prioridad_cantidad": list,
         "coeficiente_variacion_max": float,
@@ -117,6 +124,10 @@ def _errores_de_valores(parametros: dict[str, Any]) -> list[str]:
     if parametros["validacion"]["tolerancia_usd"] < 0:
         errores.append("validacion.tolerancia_usd no puede ser negativa")
 
+    for clave, valor in parametros["registros_inverosimiles"].items():
+        if valor <= 0:
+            errores.append(f"registros_inverosimiles.{clave} debe ser positivo")
+
     ivu = parametros["ivu"]
     if serie and ivu["anio_base"] not in serie:
         errores.append("ivu.anio_base está fuera de la serie")
@@ -128,6 +139,8 @@ def _errores_de_valores(parametros: dict[str, Any]) -> list[str]:
         errores.append("ivu.criterios.frecuencia_celda debe ser mes o trimestre")
     if criterios["prioridad_cantidad"] != ["CANTIDAD_MERCANCIA", "PESO_BRUTO_KG"]:
         errores.append("ivu.criterios.prioridad_cantidad no corresponde al método")
+    if not set(criterios["eslabones_trimestrales"]) <= set(serie[1:]):
+        errores.append("ivu.criterios.eslabones_trimestrales tiene años fuera de la serie")
     for clave, tipo in CLAVES["ivu.criterios"].items():
         if tipo in (int, float) and criterios[clave] <= 0:
             errores.append(f"ivu.criterios.{clave} debe ser positivo")

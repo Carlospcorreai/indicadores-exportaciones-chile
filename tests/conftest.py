@@ -10,6 +10,16 @@ import pytest
 
 from expochile import base, celdas, cli, configuracion, limpieza
 
+CORRELACION = [
+    (2017, 2022, "74031100", "74031100"),
+    (2017, 2022, "08061010", "08061010"),
+    # Un código que se divide, uno que cambia de número y dos que se unen.
+    (2017, 2022, "22042100", "22042168"),
+    (2017, 2022, "22042100", "22042169"),
+    (2017, 2022, "28369120", "28369130"),
+    (2017, 2022, "44123910", "44123900"),
+    (2017, 2022, "44123990", "44123900"),
+]
 COLUMNAS = [*limpieza.DIMENSIONES, *limpieza.MEDIDAS]
 CLASIFICADOR = [
     ("74031100", "Cobre"),
@@ -61,6 +71,12 @@ def conexion(tmp_path: Path, parametros: dict[str, Any]) -> Any:
                 con.sql("SELECT '1' AS codigo, 'Uno' AS nombre").write_parquet(
                     str(referencias / f"{tabla}.parquet")
                 )
+            con.execute(
+                "CREATE TABLE c (version_origen INTEGER, version_destino INTEGER, "
+                "codigo_origen VARCHAR, codigo_destino VARCHAR)"
+            )
+            con.executemany("INSERT INTO c VALUES (?, ?, ?, ?)", CORRELACION)
+            con.table("c").write_parquet(str(referencias / "correlacion_arancel.parquet"))
             con.execute("CREATE TABLE p (version INTEGER, codigo VARCHAR, nivel_2 VARCHAR)")
             con.executemany(
                 "INSERT INTO p VALUES (?, ?, ?)",

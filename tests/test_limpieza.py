@@ -84,3 +84,14 @@ def test_detiene_el_proceso(tmp_path, filas, mensaje):
     with pytest.raises(ErrorLimpieza, match=mensaje):
         limpiar(ruta, 2024, 1, CONFIG, "abc", tmp_path / "s.parquet")
     assert not (tmp_path / "s.parquet").exists()
+
+
+def test_informa_pocas_filas_sin_fob_y_repetidas_sin_codigo(tmp_path):
+    filas = [{"COD_PAIS_DESTINO": str(n)} for n in range(1000)]
+    sin_fob = {"FOB_US_DUSLEG": "", "FOBUS_AJUSTADO_IVV": "", "COD_PAIS_DESTINO": "9999"}
+    sin_codigo = [{"ITEM_SA": ""}, {"ITEM_SA": "        "}]
+    ruta = escribir(tmp_path, "con_fob_us_ivv", [*filas, sin_fob, *sin_codigo])
+    informe = limpiar(ruta, 2024, 1, CONFIG, "abc", tmp_path / "s.parquet")
+    assert informe["total"][0] == 1003
+    assert informe["sin_fob"] == (1, 0)
+    assert informe["codigo_vacio"][0] == 2

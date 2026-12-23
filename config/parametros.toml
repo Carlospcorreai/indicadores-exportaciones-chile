@@ -23,6 +23,14 @@ tipos_operacion = [
 # Diferencia máxima, por código y mes, contra la tabla mensual oficial.
 tolerancia_usd = 1.0
 
+[registros_inverosimiles]
+# Se marca un registro que cumple las tres condiciones: FOB mínimo en US$, valor
+# unitario contra la mediana de su código en el año y FOB ajustado contra el
+# original. Si solo cumple las dos primeras, queda en la lista de revisión.
+fob_minimo = 20000000.0
+veces_mediana = 20.0
+veces_original = 20.0
+
 [ivu]
 formula = "fisher"
 comparacion = "mismo_mes_anio_anterior"
@@ -37,6 +45,11 @@ codigos_catodos = ["74031100"]
 
 [ivu.criterios]
 frecuencia_celda = "mes"
+# Eslabones que no llegan a la cobertura mínima con meses: no cobre usa
+# trimestres. El año es el más reciente del eslabón.
+eslabones_trimestrales = [2013, 2014]
+# Familias arancelarias que deben cumplir el grupo A para entrar al índice.
+familias_con_prueba = ["1 a n", "n a 1", "n a n"]
 # Se pasa a trimestre si las celdas pareadas cubren menos de esta parte del
 # valor de bienes no cobre.
 cobertura_minima = 0.80

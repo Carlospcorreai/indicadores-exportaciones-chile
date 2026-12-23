@@ -154,6 +154,15 @@ El manual advierte que un cambio de clasificación puede hacer que no tenga sent
 
 Los tres eslabones se publican con su cobertura.
 
+Reglas aplicadas en la fase 3:
+
+- La familia incluye todos los códigos vinculados entre sí, en cualquier dirección, y se usa solo en su eslabón.
+- Los códigos que solo cambian de número se enlazan sin otra prueba.
+- Las demás familias deben cumplir el grupo A y tener la misma unidad principal en todos sus códigos.
+- Ambos años de un eslabón usan la clasificación de productos del año más reciente.
+
+En 2016–2017 y 2021–2022 esa prueba deja la cobertura de no cobre bajo 80%. `docs/serie_2012_2026.md`, sección 6, propone un ajuste que está pendiente de aprobación.
+
 ## 9. Control de calidad
 
 | Control | Qué se informa | Referencia |
@@ -194,10 +203,10 @@ Se fijaron con los datos de 2023 y 2024 antes de calcular cualquier índice y es
 |---|---|---|
 | Cantidad | `CANTIDAD_MERCANCIA`; el peso bruto solo reemplaza una cantidad ausente | El neto supera al bruto en códigos que suman 0,015% del valor. La razón entre neto y bruto cambia más de 5% entre años en códigos que suman 0,5%. Ningún bien necesitó el peso bruto |
 | Unidad | Una sola por celda, igual en ambos años. Solo se convierten equivalencias exactas | Ninguna celda la incumple |
-| Frecuencia | Mensual si las celdas pareadas cubren al menos 80% del valor de bienes no cobre | 86,5% en 2023 y 86,1% en 2024. Se mantiene el mes |
+| Frecuencia | Mensual si las celdas pareadas cubren al menos 80% del valor de bienes no cobre. En 2012–2013 y 2013–2014 no cobre usa trimestres, y el cálculo mensual es una sensibilidad. El cobre es siempre mensual | 86,5% en 2023 y 86,1% en 2024. Se mantiene el mes |
 | Grupo C | Capítulos 84 a 90 y 97, y códigos especiales (00 y 99) | US$ 2.539 MM en 2023 y 2.470 MM en 2024 |
 | Grupo A | Al menos 80% del valor del código, en ambos años, en celdas con coeficiente de variación de hasta 0,5. Las celdas con una sola fila no aportan evidencia y cuentan en contra | Cátodos y concentrados quedan en A. En no cobre, 53% del valor pareado de 2024 queda en B |
-| Atípicos | C = 4 y distancia mínima de 10% entre la mediana y el cuartil. Con menos de 20 celdas, el código se compara con su partida o su capítulo. C sube solo si se marca más de 5% del valor | Se marca 15% de las celdas, que suman 2,8% del valor |
+| Atípicos | C = 4 y distancia mínima de 10% entre la mediana y el cuartil. Con menos de 20 celdas, el código se compara con su partida o su capítulo. C sube solo si se marca más de 5% del valor pareado total, con cobre | Se marca 15% de las celdas, que suman 2,8% del valor |
 
 El grupo B es grande en no cobre. Incluye cerezas, carbonato de litio y vino embotellado, cuyos valores unitarios varían mucho dentro de una misma celda. El resultado sin grupo B debe leerse junto al principal.
 

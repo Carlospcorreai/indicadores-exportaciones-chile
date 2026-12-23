@@ -7,6 +7,7 @@ import duckdb
 from expochile.base import guardar, leer_sql
 
 INDICADORES = [
+    "resumen_anual",
     "valor_peso",
     "variacion_12_meses",
     "valor_unitario",

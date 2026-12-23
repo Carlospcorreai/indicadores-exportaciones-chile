@@ -34,7 +34,13 @@ MEDIDAS = {
     "peso_bruto": "PESO_BRUTO_KG",
     "cantidad": "CANTIDAD_MERCANCIA",
 }
+# Parte de las filas que puede venir sin FOB. En 2012 son 13 de unas 300.000.
+MAXIMO_SIN_FOB = 0.001
 DIMENSIONES = ["anio", "mes", *CODIGOS]
+
+COLUMNAS_REGLAS = {
+    "anio": "INTEGER", "regla": "VARCHAR", "filas": "INTEGER", "fob_usd": "DOUBLE",
+}  # fmt: skip
 
 
 class ErrorLimpieza(RuntimeError):
@@ -105,19 +111,25 @@ def _revisar(con: duckdb.DuckDBPyConnection, anio: int, meses: int, nombre: str)
         raise ErrorLimpieza(f"{nombre}: años o meses inesperados: {encontrados}")
     vacias = f"coalesce({', '.join(MEDIDAS)}) IS NULL"
     nulos = f"(fob IS NULL OR fob_original IS NULL) AND NOT ({vacias})"
-    if (sin_valor := _uno(con, f"SELECT count(*) FROM salidas WHERE {nulos}")[0]) > 0:
+    sin_valor, total = _uno(con, f"SELECT count(*) FILTER ({nulos}), count(*) FROM salidas")
+    if sin_valor > MAXIMO_SIN_FOB * total:
         raise ErrorLimpieza(f"{nombre}: {sin_valor} filas sin valor FOB")
+    # Sin código arancelario no se puede saber si dos filas describen lo mismo.
     dimensiones = ", ".join(DIMENSIONES)
     filas, unicas = _uno(
         con,
-        f"SELECT count(*), (SELECT count(*) FROM (SELECT DISTINCT {dimensiones} FROM salidas)) "
-        "FROM salidas",
+        f"""
+        WITH con_codigo AS (SELECT {dimensiones} FROM salidas WHERE codigo IS NOT NULL)
+        SELECT (SELECT count(*) FROM con_codigo),
+            (SELECT count(*) FROM (SELECT DISTINCT * FROM con_codigo))
+        """,
     )
     if filas != unicas:
         raise ErrorLimpieza(f"{nombre}: {filas - unicas} filas repiten las 15 dimensiones")
     casos = {
         "total": "true",
         "sin_medidas": vacias,
+        "sin_fob": nulos,
         "codigo_vacio": "codigo IS NULL",
         "codigo_no_valido": "NOT regexp_full_match(codigo, '[0-9]{8}')",
         "pais_vacio": "pais IS NULL",

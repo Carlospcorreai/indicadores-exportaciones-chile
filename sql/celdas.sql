@@ -1,12 +1,14 @@
 -- Celdas del IVU para dos años. Lee la tabla filas_ivu, que ya trae el FOB y la
 -- cantidad de la variante elegida, y devuelve una fila por celda con su estado.
+-- El trimestre se aplica solo a no cobre.
 CREATE OR REPLACE TABLE celdas AS
 WITH filas AS (
     SELECT
         f.codigo,
         CASE WHEN f.codigo IN (SELECT codigo FROM codigos_sin_pais) THEN 'TODOS'
              ELSE coalesce(f.pais, '') END AS pais,
-        CASE WHEN getvariable('frecuencia') = 'trimestre' THEN (f.mes + 2) // 3
+        CASE WHEN getvariable('frecuencia') = 'trimestre' AND f.grupo = 'No cobre'
+                 THEN (f.mes + 2) // 3
              ELSE f.mes END AS periodo,
         f.es_servicio,
         f.grupo,

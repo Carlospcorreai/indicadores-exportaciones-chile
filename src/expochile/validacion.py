@@ -23,6 +23,7 @@ oficial AS (
     WHERE frecuencia = 'mensual' AND anio IN (SELECT DISTINCT anio FROM salidas)
     GROUP BY ALL
 )
+-- Las tablas mensuales empiezan en 2014: antes no hay con qué comparar.
 SELECT
     anio, mes, codigo, medida,
     coalesce(a.valor, 0) AS archivo,
@@ -30,6 +31,7 @@ SELECT
     coalesce(a.valor, 0) - coalesce(o.valor, 0) AS diferencia
 FROM archivo AS a
 FULL JOIN oficial AS o USING (anio, mes, codigo, medida)
+WHERE anio IN (SELECT anio FROM oficial)
 """
 
 
@@ -47,8 +49,10 @@ def comparar(con: duckdb.DuckDBPyConnection, tolerancia: float) -> list[tuple[An
     ).fetchall()
 
 
-def documentar(con: duckdb.DuckDBPyConnection, tolerancia: float, destino: Path) -> None:
-    """Escribe docs/validacion.md con los resultados."""
+def documentar(
+    con: duckdb.DuckDBPyConnection, tolerancia: float, destino: Path, comando: str
+) -> None:
+    """Escribe el contraste en Markdown."""
     resumen = comparar(con, tolerancia)
     anual = con.execute(
         """
@@ -98,7 +102,7 @@ def documentar(con: duckdb.DuckDBPyConnection, tolerancia: float, destino: Path)
     ).fetchall()
     partes = [
         "# Validación contra las tablas oficiales de Aduanas\n",
-        "Generado por `make piloto`. Los datos no se ajustan para que coincidan. "
+        f"Generado por `make {comando}`. Los datos no se ajustan para que coincidan. "
         "Montos en US$ MM y pesos en miles de toneladas.\n",
         "## Por código y mes, contra la tabla mensual\n",
         f"Una combinación difiere si la distancia supera US$ {tolerancia:g} o "
