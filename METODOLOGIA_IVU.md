@@ -24,7 +24,7 @@ El manual es crítico con los IVU y el informe debe decirlo.
 | Estacionalidad | No se trata | Cada producto en cada mes es un producto anual distinto (§23.35) | **Vacío.** Comparar cada mes con el mismo mes del año anterior |
 | Homogeneidad | Se menciona como limitación | Probar la dispersión antes de usar el valor unitario (§6.19 a §6.22) | **Vacío.** Clasificar los productos en tres grupos |
 | Fórmula | Fisher encadenado y LMDI | Fisher, Törnqvist o Walsh (§2.73); encadenamiento anual (§10.168) | Coincide. Fisher es el índice principal. El manual no trata LMDI, que se conserva para repartir dólares |
-| Atípicos | Se marcan y se muestra con y sin ellos | Detectar sin eliminar automáticamente (§2.76, §10.188) | Coincide. Se fija el método |
+| Atípicos | Se marcan y se muestra con y sin ellos | Detectar sin eliminar automáticamente (§2.76, §10.188) | Coincide. Se fija el método. Desde el 23 de diciembre el cálculo principal excluye registros atípicos y se aparta del manual (sección 7) |
 | Productos nuevos | Categoría aparte | Los índices suponen que no hay productos nuevos ni desaparecidos (§16.8, nota 4) | Coincide |
 | Nombre | Índices y efectos de precio | El IVU no es un índice de precios (§10.88) | Ajustar los nombres |
 
@@ -36,7 +36,7 @@ El manual es crítico con los IVU y el informe debe decirlo.
 
 1. Peso neto. Ninguna columna lleva ese nombre, pero `CANTIDAD_MERCANCIA` lo entrega cuando la unidad de medida es 6 (kilo neto). Cubre entre 91% y 97% del valor exportado (`docs/hallazgos_fase1.md`, sección 1).
 2. `CANTIDAD_MERCANCIA` en otra unidad, cuando el código usa una sola unidad de medida en los dos períodos. El IVU cambia si se mezclan unidades (§2.25, §2.26).
-3. `PESO_BRUTO_KG` como respaldo **[criterio propio]**, solo si falta la cantidad, e identificado en los resultados con el porcentaje del valor que depende de él. No rescata celdas con unidades mezcladas o distintas entre años, que pasan a "no descomponible" (sección 5.1).
+3. `PESO_BRUTO_KG` como respaldo **[criterio propio]**, solo si falta la cantidad o si cambió de medida entre los dos años (sección 7.2), e identificado en los resultados con el porcentaje del valor que depende de él. No rescata celdas con unidades mezcladas o distintas entre años, que pasan a "no descomponible" (sección 5.1).
 
 La elección se hace por código y se mantiene fija en los dos años de cada comparación. En el piloto se compara `CANTIDAD_MERCANCIA` con el peso bruto en los códigos medidos en kilos: una razón estable y no mayor que 1 apoya su uso.
 
@@ -49,6 +49,8 @@ La elección se hace por código y se mantiene fija en los dos años de cada com
 Una celda es la combinación de código de 8 dígitos (o familia arancelaria), país de destino y mes. Su valor unitario es:
 
     u(i,m,t) = Σ V / Σ Q        (ecuación 2.1, §2.14)
+
+Dentro de la celda se usa el valor unitario y entre celdas, un índice de Fisher. Es la combinación que corresponde según Silver (2010): el valor unitario agrega bien bienes homogéneos y un índice superlativo, los heterogéneos.
 
 **Destino.** Separar por país reduce el efecto de composición (§2.68, §2.85), con dos límites:
 
@@ -111,9 +113,19 @@ Los subíndices son cobre refinado, concentrados, total cobre, no cobre y total.
 ### 5.3 Descomposición en dólares
 
     ΔV total = efecto valor unitario + efecto cantidad + nuevos y discontinuados
-               + sin celda comparable + no descomponible
+               + sin celda comparable + registros atípicos + no descomponible
 
-Los dos primeros se calculan con LMDI sobre las mismas celdas del Fisher. LMDI es una decisión del plan basada en otra literatura: su referencia debe citarse aparte. El reparto se contrasta con ln PF y ln QF, y se informa la diferencia.
+Los dos primeros se calculan sobre las mismas celdas del Fisher con LMDI (Ang, 2005), una decisión del plan que no viene del manual. Para cada celda i, con L(a, b) = (a − b) / ln(a/b):
+
+    Efecto valor unitario   Σ L(V(i,t), V(i,t−1)) · ln r(i)
+    Efecto cantidad         Σ L(V(i,t), V(i,t−1)) · ln [Q(i,t)/Q(i,t−1)]
+
+Ambos suman exactamente la variación de las celdas comparables. Como sensibilidad se usa la fórmula de Bennet (1920), que Diewert (2005) justifica con la teoría de índices y reparte la variación con diferencias:
+
+    Efecto valor unitario   ½ Σ [Q(i,t−1) + Q(i,t)] · [u(i,t) − u(i,t−1)]
+    Efecto cantidad         ½ Σ [u(i,t−1) + u(i,t)] · [Q(i,t) − Q(i,t−1)]
+
+La misma descomposición se publica para la comparación directa entre 2012 y 2025, que usa solo los dos años extremos. Encadenar suma los efectos de cada año, valorados con el comercio de ese año. La directa empareja menos celdas y no recoge lo que ocurrió entre medio.
 
 Las contribuciones de cada producto al Fisher se obtienen con su descomposición aditiva exacta (§17.70 a §17.73, ecuaciones 17.38 a 17.43).
 
@@ -128,17 +140,89 @@ El manual no trata el contenido metálico, los cargos de tratamiento y refinaci�
 - **Sensibilidad híbrida:** se reemplaza el IVU de cátodos por el precio internacional dentro del índice agregado (§2.51 a §2.55, §12.57).
 - **Ventas "bajo condición":** los meses recientes son provisorios. Cada actualización recalcula la serie y conserva la versión anterior. El manual admite revisar los índices cuando llegan mejores datos (§10.160).
 
-## 7. Atípicos
+## 7. Registros y celdas atípicas
 
-La detección se aplica a las variaciones de valor unitario, no a sus niveles (§10.180).
+Hay dos pruebas. La primera revisa el nivel del valor unitario de cada registro y decide qué entra al cálculo. La segunda revisa la variación de cada celda y sirve como sensibilidad.
+
+### 7.1 Registros atípicos
+
+Un registro es una fila del archivo de Aduanas. Es atípico si cumple una de estas condiciones. Todos los umbrales están en `config/parametros.toml`, sección `registros_atipicos`.
+
+| Condición | Regla | Origen |
+|---|---|---|
+| Neto mayor que el bruto | En kilos, el peso neto es más del doble del peso bruto | Imposible físico **[criterio propio]** |
+| Ajuste de valor | El ajuste posterior multiplica o divide el FOB original por más de 20 y aleja el valor unitario de la mediana de su producto | El factor viene de la regla de registros inverosímiles, aprobada antes **[criterio propio]** |
+| Valor unitario | El logaritmo del valor unitario queda más de 3 rangos intercuartílicos bajo el primer cuartil o sobre el tercero. El límite nunca está a menos de 2 ni a más de 100 veces la mediana | Vallas exteriores de Tukey (1977), sobre el logaritmo como en UNSD (2007). El tope de 100 es el de UNSD (2019) y del CEPII (Berthou y Emlinger, 2011) |
+
+**Grupo de referencia.** Cada registro se compara con los del mismo código y unidad, en el mismo mes si hay al menos 20. Si no, en el trimestre, el año o toda la serie. Con menos de 20 registros en toda la serie no se evalúa. Nunca se comparan códigos distintos: al probarlo, el sulfato de litio y las matas de cobre quedaban marcados por parecerse poco a sus vecinos de partida.
+
+**Por qué 3 rangos.** UNSD (2007) usa 1,5 rangos para apartar observaciones al calcular un valor de referencia. Aquí el registro sale del cálculo principal, así que se usa el límite más prudente de la misma familia de reglas (Tukey, 1977; Hoaglin, Iglewicz y Tukey, 1986). En una distribución normal, 1,5 rangos dejan fuera 7 de cada mil observaciones y 3 rangos, 2 de cada millón. La opción de 1,5 es una sensibilidad.
+
+**Por qué un mínimo de 2 veces la mediana.** En códigos muy homogéneos las vallas quedan tan cerca de la mediana que marcarían cambios normales de precio. El precio internacional del cobre nunca se duplicó ni cayó a la mitad en seis meses entre 2012 y 2026 (el mayor cambio fue de 1,44 veces).
+
+**Qué no se evalúa.** Servicios, grupo C y registros con FOB o cantidad no positivos, que conservan su tratamiento.
+
+**Relación con el manual.** El manual pide detectar atípicos y desaconseja eliminarlos en forma automática (§2.76, §10.188). Teme que se borren cambios de precio legítimos y pide confirmar con la empresa (§2.71). Con registros públicos y anónimos esa confirmación no es posible, y el mismo párrafo reconoce que la escala suele impedirla. Esta regla se aparta de la recomendación con cuatro resguardos:
+
+- Compara niveles dentro del mismo producto y período. Si todo el producto cambia de precio, cambia también su mediana y nada se marca.
+- Los límites son amplios y usan cuartiles, que resisten los propios atípicos.
+- El monto excluido queda a la vista en la descomposición.
+- El resultado con todos los registros se publica junto al principal.
+
+**Tratamiento.** El registro sale del valor unitario y de la cantidad. Su FOB se informa en una parte propia de la descomposición, "registros atípicos", de modo que los totales exportados siguen siendo los oficiales. La marca pertenece al registro y es la misma en todas las variantes, salvo en las que cambian la regla.
+
+Naciones Unidas y el ITC conservan el registro y estiman su cantidad con el valor unitario habitual. Aquí esa opción es una sensibilidad: la mayor parte del valor marcado está sobre lo habitual, y muchos de esos montos son errores de valor. Estimar la cantidad con un monto equivocado crearía exportaciones que no existieron. Berthou y Emlinger (2011) también eliminan la observación y advierten que estimar cantidades reduce la dispersión.
+
+"Atípico" describe una distancia estadística y no demuestra un error. `docs/atipicos.md` separa los registros que vuelven a lo habitual al usar el FOB original, los que lo hacen al usar el peso bruto y los que no tienen otra señal.
+
+**Actualizaciones.** Cada corrida recalcula las referencias con todos los datos disponibles. En los productos con pocos registros, que se comparan con su año o con toda la serie, una marca puede cambiar al llegar meses nuevos.
+
+**Alcance de la regla, medido antes de calcular índices.** Porcentajes del valor evaluable.
+
+| Medida | Total | Cobre | No cobre |
+|---|---|---|---|
+| Valor marcado, 2012–2026 | 0,81% | 0,12% | 1,55% |
+| Valor cuyo registro quedaría marcado con un error de 1.000 veces en la cantidad | 99,9% | 100,0% | 99,7% |
+| Lo mismo, con un error de 100 veces | 98,1% | 100,0% | 96,0% |
+| Lo mismo, con un error de 10 veces | 91,4% | 99,9% | 82,3% |
+| Lo mismo, con un error de 2 veces | 27,6% | 30,5% | 24,4% |
+
+La detección cuenta solo la condición del valor unitario, así que es un mínimo. La regla marca 2,7% de los registros evaluables y contiene los 18 registros inverosímiles de `docs/serie_2012_2026.md`. Los errores pequeños en productos heterogéneos no se detectan.
+
+### 7.2 Cantidades que cambian de medida
+
+Algunos códigos registran la cantidad en otra medida desde un año dado, sin que cambie la unidad declarada. Dos casos: la madera 44079920, cuya cantidad por kilo bruto salta más de 700 veces en 2016 con el mismo valor por kilo, y los neumáticos 40111000 hacia Estados Unidos, que cambian unas 16 veces en varios meses de 2026.
+
+Una celda cambió de medida si entre los dos años se cumplen las tres condiciones:
+
+1. la razón entre cantidad y peso bruto cambia más de 2 veces;
+2. el valor por unidad de cantidad cambia más de 2 veces;
+3. el valor por kilo bruto cambia menos de 2 veces.
+
+En esas celdas el peso bruto reemplaza a la cantidad en ambos años, como ya estaba previsto cuando la cantidad falta (sección 3). El ITC (2010) usa la misma lógica: exige que la cantidad y el valor unitario se alejen en sentidos opuestos. Las celdas corregidas suman menos de 0,1% del valor no cobre comparable en 13 eslabones y 0,3% en 2025–2026.
+
+### 7.3 Celdas atípicas
+
+Esta prueba se aplica a las variaciones de valor unitario (§10.180) y viene de Hidiroglou y Berthelot (1986).
 
 1. Calcular la razón R de cada celda contra el mismo mes del año anterior.
 2. Transformarla para tratar igual alzas y bajas: S = 1 − Rm/R si R < Rm; S = R/Rm − 1 si R ≥ Rm, con Rm la mediana del grupo (§10.192).
 3. Marcar las celdas que se alejan más de C veces la distancia entre la mediana y los cuartiles. Se parte con C = 4 y se ensayan otros valores (§10.190, §10.191).
-4. Fijar una distancia mínima, para no marcar cambios pequeños, y agrupar códigos afines si hay pocas observaciones (§10.192). El 5% del manual es para cambios mensuales; aquí se calibra en el piloto.
+4. Fijar una distancia mínima, para no marcar cambios pequeños, y agrupar códigos afines si hay pocas observaciones (§10.192). El 5% del manual es para cambios mensuales; aquí se calibró en el piloto.
 5. Ordenar las celdas marcadas por su impacto en el índice y revisar primero las mayores (§10.197).
 
-Ninguna celda se elimina automáticamente. Solo se corrige un error demostrable, como una cantidad desplazada por un factor de 10, y queda registrado. El índice principal conserva las celdas marcadas y se publica otro sin ellas. Aquí no es posible verificar con el exportador, como pide el manual (§2.71), y el informe lo declara.
+El índice principal conserva estas celdas y se publica otro sin ellas. Aquí no es posible verificar con el exportador, como pide el manual (§2.71), y el informe lo declara.
+
+### 7.4 Cambio de criterio del 23 de diciembre de 2026
+
+Hasta esa fecha el cálculo principal conservaba todos los registros. Carlos pidió aplicar una metodología de atípicos a los registros, con la serie ya publicada. La regla se fijó así:
+
+- **Lo que se sabía.** El índice principal de no cobre estaba distorsionado por pocos registros con cantidades mal anotadas, y sin celdas atípicas se acercaba al índice del Banco Central.
+- **Lo que no se sabía.** El efecto de esta regla sobre los índices y la descomposición. Los umbrales se eligieron con la literatura, el precio internacional del cobre, el valor marcado y los registros marcados, revisados uno a uno entre los de mayor monto.
+- **Lo que se ajustó al revisar los registros.** Se agregó el tope de 100 veces, porque en códigos muy dispersos las vallas se abren sin límite; la condición de peso neto, porque el registro más distorsionante de la serie (29.041.000 kilos netos con 2 kilos brutos) no quedaba marcado; y la de ajuste de valor, por las semillas de 2019.
+- **Consecuencia en la frecuencia.** Sin los atípicos, la cobertura mensual de no cobre baja de 80% en 2014–2015, 2015–2016 y 2016–2017. El criterio de la sección 11 pide entonces usar trimestres y se aplicó sin cambiarlo.
+
+El cálculo anterior se conserva sin cambios como la variante "con todos los registros": ningún registro excluido, ninguna medida corregida y trimestres solo hasta 2013–2014, que es lo que pide el criterio de cobertura con esos datos. El informe lo muestra al lado del principal en no cobre.
 
 ## 8. Cambios de arancel
 
@@ -178,12 +262,15 @@ La prueba se limitó a las familias n a n el 23 de diciembre de 2026, antes de c
 
 La comparación directa importa porque el precio del cobre sube y baja, y encadenar no es apropiado cuando los precios oscilan (§16.85). Si la distancia es grande, se publican ambas series y se explica.
 
-**Banco Central de Chile.** Publica IVU trimestrales de exportaciones, calculados con registros de Aduanas mediante un Laspeyres de base móvil empalmado ([Estudio Económico Estadístico N.° 59](https://www.bcentral.cl/contenido/-/details/estudio-economico-estadistico-n-59)). Según ese estudio, las exportaciones se calculan por ítem arancelario, y el cobre y la fruta quedan exentos de algunos filtros. Las diferencias de fórmula, celda y filtros impiden esperar una coincidencia exacta. Para acercar la comparación se calcula también un Laspeyres por código, sin país ni atípicos.
+**Banco Central de Chile.** Publica IVU trimestrales de exportaciones, calculados con registros de Aduanas mediante un Laspeyres de base móvil empalmado ([Estudio Económico Estadístico N.° 59](https://www.bcentral.cl/contenido/-/details/estudio-economico-estadistico-n-59)). Según ese estudio, las exportaciones se calculan por ítem arancelario, y el cobre y la fruta quedan exentos de algunos filtros. Las diferencias de fórmula, celda y filtros impiden esperar una coincidencia exacta. Para acercar la comparación se calcula también un Laspeyres por código, sin país ni celdas atípicas.
 
-**Sensibilidades del índice**, de una en una: sin separar por país; año completo en vez de mes; peso bruto en todos los códigos; sin grupo B; sin atípicos; 6 dígitos; cobre con precio internacional. Se presenta el rango de resultados junto a la estimación principal.
+**Sensibilidades del índice**, de una en una, con la lista de la sección 12. Se presenta el rango de resultados junto a la estimación principal.
+
+**Evaluación de la regla de atípicos.** Se informan con y sin ella la distancia entre Laspeyres y Paasche, la distancia entre el índice encadenado y el directo, y el contraste con el Banco Central. Estas medidas no eligen la regla, que ya está fija, y ninguna depende de si domina el precio o la cantidad.
 
 **Meses alejados del precio internacional.** El valor unitario mensual del cobre refinado y de los concentrados se compara con el precio del Banco Mundial. Sirve para revisar los datos y no cambia los índices. **[criterio propio]**
 
+- El valor unitario excluye los registros atípicos. La diferencia con todos los registros se publica al lado.
 - La diferencia de un mes es su valor unitario dividido por el precio y por la relación habitual del año, menos 1. La relación habitual es la mediana anual de valor unitario entre precio, porque el concentrado vale una fracción del metal.
 - Desde 3% se busca una causa, que debe alcanzar para explicar al menos la mitad de la diferencia. En orden: un registro anómalo, un precio provisorio cercano al del mes anterior, o el precio de otro mes (el anterior o el promedio de los tres siguientes).
 - La causa es compatible con los datos y no queda demostrada caso a caso. Una prueba reparte al azar los cambios de precio entre los 12 meses con mayor diferencia. En refinado la regla se cumple en 11 de los 11 meses que no vienen de un registro (4,7 esperables por azar); en concentrados, en 9 de 12 (2,0 esperables).
@@ -191,7 +278,7 @@ La comparación directa importa porque el precio del cobre sube y baja, y encade
 **Tablero de exportaciones reales.** El valor real de un grupo de productos es V(t) / [P(t) / P(base)], con P como índice de Fisher encadenado de ese grupo. Las cuatro sumas del Fisher se agregan entre productos, así que cada selección tiene su propio índice exacto.
 
 - El índice de las celdas comparables se aplica a todo el valor del grupo, incluida la parte sin celda comparable y los servicios.
-- Por defecto se excluyen los atípicos. El cambio real con atípicos aparece siempre al lado. **[criterio propio]**
+- Usa el cálculo principal, sin registros atípicos. El cambio real con todos los registros aparece siempre al lado. **[criterio propio]**
 - El último año, si está incompleto, solo se compara con los mismos meses del anterior.
 - Los valores reales de los productos no suman el valor real del grupo, porque los índices encadenados no son aditivos.
 - Las series del Banco Central se usan solo si su valor nominal se parece al de Aduanas (`config/externas.toml`).
@@ -213,33 +300,69 @@ Dos ejemplos del manual tienen erratas y no deben copiarse tal como están impre
 
 ## 11. Criterios fijados en el piloto
 
-Se fijaron con los datos de 2023 y 2024 antes de calcular cualquier índice y están en `config/parametros.toml` y `config/grupo_c.toml`. No se cambian después de ver la serie completa. Todos los umbrales son **[criterio propio]**.
+Se fijaron con los datos de 2023 y 2024 antes de calcular cualquier índice y están en `config/parametros.toml` y `config/grupo_c.toml`. No se cambian después de ver la serie completa. Todos los umbrales son **[criterio propio]**. La única regla posterior es la de registros atípicos, documentada en la sección 7.4.
 
 | Criterio | Regla | Resultado del piloto |
 |---|---|---|
 | Cantidad | `CANTIDAD_MERCANCIA`; el peso bruto solo reemplaza una cantidad ausente | El neto supera al bruto en códigos que suman 0,015% del valor. La razón entre neto y bruto cambia más de 5% entre años en códigos que suman 0,5%. Ningún bien necesitó el peso bruto |
 | Unidad | Una sola por celda, igual en ambos años. Solo se convierten equivalencias exactas | Ninguna celda la incumple |
-| Frecuencia | Mensual si las celdas pareadas cubren al menos 80% del valor de bienes no cobre. En 2012–2013 y 2013–2014 no cobre usa trimestres, y el cálculo mensual es una sensibilidad. El cobre es siempre mensual | 86,5% en 2023 y 86,1% en 2024. Se mantiene el mes |
+| Frecuencia | Mensual si las celdas pareadas cubren al menos 80% del valor de bienes no cobre. De 2012–2013 a 2016–2017 no cobre usa trimestres, y el cálculo mensual es una sensibilidad. El cobre es siempre mensual | 86,5% en 2023 y 86,1% en 2024. Se mantiene el mes |
 | Grupo C | Capítulos 84 a 90 y 97, y códigos especiales (00 y 99) | US$ 2.539 MM en 2023 y 2.470 MM en 2024 |
 | Grupo A | Al menos 80% del valor del código, en ambos años, en celdas con coeficiente de variación de hasta 0,5. Las celdas con una sola fila no aportan evidencia y cuentan en contra | Cátodos y concentrados quedan en A. En no cobre, 53% del valor pareado de 2024 queda en B |
-| Atípicos | C = 4 y distancia mínima de 10% entre la mediana y el cuartil. Con menos de 20 celdas, el código se compara con su partida o su capítulo. C sube solo si se marca más de 5% del valor pareado total, con cobre | Se marca 15% de las celdas, que suman 2,8% del valor |
+| Celdas atípicas | C = 4 y distancia mínima de 10% entre la mediana y el cuartil. Con menos de 20 celdas, el código se compara con su partida o su capítulo. C sube solo si se marca más de 5% del valor pareado total, con cobre | Se marca 15% de las celdas, que suman 2,8% del valor |
 
 El grupo B es grande en no cobre. Incluye cerezas, carbonato de litio y vino embotellado, cuyos valores unitarios varían mucho dentro de una misma celda. El resultado sin grupo B debe leerse junto al principal.
 
 ## 12. Reglas de lectura de la serie
 
-Fijadas el 23 de diciembre de 2026, antes de calcular la serie de índices. Son **[criterio propio]**.
+Fijadas el 23 de diciembre de 2026, antes de calcular la serie de índices. Son **[criterio propio]**. La lista de variantes se amplió ese mismo día junto con la regla de registros atípicos, antes de calcular su efecto.
 
 - **Respuesta principal:** 2012–2025, que son años completos. El tramo 2025–2026 compara enero a noviembre, se muestra aparte y es provisorio.
 - **Conclusión robusta:** el signo de cada efecto y cuál de los dos es mayor se mantienen en todas las variantes. Si no, se informa qué variante la cambia.
-- **Variantes:** sin grupo B; sin atípicos; sin registros inverosímiles; cifras oficiales revisadas; sin separar por país; año completo; meses en 2012–2014; peso bruto; 6 dígitos; precio internacional en los cátodos.
-- **Laspeyres/Paasche fuera de 0,95–1,05:** el año se marca y se lee junto al resultado sin atípicos.
+- **Laspeyres/Paasche fuera de 0,95–1,05:** el año se marca y se lee junto al resultado sin celdas atípicas.
 - **Encadenado y directo a más de 5% de distancia:** se publican ambos.
 - **FOB original en ambos años:** es un control de los precios provisorios y no cuenta como variante, porque el piloto mostró que no reemplaza al valor ajustado.
-- **Índices mensuales y de año móvil:** usan siempre celdas mensuales, también en 2012–2014.
+- **Índices mensuales y de año móvil:** usan siempre celdas mensuales, también en los eslabones trimestrales.
+
+**Variantes que cuentan para la robustez**
+
+| Tema | Variante | Qué cambia |
+|---|---|---|
+| Atípicos | Con todos los registros | El cálculo publicado antes de la regla (sección 7.4) |
+| Atípicos | Límites de 1,5 rangos | Vallas interiores de Tukey: marca más registros |
+| Atípicos | Solo 100 veces la mediana | Regla de UNSD (2019) para el valor unitario: marca menos registros |
+| Atípicos | Cantidad estimada | El registro atípico se conserva y su cantidad se estima con la mediana |
+| Atípicos | Sin corregir la medida | No se aplica la sección 7.2 |
+| Atípicos | Sin celdas atípicas | Se excluyen además las celdas de la sección 7.3 |
+| Celdas | Sin grupo B | Se excluyen los productos heterogéneos |
+| Celdas | Sin separar por país | Celdas de código y mes |
+| Celdas | Año completo | Celdas de código, país y año |
+| Celdas | Celdas mensuales | También en los eslabones trimestrales |
+| Celdas | 6 dígitos | Subpartida en vez de código |
+| Datos | Cifras oficiales revisadas | FOB y peso de las tablas de Aduanas |
+| Datos | Peso bruto | En vez de la cantidad, en todos los códigos |
+| Datos | Precio internacional en los cátodos | En vez de su valor unitario |
+| Fórmula | Bennet | Reparte los dólares con diferencias (Bennet, 1920; Diewert, 2005) en vez de logaritmos |
+| Fórmula | Comparación directa | 2012 contra 2025, sin encadenar |
+
+La variante "sin registros inverosímiles" se retiró: sus 18 registros quedan excluidos en el cálculo principal.
+
+**Cifras oficiales y registros atípicos.** La variante de cifras revisadas multiplica cada código por la razón entre la tabla oficial y el archivo. La tabla pudo conservar los registros atípicos o corregirlos. Se prueban ambas opciones y se usa la que deja la razón más cerca de 1.
+
+**Influencia.** El acumulado 2012–2025 se recalcula quitando un producto a la vez y un año a la vez, con los productos del tablero. Muestra de qué depende el resultado. No cuenta como variante, porque cambia la pregunta y no el método. Si al quitar un solo elemento cambia la lectura, el informe lo dice.
 
 ## Referencias
 
 - FMI, OIT, OCDE, Eurostat, CEPE y Banco Mundial (2009). *Export and Import Price Index Manual: Theory and Practice*. Capítulos usados: 2, 4, 5, 6, 10, 11, 12, 16, 17 y 23. [Ficha del FMI](https://www.imf.org/en/publications/manuals-guides/issues/2016/12/31/export-and-import-price-index-manual-theory-and-practice-19587).
 - Méndez, M. I. *Metodología de Cálculo de Índices de Valor Unitario de Exportaciones e Importaciones de Bienes*. Estudio Económico Estadístico N.° 59, Banco Central de Chile. Conviene confirmar en el PDF los detalles sobre filtros antes de citarlos.
 - Ang, B. W. (2005). "The LMDI approach to decomposition analysis: a practical guide". *Energy Policy* 33(7), 867–871. [doi:10.1016/j.enpol.2003.10.010](https://doi.org/10.1016/j.enpol.2003.10.010).
+- Bennet, T. L. (1920). "The Theory of Measurement of Changes in Cost of Living". *Journal of the Royal Statistical Society* 83(3), 455–462. [doi:10.2307/2340960](https://doi.org/10.2307/2340960).
+- Berthou, A. y Emlinger, C. (2011). *The Trade Unit Values Database*. CEPII, documento de trabajo 2011-10, sección 2.3.
+- Delachenal, C. (2010). *Identification of quantity outliers in Trade Map*. Centro de Comercio Internacional (ITC), Lusaka, noviembre de 2010. [Presentación](https://unstats.un.org/unsd/trade/WS%20Lusaka10/presentations/item14_itc_quantity_outlier_trademap.pdf).
+- Diewert, W. E. (2005). "Index Number Theory Using Differences Rather Than Ratios". *American Journal of Economics and Sociology* 64(1), 311–360. [doi:10.1111/j.1536-7150.2005.00365.x](https://doi.org/10.1111/j.1536-7150.2005.00365.x).
+- Hidiroglou, M. A. y Berthelot, J.-M. (1986). "Statistical Editing and Imputation for Periodic Business Surveys". *Survey Methodology* 12, 73–83.
+- Hoaglin, D. C., Iglewicz, B. y Tukey, J. W. (1986). "Performance of Some Resistant Rules for Outlier Labeling". *Journal of the American Statistical Association* 81(396), 991–999. [doi:10.1080/01621459.1986.10478363](https://doi.org/10.1080/01621459.1986.10478363).
+- Silver, M. (2010). "The Wrongs and Rights of Unit Value Indices". *Review of Income and Wealth* 56(s1), S206–S223. [doi:10.1111/j.1475-4991.2010.00391.x](https://doi.org/10.1111/j.1475-4991.2010.00391.x).
+- Tukey, J. W. (1977). *Exploratory Data Analysis*. Addison-Wesley.
+- UNSD (2007). *Standard Unit Values*. División de Estadística de las Naciones Unidas, noviembre de 2007, sección 2.3. [PDF](https://comtradeapi.un.org/files/v1/app/wiki/Report_on_Std_Unit_Values_2007.pdf).
+- UNSD (2019). *Trade data processing and validation methodology. Joint paper of FAO, UNSD and ITC. Part: UN Comtrade*, versión 6, 17 de junio de 2019, sección I. [PDF](https://comtradeapi.un.org/files/v1/app/wiki/UNSD_Method_trade_data_processing_v6-17_Jun_2019.pdf).

@@ -3,6 +3,9 @@
 Sirve para revisar los datos: no entra al cálculo de los índices. La diferencia de
 cada mes se mide contra la relación habitual de su año (mediana de valor unitario
 entre precio), porque el concentrado vale una fracción del precio del metal.
+
+Los registros atípicos no entran al valor unitario. La diferencia con todos los
+registros se informa aparte.
 """
 
 import statistics
@@ -27,6 +30,8 @@ COLUMNAS = {
     "parte_sin_ajuste": "DOUBLE", "cambio_precio_anterior": "DOUBLE",
     "cambio_precio_posterior": "DOUBLE", "registro_valor_unitario": "DOUBLE",
     "registro_peso_neto_t": "DOUBLE", "diferencia_sin_registro": "DOUBLE", "causa": "VARCHAR",
+    "registros_atipicos": "INTEGER", "fob_atipico_usd": "DOUBLE",
+    "peso_neto_atipico_t": "DOUBLE", "diferencia_con_todos": "DOUBLE",
 }  # fmt: skip
 Precios = dict[tuple[int, int], float]
 
@@ -99,7 +104,9 @@ def comparar(
     habitual = {clave: statistics.median(valores) for clave, valores in relaciones.items()}
 
     registros: list[tuple[Any, ...]] = []
-    for anio, mes, producto, fob, neto, bruto, ajuste, sin_ajuste, r_fob, r_neto in filas:
+    for fila in filas:
+        anio, mes, producto, fob, neto, bruto, ajuste, sin_ajuste, r_fob, r_neto = fila[:10]
+        atipicos, fob_atipico, neto_atipico = fila[10:]
         precio = precios[anio, mes]
         esperado = precio * habitual[producto, anio]
         unitario = 1000 * fob / neto
@@ -116,6 +123,8 @@ def comparar(
             anio, mes, producto, fob, neto / 1000, bruto / 1000, unitario, precio,
             detalle.diferencia, ajuste, sin_ajuste, detalle.cambio_anterior,
             detalle.cambio_posterior, registro, r_neto / 1000 if r_neto else None,
-            detalle.sin_registro, explicar(detalle, reglas),
+            detalle.sin_registro, explicar(detalle, reglas), atipicos, fob_atipico,
+            neto_atipico / 1000,
+            1000 * (fob + fob_atipico) / (neto + neto_atipico) / esperado - 1,
         ))  # fmt: skip
     return registros

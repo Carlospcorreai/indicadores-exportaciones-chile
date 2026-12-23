@@ -81,6 +81,21 @@ def test_reglas_de_lectura_coherentes(parametros):
         assert texto in str(error.value)
 
 
+def test_regla_de_registros_atipicos(parametros):
+    regla = parametros["registros_atipicos"]
+    assert regla == {
+        "min_registros": 20, "veces_rango": 3.0, "factor_min": 2.0, "factor_max": 100.0,
+        "ajuste_max": 20.0, "neto_bruto_max": 2.0, "cambio_medida": 2.0,
+    }  # fmt: skip
+    regla |= {"min_registros": 3, "veces_rango": 0.0, "factor_min": 200.0, "cambio_medida": 1.0}
+    parametros["ivu"]["criterios"]["eslabones_trimestrales_todos"] = [2012]
+    with pytest.raises(ErrorConfiguracion) as error:
+        validar(parametros)
+    for texto in ("min_registros", "veces_rango", "factor_min debe ser menor", "cambio_medida",
+                  "eslabones_trimestrales_todos"):  # fmt: skip
+        assert texto in str(error.value)
+
+
 def test_reglas_del_precio_del_cobre(parametros):
     parametros["precio_cobre"] |= {
         "diferencia_min": 0.0, "registro_veces": 1.0, "meses_posteriores": 0,

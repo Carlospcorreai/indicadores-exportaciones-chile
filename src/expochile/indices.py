@@ -14,9 +14,8 @@ from typing import Any, NamedTuple
 
 import duckdb
 
-from expochile import base, celdas, familias, resultados
-from expochile.ivu import Celda, Sumas, acumular, contribucion, indice, terminos
-
+from expochile import atipicos, base, celdas, familias, resultados
+from expochile.ivu import Celda, Sumas, acumular, bennet, contribucion, indice, terminos
 
 
 class Clave(NamedTuple):
@@ -28,6 +27,7 @@ class Clave(NamedTuple):
 
 
 Atomos = dict[Clave, Sumas]
+Partes = dict[tuple[str, bool, str], tuple[float, float]]
 SUBINDICES: dict[str, Callable[[str, bool], bool]] = {
     "Cobre refinado": lambda g, _: g == "Cobre refinado",
     "Concentrados de cobre": lambda g, _: g == "Concentrados de cobre",
@@ -39,12 +39,21 @@ SUBINDICES: dict[str, Callable[[str, bool], bool]] = {
     "Total": lambda *_: True,
 }
 PRINCIPAL = "principal"
-MENSUAL = "meses en 2012–2014"
+TODOS = "con todos los registros"
+SIN_PAIS = "sin separar por país"
+MENSUAL = "celdas mensuales"
+BENNET = "fórmula de Bennet"
+DIRECTA = "comparación directa"
 ORIGINAL = "FOB original"
 CATODOS_POR_PAIS = "cátodos por país"
+# Versiones con celdas mensuales de los eslabones trimestrales. Solo las usan los índices
+# por mes y los contrastes.
+TODOS_MENSUAL = "con todos los registros, celdas mensuales"
+SIN_PAIS_MENSUAL = "sin separar por país, celdas mensuales"
 PARTES = [
     "nuevo o discontinuado",
     "sin celda comparable",
+    "registro atípico",
     "no descomponible",
 ]
 CELDAS = """
@@ -52,14 +61,33 @@ SELECT codigo, categoria, periodo, grupo, categoria = 'Litio', homogeneidad = 'B
     v0, v1, q0, q1
 FROM celdas_clasificadas WHERE estado = 'pareada' ORDER BY codigo, pais, periodo
 """
+# La tabla oficial pudo conservar los registros atípicos o corregirlos: vale la comparación
+# que deja la razón más cerca de 1.
 FACTORES = """
+CREATE OR REPLACE MACRO factor_revision(oficial, archivo, atipico) AS
+    CASE
+        WHEN NOT coalesce(oficial > 0 AND archivo > 0, false) THEN 1
+        WHEN NOT oficial > atipico THEN oficial / archivo
+        ELSE CASE
+            WHEN abs(ln((oficial - atipico) / archivo)) <= abs(ln(oficial / archivo))
+                THEN (oficial - atipico) / archivo
+            ELSE oficial / archivo
+        END
+    END;
 CREATE OR REPLACE TABLE factores AS
 WITH filas AS (
     SELECT anio, CASE WHEN anio IN (SELECT anio FROM anios_mensuales) THEN mes END AS mes,
-        codigo, fob, peso_bruto
+        codigo, fob, peso_bruto, atipico IS NOT NULL AS es_atipico
     FROM exportaciones
 ),
-a AS (SELECT anio, mes, codigo, sum(fob) AS fob, sum(peso_bruto) AS peso FROM filas GROUP BY ALL),
+a AS (
+    SELECT anio, mes, codigo,
+        sum(fob) FILTER (NOT es_atipico) AS fob,
+        coalesce(sum(fob) FILTER (es_atipico), 0) AS fob_atipico,
+        sum(peso_bruto) FILTER (NOT es_atipico) AS peso,
+        coalesce(sum(peso_bruto) FILTER (es_atipico), 0) AS peso_atipico
+    FROM filas GROUP BY ALL
+),
 o AS (
     SELECT anio, mes, concepto AS codigo,
         sum(valor) FILTER (medida = 'monto') AS fob, sum(valor) FILTER (medida = 'peso') AS peso
@@ -68,8 +96,8 @@ o AS (
     GROUP BY ALL
 )
 SELECT a.anio, a.mes, a.codigo,
-    CASE WHEN a.fob > 0 AND o.fob > 0 THEN o.fob / a.fob ELSE 1 END AS factor_fob,
-    CASE WHEN a.peso > 0 AND o.peso > 0 THEN o.peso / a.peso ELSE 1 END AS factor_peso
+    factor_revision(o.fob, a.fob, a.fob_atipico) AS factor_fob,
+    factor_revision(o.peso, a.peso, a.peso_atipico) AS factor_peso
 FROM a JOIN o ON o.anio = a.anio AND o.codigo = a.codigo AND o.mes IS NOT DISTINCT FROM a.mes
 """
 
@@ -79,6 +107,7 @@ class Trabajo(NamedTuple):
     capitulos_c: list[str]
     salidas: Path
     referencias: Path
+    limites: Path
     anterior: int
     actual: int
     precios: dict[tuple[int, int], float]
@@ -89,9 +118,10 @@ class Eslabon(NamedTuple):
 
     actual: int
     escenarios: dict[str, Atomos]
-    partes: dict[tuple[str, bool, str], tuple[float, float]]
+    # Valor de ambos años por estado, en el cálculo principal y con todos los registros.
+    partes: dict[str, Partes]
     productos: list[tuple[str, str, str, Sumas]]
-    tablero: list[tuple[str, bool, Sumas]] = []
+    tablero: list[tuple[str, str, Sumas]] = []
 
 
 def _sumar(
@@ -112,20 +142,20 @@ def _productos(con: duckdb.DuckDBPyConnection) -> list[tuple[str, str, str, Suma
     return [(*clave, acumular(lista)) for clave, lista in sorted(listas.items())]
 
 
-def _tablero(con: duckdb.DuckDBPyConnection) -> list[tuple[str, bool, Sumas]]:
-    """Sumas por producto del tablero, con las celdas atípicas aparte.
+def _tablero(con: duckdb.DuckDBPyConnection, variante: str) -> list[tuple[str, str, Sumas]]:
+    """Sumas por producto del tablero.
 
     Las sumas se agregan entre productos: con ellas el tablero calcula el Fisher
     de cualquier selección.
     """
-    listas: dict[tuple[str, bool], list[Sumas]] = defaultdict(list)
-    for _, categoria, _, grupo, _, _, atipico, *valores in con.execute(CELDAS).fetchall():
+    listas: dict[str, list[Sumas]] = defaultdict(list)
+    for _, categoria, _, grupo, _, _, _, *valores in con.execute(CELDAS).fetchall():
         producto = categoria if grupo == "No cobre" else grupo
-        listas[producto, atipico].append(terminos(Celda(*valores)))
-    return [(*clave, acumular(lista)) for clave, lista in sorted(listas.items())]
+        listas[producto].append(terminos(Celda(*valores)))
+    return [(variante, producto, acumular(lista)) for producto, lista in sorted(listas.items())]
 
 
-def _partes(con: duckdb.DuckDBPyConnection) -> dict[tuple[str, bool, str], tuple[float, float]]:
+def _partes(con: duckdb.DuckDBPyConnection) -> Partes:
     """Valor de ambos años por grupo y estado; los servicios van aparte."""
     filas = con.execute(
         """
@@ -141,9 +171,12 @@ def _partes(con: duckdb.DuckDBPyConnection) -> dict[tuple[str, bool, str], tuple
 def calcular(trabajo: Trabajo) -> Eslabon:
     """Todas las variantes de un eslabón. Se ejecuta en un proceso propio."""
     parametros, anterior, actual = trabajo.parametros, trabajo.anterior, trabajo.actual
+    criterios, regla = parametros["ivu"]["criterios"], parametros["registros_atipicos"]
     consecutivos = actual - anterior == 1
     rutas = [trabajo.salidas / f"{anio}.parquet" for anio in (anterior, actual)]
-    with base.conectar(parametros, rutas, trabajo.referencias, base.UN_HILO) as con:
+    with base.conectar(
+        parametros, rutas, trabajo.referencias, base.UN_HILO, trabajo.limites
+    ) as con:
         # Cada variante relee las filas: tenerlas en una tabla evita rehacer la vista.
         con.execute("CREATE TABLE filas_exportacion AS SELECT * FROM exportaciones")
         con.execute("DROP VIEW exportaciones")
@@ -151,7 +184,11 @@ def calcular(trabajo: Trabajo) -> Eslabon:
         if not consecutivos:
             familias.crear_directa(con, anterior, actual)
 
-        def construir(filas: str = resultados.ARCHIVO, **opciones: Any) -> None:
+        def construir(
+            filas: str = resultados.ARCHIVO, *, corregir_medida: bool = True, **opciones: Any
+        ) -> None:
+            medida = regla["cambio_medida"] if corregir_medida else atipicos.SIN_LIMITE
+            base.fijar(con, "cambio_medida", medida)
             celdas.construir(con, actual, filas, anio_anterior=anterior, **opciones)
             celdas.ajustar_c(con, parametros)
 
@@ -164,10 +201,8 @@ def calcular(trabajo: Trabajo) -> Eslabon:
         preparar()
         construir()
         escenarios = {PRINCIPAL: _sumar(con)}
-        partes, productos, tablero = _partes(con), _productos(con), _tablero(con)
-        if not consecutivos:
-            return Eslabon(actual, escenarios, partes, productos)
-
+        partes = {PRINCIPAL: _partes(con)}
+        productos, tablero = _productos(con), _tablero(con, PRINCIPAL)
         catodos = parametros["ivu"]["codigos_catodos"]
 
         def precio(codigo: str, mes: int) -> float | None:
@@ -175,13 +210,21 @@ def calcular(trabajo: Trabajo) -> Eslabon:
                 return None
             return trabajo.precios[actual, mes] / trabajo.precios[anterior, mes]
 
-        escenarios["precio internacional en los cátodos"] = _sumar(con, precio)
-        if actual in parametros["ivu"]["criterios"]["eslabones_trimestrales"]:
-            construir(frecuencia="mes")
-            escenarios[MENSUAL] = _sumar(con)
+        if consecutivos:
+            escenarios["precio internacional en los cátodos"] = _sumar(con, precio)
 
-        for nombre, valor in parametros["registros_inverosimiles"].items():
-            celdas.fijar(con, nombre, valor)
+        # El cálculo anterior a la regla de registros atípicos (METODOLOGIA_IVU.md, 7.4).
+        trimestral = actual in criterios["eslabones_trimestrales_todos"]
+        frecuencia = "trimestre" if trimestral else criterios["frecuencia_celda"]
+        construir(atipicos.TODOS, corregir_medida=False, frecuencia=frecuencia)
+        escenarios[TODOS], partes[TODOS] = _sumar(con), _partes(con)
+        tablero += _tablero(con, TODOS)
+        if not consecutivos:
+            return Eslabon(actual, escenarios, partes, productos)
+        if trimestral:
+            construir(atipicos.TODOS, corregir_medida=False, frecuencia="mes")
+            escenarios[TODOS_MENSUAL] = _sumar(con)
+
         con.execute("CREATE OR REPLACE TABLE anios_mensuales (anio INTEGER)")
         con.executemany(
             "INSERT INTO anios_mensuales VALUES (?)",
@@ -189,13 +232,20 @@ def calcular(trabajo: Trabajo) -> Eslabon:
         )
         con.execute(FACTORES)
         kilos = "SELECT * REPLACE (peso_bruto AS cantidad, '6' AS unidad) FROM exportaciones"
+        minimo, maximo = regla["factor_min"], regla["factor_max"]
         variantes: list[tuple[str, str, dict[str, Any]]] = [
-            ("sin registros inverosímiles", base.leer_sql("sin_inverosimiles"), {}),
+            ("límites de 1,5 rangos", atipicos.con_limites(1.5, minimo, maximo), {}),
+            ("solo 100 veces la mediana", atipicos.con_limites(0.0, 100.0, 100.0), {}),
+            ("cantidad estimada", atipicos.ESTIMADA, {}),
+            ("sin corregir la medida", resultados.ARCHIVO, {"corregir_medida": False}),
             ("cifras oficiales revisadas", resultados.REVISADO, {}),
             ("año completo", resultados.ARCHIVO, {"frecuencia": "anio"}),
             ("peso bruto", kilos, {}),
             (ORIGINAL, resultados.SIN_AJUSTES, {}),
         ]
+        trimestral = actual in criterios["eslabones_trimestrales"]
+        if trimestral:
+            variantes.append((MENSUAL, resultados.ARCHIVO, {"frecuencia": "mes"}))
         for nombre, filas, opciones in variantes:
             construir(filas, **opciones)
             escenarios[nombre] = _sumar(con)
@@ -204,7 +254,10 @@ def calcular(trabajo: Trabajo) -> Eslabon:
             "UNION SELECT familia FROM familias"
         )
         construir()
-        escenarios["sin separar por país"] = _sumar(con)
+        escenarios[SIN_PAIS] = _sumar(con)
+        if trimestral:
+            construir(frecuencia="mes")
+            escenarios[SIN_PAIS_MENSUAL] = _sumar(con)
         preparar("SELECT NULL WHERE false")
         construir()
         escenarios[CATODOS_POR_PAIS] = _sumar(con)
@@ -212,6 +265,8 @@ def calcular(trabajo: Trabajo) -> Eslabon:
         preparar(f"VALUES {cortos}")
         construir(seis_digitos=True)
         escenarios["6 dígitos"] = _sumar(con)
+    if faltan := {*VARIANTES, *COMPLEMENTOS} - {*escenarios, *FILTROS, *IGUAL_AL_PRINCIPAL}:
+        raise AssertionError(f"{actual}: faltan las variantes {sorted(faltan)}")
     return Eslabon(actual, escenarios, partes, productos, tablero)
 
 
@@ -222,22 +277,31 @@ def calcular_todos(trabajos: list[Trabajo]) -> list[Eslabon]:
 
 # --- Tablas de resultados -------------------------------------------------------
 
-SIN_ATIPICOS = "sin atípicos"
+SIN_CELDAS = "sin celdas atípicas"
 FILTROS: dict[str, Callable[[Clave], bool]] = {
+    SIN_CELDAS: lambda c: not c.atipico,
     "sin grupo B": lambda c: not c.grupo_b,
-    SIN_ATIPICOS: lambda c: not c.atipico,
 }
+# Sin escenario propio, valen las sumas del cálculo principal: Bennet las reparte con otra
+# fórmula, y las celdas mensuales solo cambian los eslabones trimestrales.
+IGUAL_AL_PRINCIPAL = {BENNET, MENSUAL}
+# METODOLOGIA_IVU.md, sección 12. La comparación directa se agrega en robustez.
 VARIANTES = [
     PRINCIPAL,
+    TODOS,
+    "límites de 1,5 rangos",
+    "solo 100 veces la mediana",
+    "cantidad estimada",
+    "sin corregir la medida",
     *FILTROS,
-    "sin registros inverosímiles",
-    "cifras oficiales revisadas",
-    "sin separar por país",
+    SIN_PAIS,
     "año completo",
     MENSUAL,
-    "peso bruto",
     "6 dígitos",
+    "cifras oficiales revisadas",
+    "peso bruto",
     "precio internacional en los cátodos",
+    BENNET,
 ]
 # Se informan, pero no cuentan para decidir si una conclusión es robusta.
 COMPLEMENTOS = [CATODOS_POR_PAIS, ORIGINAL]
@@ -295,37 +359,53 @@ def anual(eslabones: list[Eslabon], parametros: dict[str, Any]) -> Filas:
                 )
                 if precio is not None and cantidad is not None:
                     precio, cantidad = precio * i.fisher, cantidad * i.cantidad
+                efectos = (sumas.valor_unitario, sumas.cantidad)
                 registros.append((
                     variante, subindice, eslabon.actual, incompleto and eslabon.actual == ultimo,
-                    *i, razon, marcado, sumas.valor_unitario, sumas.cantidad, sumas.celdas,
-                    precio, cantidad,
+                    *i, razon, marcado, *(bennet(sumas) if variante == BENNET else efectos),
+                    sumas.celdas, precio, cantidad,
                 ))  # fmt: skip
     return registros
 
 
 COLUMNAS_DESCOMPOSICION = {
-    "subindice": "VARCHAR", "anio": "INTEGER", "fob_anterior": "DOUBLE", "fob_actual": "DOUBLE",
-    "variacion": "DOUBLE", "valor_unitario": "DOUBLE", "cantidad": "DOUBLE",
-    "nuevos_discontinuados": "DOUBLE", "sin_celda_comparable": "DOUBLE",
-    "no_descomponible": "DOUBLE", "cobertura_anterior": "DOUBLE", "cobertura_actual": "DOUBLE",
+    "variante": "VARCHAR", "subindice": "VARCHAR", "anio": "INTEGER", "fob_anterior": "DOUBLE",
+    "fob_actual": "DOUBLE", "variacion": "DOUBLE", "valor_unitario": "DOUBLE",
+    "cantidad": "DOUBLE", "nuevos_discontinuados": "DOUBLE", "sin_celda_comparable": "DOUBLE",
+    "registros_atipicos": "DOUBLE", "no_descomponible": "DOUBLE",
+    "cobertura_anterior": "DOUBLE", "cobertura_actual": "DOUBLE",
 }  # fmt: skip
 
 
-def descomposicion(eslabones: list[Eslabon]) -> Filas:
-    """Las cinco partes de cada año. Deben sumar la variación observada."""
+def descomposicion(eslabones: list[Eslabon], directa: Eslabon | None = None) -> Filas:
+    """Las seis partes de cada año. Deben sumar la variación observada.
+
+    La comparación directa entre el primer año y el de la respuesta va como otra variante.
+    """
+    casos = [(PRINCIPAL, PRINCIPAL, eslabones), (TODOS, TODOS, eslabones)]
+    if directa is not None:
+        casos.append((DIRECTA, PRINCIPAL, [directa]))
+    return [
+        (nombre, *fila)
+        for nombre, variante, usados in casos
+        for fila in _descomposicion(usados, variante)
+    ]
+
+
+def _descomposicion(eslabones: list[Eslabon], variante: str) -> Filas:
     registros: Filas = []
     for subindice, dentro in SUBINDICES.items():
         for eslabon in eslabones:
             valores = {
                 estado: [
-                    math.fsum(v[i] for (g, lit, e), v in eslabon.partes.items()
+                    math.fsum(v[i] for (g, lit, e), v in eslabon.partes[variante].items()
                               if e == estado and dentro(g, lit))
                     for i in (0, 1)
                 ]
                 for estado in ("pareada", *PARTES, "servicio")
             }  # fmt: skip
             v0, v1 = (math.fsum(v[i] for v in valores.values()) for i in (0, 1))
-            sumas = sumas_de(eslabon, PRINCIPAL, subindice)
+            sumas = sumas_de(eslabon, variante, subindice)
             assert sumas is not None
             cambios = {estado: b - a for estado, (a, b) in valores.items()}
             cambios["no descomponible"] += cambios["servicio"]
@@ -345,9 +425,9 @@ COLUMNAS_MENSUAL = {
 }  # fmt: skip
 
 
-def _por_periodo(eslabones: list[Eslabon]) -> dict[int, Atomos]:
-    """Átomos con celdas mensuales en todos los eslabones."""
-    return {e.actual: e.escenarios.get(MENSUAL, e.escenarios[PRINCIPAL]) for e in eslabones}
+def _por_periodo(eslabones: list[Eslabon], variante: str, por_mes: str) -> dict[int, Atomos]:
+    """Átomos de una variante con celdas mensuales en todos los eslabones."""
+    return {e.actual: e.escenarios.get(por_mes, e.escenarios[variante]) for e in eslabones}
 
 
 def _indice_de(partes: Iterable[tuple[Atomos, Callable[[Clave], bool]]], subindice: str) -> Any:
@@ -357,12 +437,13 @@ def _indice_de(partes: Iterable[tuple[Atomos, Callable[[Clave], bool]]], subindi
 
 def mensual(eslabones: list[Eslabon]) -> Filas:
     """Variación a 12 meses, por trimestre y año móvil. No se encadena por mes."""
-    todos = _por_periodo(eslabones)
-    normales = FILTROS[SIN_ATIPICOS]
-    limpios = {a: {c: s for c, s in v.items() if normales(c)} for a, v in todos.items()}
+    principal = _por_periodo(eslabones, PRINCIPAL, MENSUAL)
+    normales = FILTROS[SIN_CELDAS]
+    sin_celdas = {a: {c: s for c, s in v.items() if normales(c)} for a, v in principal.items()}
+    todos = _por_periodo(eslabones, TODOS, TODOS_MENSUAL)
     return [
         (variante, *fila)
-        for variante, atomos in ((PRINCIPAL, todos), (SIN_ATIPICOS, limpios))
+        for variante, atomos in ((PRINCIPAL, principal), (TODOS, todos), (SIN_CELDAS, sin_celdas))
         for fila in _mensual(atomos)
     ]
 
@@ -420,17 +501,17 @@ def productos(eslabones: list[Eslabon]) -> Filas:
 
 
 COLUMNAS_TABLERO = {
-    "anio": "INTEGER", "producto": "VARCHAR", "atipico": "BOOLEAN", "fob_anterior": "DOUBLE",
+    "anio": "INTEGER", "producto": "VARCHAR", "variante": "VARCHAR", "fob_anterior": "DOUBLE",
     "fob_actual": "DOUBLE", "suma_laspeyres": "DOUBLE", "suma_paasche": "DOUBLE",
 }  # fmt: skip
 
 
 def tablero(eslabones: list[Eslabon]) -> Filas:
-    """Las cuatro sumas del Fisher por año y producto."""
+    """Las cuatro sumas del Fisher por año, producto y variante."""
     return [
-        (e.actual, producto, atipico, s.v0, s.v1, s.v0_r, s.v1_r)
+        (e.actual, producto, variante, s.v0, s.v1, s.v0_r, s.v1_r)
         for e in eslabones
-        for producto, atipico, s in e.tablero
+        for variante, producto, s in e.tablero
     ]
 
 
@@ -446,7 +527,9 @@ def lectura(valor_unitario: float, cantidad: float) -> tuple[bool, bool, bool]:
     return valor_unitario > 0, cantidad > 0, abs(valor_unitario) > abs(cantidad)
 
 
-def robustez(tabla_anual: Filas, parametros: dict[str, Any]) -> Filas:
+def robustez(
+    tabla_anual: Filas, parametros: dict[str, Any], directa: Eslabon | None = None
+) -> Filas:
     """Compara cada variante con el cálculo principal, por año y acumulado."""
     respuesta = parametros["lectura"]["anio_respuesta"]
     inicio = parametros["ivu"]["anio_base"]
@@ -461,24 +544,81 @@ def robustez(tabla_anual: Filas, parametros: dict[str, Any]) -> Filas:
         tramo = f"{f['anio'] - 1}–{f['anio']}"
         valores[f["subindice"], tramo, f["variante"]].append(dato)
     registros: Filas = []
+    principales: dict[tuple[str, str], list[float]] = {}
     for (subindice, tramo, variante), datos in valores.items():
         efectos = [math.fsum(d[i] for d in datos) for i in (0, 1)]
         relativos = [math.prod(d[i] for d in datos) for i in (2, 3)]
         referencia = valores[subindice, tramo, PRINCIPAL]
         principal = [math.fsum(d[i] for d in referencia) for i in (0, 1)]
+        principales[subindice, tramo] = principal
         if len(datos) < len(referencia):
             # Falta algún año: la variante no se puede comparar en este tramo.
             registros.append((subindice, tramo, variante, None, None, None, None, None))
             continue
         igual = lectura(*efectos) == lectura(*principal)
         registros.append((subindice, tramo, variante, *efectos, *relativos, igual))
+    if directa is not None:
+        for subindice in SUBINDICES:
+            sumas = sumas_de(directa, PRINCIPAL, subindice)
+            assert sumas is not None
+            efectos = [sumas.valor_unitario, sumas.cantidad]
+            i = indice(sumas)
+            igual = lectura(*efectos) == lectura(*principales[subindice, acumulado])
+            registros.append(
+                (subindice, acumulado, DIRECTA, *efectos, i.fisher, i.cantidad, igual)
+            )
+    return registros
+
+
+COLUMNAS_INFLUENCIA = {
+    "subindice": "VARCHAR", "tipo": "VARCHAR", "excluido": "VARCHAR",
+    "efecto_valor_unitario": "DOUBLE", "efecto_cantidad": "DOUBLE", "ivu": "DOUBLE",
+    "cantidad": "DOUBLE", "misma_lectura": "BOOLEAN",
+}  # fmt: skip
+COBRES = ("Cobre refinado", "Concentrados de cobre", "Otro cobre")
+SECTORES: dict[str, Callable[[str], bool]] = {
+    "Total cobre": lambda producto: producto in COBRES,
+    "No cobre": lambda producto: producto not in COBRES,
+    "Total": lambda _: True,
+}
+
+
+def influencia(eslabones: list[Eslabon], parametros: dict[str, Any]) -> Filas:
+    """Resultado acumulado al quitar un producto, o un año, a la vez."""
+    usados = [e for e in eslabones if e.actual <= parametros["lectura"]["anio_respuesta"]]
+    tablas = [{p: s for v, p, s in e.tablero if v == PRINCIPAL} for e in usados]
+    registros: Filas = []
+    for subindice, dentro in SECTORES.items():
+        productos_ = sorted({p for tabla in tablas for p in tabla if dentro(p)})
+
+        def calcular_sin(
+            producto: str | None = None, anio: int | None = None, dentro: Any = dentro
+        ) -> tuple[float, float, float, float]:
+            sumas = [
+                acumular(s for p, s in tabla.items() if dentro(p) and p != producto)
+                for e, tabla in zip(usados, tablas, strict=True)
+                if e.actual != anio
+            ]
+            i = [indice(s) for s in sumas]
+            return (
+                math.fsum(s.valor_unitario for s in sumas), math.fsum(s.cantidad for s in sumas),
+                math.prod(x.fisher for x in i), math.prod(x.cantidad for x in i),
+            )  # fmt: skip
+
+        referencia = lectura(*calcular_sin()[:2])
+        casos = [("producto", p, calcular_sin(producto=p)) for p in productos_]
+        casos += [("año", str(e.actual), calcular_sin(anio=e.actual)) for e in usados]
+        for tipo, excluido, resultado in casos:
+            igual = lectura(*resultado[:2]) == referencia
+            registros.append((subindice, tipo, excluido, *resultado, igual))
     return registros
 
 
 COLUMNAS_DIRECTA = {
-    "subindice": "VARCHAR", "ivu_encadenado": "DOUBLE", "ivu_directo": "DOUBLE",
-    "distancia": "DOUBLE", "publicar_ambos": "BOOLEAN", "laspeyres_paasche_directo": "DOUBLE",
-    "cobertura_anterior": "DOUBLE", "cobertura_actual": "DOUBLE",
+    "variante": "VARCHAR", "subindice": "VARCHAR", "ivu_encadenado": "DOUBLE",
+    "ivu_directo": "DOUBLE", "distancia": "DOUBLE", "publicar_ambos": "BOOLEAN",
+    "laspeyres_paasche_directo": "DOUBLE", "cobertura_anterior": "DOUBLE",
+    "cobertura_actual": "DOUBLE",
 }  # fmt: skip
 
 
@@ -487,20 +627,20 @@ def comparar_directa(tabla_anual: Filas, directa: Eslabon, parametros: dict[str,
     base_ = parametros["ivu"]["valor_base"]
     nombres = list(COLUMNAS_ANUAL)
     encadenado = {
-        f["subindice"]: f["ivu_encadenado"] / base_
+        (f["variante"], f["subindice"]): f["ivu_encadenado"] / base_
         for f in (dict(zip(nombres, r, strict=True)) for r in tabla_anual)
-        if f["variante"] == PRINCIPAL and f["anio"] == directa.actual
+        if f["variante"] in (PRINCIPAL, TODOS) and f["anio"] == directa.actual
     }
     registros: Filas = []
     for fila in descomposicion([directa]):
-        subindice, cobertura = fila[0], fila[-2:]
-        sumas = sumas_de(directa, PRINCIPAL, subindice)
+        variante, subindice, cobertura = fila[0], fila[1], fila[-2:]
+        sumas = sumas_de(directa, variante, subindice)
         assert sumas is not None
         i = indice(sumas)
-        distancia = encadenado[subindice] / i.fisher - 1
+        distancia = encadenado[variante, subindice] / i.fisher - 1
         registros.append((
-            subindice, encadenado[subindice], i.fisher, distancia, abs(distancia) > maximo,
-            i.laspeyres / i.paasche, *cobertura,
+            variante, subindice, encadenado[variante, subindice], i.fisher, distancia,
+            abs(distancia) > maximo, i.laspeyres / i.paasche, *cobertura,
         ))  # fmt: skip
     return registros
 
@@ -533,14 +673,15 @@ def contrastes(
 
 
 def laspeyres_por_codigo(eslabones: list[Eslabon]) -> Filas:
-    """Laspeyres trimestral por código, sin país ni atípicos.
+    """Laspeyres trimestral por código, sin país ni celdas atípicas.
 
     Es la forma más cercana al índice del Banco Central. Tiene la misma forma que
     la tabla mensual, con el Laspeyres en el lugar del Fisher.
     """
     registros: Filas = []
     for eslabon in eslabones:
-        atomos = eslabon.escenarios["sin separar por país"]
+        # En los eslabones trimestrales, el período de no cobre es el trimestre y no el mes.
+        atomos = eslabon.escenarios.get(SIN_PAIS_MENSUAL, eslabon.escenarios[SIN_PAIS])
         for subindice in SUBINDICES:
             for mes in range(3, max(c.periodo for c in atomos) + 1, 3):
                 sumas = reunir(

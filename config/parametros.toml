@@ -43,6 +43,26 @@ fob_minimo = 20000000.0
 veces_mediana = 20.0
 veces_original = 20.0
 
+[registros_atipicos]
+# Registros cuyo valor unitario no es razonable (METODOLOGIA_IVU.md, sección 7).
+# Esta regla se fijó el 23 de diciembre de 2026, después de publicar la serie y antes
+# de calcular su efecto en los índices.
+# Registros que necesita un grupo para servir de referencia: mes, trimestre, año o serie.
+min_registros = 20
+# Límites: esta cantidad de rangos intercuartílicos fuera de los cuartiles, en
+# logaritmos (vallas exteriores de Tukey)...
+veces_rango = 3.0
+# ...y nunca a menos de factor_min ni a más de factor_max veces la mediana.
+factor_min = 2.0
+factor_max = 100.0
+# El ajuste posterior multiplica el valor por más de esto y lo aleja de lo habitual.
+ajuste_max = 20.0
+# En kilos, el peso neto supera más de esta cantidad de veces al peso bruto.
+neto_bruto_max = 2.0
+# Celdas: la cantidad cambió de medida si la razón entre cantidad y peso bruto, y el
+# valor unitario, cambian más que esto entre años, y el valor por kilo bruto no.
+cambio_medida = 2.0
+
 [precio_cobre]
 # Reglas para buscar la causa de la diferencia entre el valor unitario mensual del cobre
 # y el precio internacional (METODOLOGIA_IVU.md, sección 9). No afectan los índices.
@@ -72,8 +92,11 @@ codigos_catodos = ["74031100"]
 [ivu.criterios]
 frecuencia_celda = "mes"
 # Eslabones que no llegan a la cobertura mínima con meses: no cobre usa
-# trimestres. El año es el más reciente del eslabón.
-eslabones_trimestrales = [2013, 2014]
+# trimestres. El año es el más reciente del eslabón. Con todos los registros eran 2013
+# y 2014; al excluir los atípicos, el mismo criterio agrega 2015, 2016 y 2017.
+eslabones_trimestrales = [2013, 2014, 2015, 2016, 2017]
+# Los que pide el mismo criterio sin excluir registros. Los usa esa variante.
+eslabones_trimestrales_todos = [2013, 2014]
 # Tipos de familia arancelaria que deben cumplir el grupo A para entrar al
 # índice. Las que solo dividen o unen códigos se tratan como un código más.
 familias_con_prueba = ["n a n"]

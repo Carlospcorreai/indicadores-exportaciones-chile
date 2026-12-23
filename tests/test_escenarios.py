@@ -1,8 +1,9 @@
 """Pruebas de las opciones de cálculo que usan las variantes de la serie."""
 
+import pytest
 from conftest import fila
 
-from expochile import base, celdas, familias, indices
+from expochile import atipicos, celdas, familias, indices
 
 ARCHIVO = "SELECT * FROM exportaciones"
 
@@ -56,19 +57,28 @@ def test_comparacion_directa_une_todas_las_correlaciones(conexion):
     assert [f[0] for f in pareadas(con)] == ["08061010", "28369130"]
 
 
-def test_sin_inverosimiles_quita_solo_los_marcados(conexion, parametros):
+def test_variantes_de_la_regla_de_atipicos(conexion):
+    """Mediana de 1 dólar por unidad, sin dispersión: el límite es 2 veces la mediana."""
     con = conexion([
-        *(fila(2024, m, "08061010", "A", 1e6, 1e6) for m in range(1, 8)),
-        fila(2024, 8, "08061010", "A", 50e6, 1e6, fob_original=0.5e6),
-        fila(2024, 9, "08061010", "A", 50e6, 1e6),
-        fila(2024, 10, None, "A", 5, None),
-    ])  # fmt: skip
-    for nombre, valor in parametros["registros_inverosimiles"].items():
-        celdas.fijar(con, nombre, valor)
-    filas = con.execute(base.leer_sql("sin_inverosimiles")).fetchall()
-    meses = con.execute(f"SELECT mes FROM ({base.leer_sql('sin_inverosimiles')}) ORDER BY 1")
-    assert [m for (m,) in meses.fetchall()] == [1, 2, 3, 4, 5, 6, 7, 9, 10]
-    assert len(filas) == 9
+        *(fila(2024, 1, "08061010", str(i), 100, 100) for i in range(30)),
+        fila(2024, 1, "08061010", "x5", 100, 20),
+        fila(2024, 1, "08061010", "x1000", 100, 0.1),
+        fila(2024, 1, "08061010", "neto", 100, 100, peso_bruto=10),
+    ], marcar=True)  # fmt: skip
+
+    def marcados(filas):
+        consulta = f"SELECT pais FROM ({filas}) WHERE atipico IS NOT NULL ORDER BY pais"
+        return [p for (p,) in con.execute(consulta).fetchall()]
+
+    assert marcados(ARCHIVO) == ["neto", "x1000", "x5"]
+    assert marcados(atipicos.con_limites(3.0, 2.0, 100.0)) == ["neto", "x1000", "x5"]
+    # Solo cambia la condición del valor unitario: el peso imposible sigue marcado.
+    assert marcados(atipicos.con_limites(0.0, 100.0, 100.0)) == ["neto", "x1000"]
+    assert marcados(atipicos.TODOS) == marcados(atipicos.ESTIMADA) == []
+    estimadas = con.execute(
+        f"SELECT pais, fob, cantidad FROM ({atipicos.ESTIMADA}) WHERE length(pais) > 2 ORDER BY 1"
+    ).fetchall()
+    assert estimadas == [("neto", 100, pytest.approx(100)), ("x1000", 100, pytest.approx(100))]
 
 
 def test_factores_oficiales_por_mes_o_por_anio(conexion):
@@ -90,3 +100,30 @@ def test_factores_oficiales_por_mes_o_por_anio(conexion):
     con.execute(indices.FACTORES)
     factores = con.execute("SELECT anio, mes, factor_fob FROM factores ORDER BY ALL").fetchall()
     assert factores == [(2018, 1, 1.1), (2018, 2, 1.0), (2023, None, 0.5)]
+
+
+@pytest.mark.parametrize(
+    ("oficial", "factor"),
+    [
+        (1000, 1.0),  # la tabla oficial conserva el registro atípico
+        (100, 1.0),  # lo corrigió
+        (1010, 1.1),  # lo conserva y además revisa el resto
+        (110, 1.1),  # lo corrigió y además revisa el resto
+        (None, 1.0),  # la tabla no trae el código
+    ],
+)
+def test_factor_oficial_con_registros_atipicos(conexion, oficial, factor):
+    """100 dólares en registros normales y 900 en uno atípico."""
+    con = conexion([
+        *(fila(2023, 1, "08061010", str(i), 5, 5) for i in range(20)),
+        fila(2023, 1, "08061010", "malo", 900, 5),
+    ], marcar=True)  # fmt: skip
+    con.execute("CREATE TABLE anios_mensuales (anio INTEGER)")
+    con.execute(
+        "CREATE TABLE oficial_codigo AS SELECT 'monto' AS medida, 'anual' AS frecuencia, "
+        "2023 AS anio, CAST(NULL AS INTEGER) AS mes, '08061010' AS concepto, "
+        "CAST($1 AS DOUBLE) AS valor",
+        [oficial],
+    )
+    con.execute(indices.FACTORES)
+    assert con.execute("SELECT factor_fob FROM factores").fetchall() == [(pytest.approx(factor),)]

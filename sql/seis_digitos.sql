@@ -3,7 +3,7 @@
 CREATE OR REPLACE TABLE filas_ivu AS
 WITH valores AS (
     SELECT left(codigo, 6) AS corto, grupo, categoria, sum(fob) AS fob
-    FROM filas_ivu WHERE codigo IS NOT NULL GROUP BY ALL
+    FROM filas_ivu WHERE codigo IS NOT NULL AND atipico IS NULL GROUP BY ALL
 ),
 principal AS (
     SELECT corto, grupo, categoria FROM valores

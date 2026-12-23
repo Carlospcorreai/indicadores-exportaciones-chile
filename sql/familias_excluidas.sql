@@ -6,7 +6,7 @@ WITH unidades AS (
     SELECT f.codigo AS familia, f.anio, f.codigo_original, f.tipo_familia,
         coalesce(c.unidad_base, f.unidad, '') AS unidad, sum(f.fob) AS fob
     FROM filas_ivu AS f LEFT JOIN conversiones AS c ON c.unidad = f.unidad
-    WHERE f.tipo_familia <> '1 a 1' AND NOT f.es_servicio
+    WHERE f.tipo_familia <> '1 a 1' AND NOT f.es_servicio AND f.atipico IS NULL
     GROUP BY ALL
 ),
 principal AS (

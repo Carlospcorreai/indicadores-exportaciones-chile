@@ -1,7 +1,7 @@
 import pytest
 from conftest import fila
 
-from expochile import celdas
+from expochile import atipicos, base, celdas
 
 
 def estados(con, anio=2024):
@@ -122,3 +122,57 @@ def test_homogeneidad_y_atipicos(conexion):
     assert grupos == [("08061010", "A"), ("22042168", "B")]
     marcados = con.execute("SELECT codigo, pais FROM celdas_clasificadas WHERE atipico").fetchall()
     assert marcados == [("08061010", "29")]
+
+
+def test_registro_atipico_forma_su_propia_celda(conexion):
+    """Un kilo de uva cuesta 2 dólares. Un registro anota mil veces su cantidad."""
+    filas = [
+        fila(anio, 1, "08061010", "A", 200 + i, 100, aduana=str(i))
+        for anio in (2023, 2024) for i in range(20)
+    ]  # fmt: skip
+    malo = fila(2024, 1, "08061010", "A", 200, 100_000)
+    solo = fila(2024, 1, "08061010", "B", 200, 100_000)
+    con = conexion([*filas, malo, solo], marcar=True)
+    celdas.construir(con, 2024, "SELECT * FROM exportaciones")
+    resultado = con.execute(
+        "SELECT pais, estado, motivo, v0, v1, q1 FROM celdas ORDER BY ALL"
+    ).fetchall()
+    assert resultado == [
+        ("A", "pareada", None, 4190, 4190, 2000),
+        ("A", "registro atípico", "registro atípico", None, 200, 100_000),
+        ("B", "registro atípico", "registro atípico", None, 200, 100_000),
+    ]
+
+
+# Madera: 1 m3 pesa 550 kilos y vale 300 dólares. En 2024 la cantidad viene en otra medida.
+@pytest.mark.parametrize(
+    ("cantidad", "valor", "corrige"),
+    [
+        (2.0, 330, False),  # la misma medida
+        (1200.0, 330, True),  # otra medida, con el valor por kilo estable
+        (3.0, 330, False),  # la razón cambia menos que el límite
+        (1200.0, 1500, False),  # el valor por kilo también cambia
+    ],
+)
+def test_cantidad_que_cambia_de_medida(conexion, cantidad, valor, corrige):
+    datos = [
+        fila(2023, 1, "44079920", "A", 600, 2, "16", peso_bruto=1100),
+        fila(2024, 1, "44079920", "A", 2 * valor, cantidad, "16", peso_bruto=1100),
+    ]
+    con = conexion(datos)
+    celdas.construir(con, 2024, "SELECT * FROM exportaciones")
+    consulta = "SELECT estado, q0, q1, cambia_medida, usa_peso_bruto FROM celdas"
+    esperado = (1100, 1100) if corrige else (2, cantidad)
+    assert con.execute(consulta).fetchall() == [("pareada", *esperado, corrige, corrige)]
+    # El piloto y la variante con todos los registros no corrigen nada.
+    base.fijar(con, "cambio_medida", atipicos.SIN_LIMITE)
+    celdas.construir(con, 2024, "SELECT * FROM exportaciones")
+    assert con.execute(consulta).fetchall() == [("pareada", 2, cantidad, False, False)]
+
+
+def test_valor_no_positivo_no_detiene_la_prueba_de_medida(conexion):
+    con = conexion([
+        fila(2023, 1, "08061010", "A", 10, 5), fila(2024, 1, "08061010", "A", -1, 5),
+        fila(2023, 2, "08061010", "A", 0, 5), fila(2024, 2, "08061010", "A", 10, 5),
+    ])  # fmt: skip
+    assert {e for e, _ in estados(con).values()} == {"no descomponible"}

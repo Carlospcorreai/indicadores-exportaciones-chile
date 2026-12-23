@@ -26,8 +26,13 @@ def conectar(
     salidas: Sequence[Path],
     referencias: Path,
     ajustes: dict[str, Any] | None = None,
+    limites: Path | None = None,
 ) -> Iterator[duckdb.DuckDBPyConnection]:
-    """Registra las salidas de los años pedidos, las referencias y exportaciones."""
+    """Registra las salidas de los años pedidos, las referencias y exportaciones.
+
+    limites es la tabla que escribe atipicos.calcular_limites. Sin ella, ningún
+    registro se marca como atípico.
+    """
     with duckdb.connect(config=ajustes or {}) as con:
         con.read_parquet([str(ruta) for ruta in salidas]).create_view("salidas")
         for ruta in sorted(referencias.glob("*.parquet")):
@@ -35,9 +40,31 @@ def conectar(
         con.execute("CREATE TABLE tipos_exportacion (tipo VARCHAR)")
         tipos = [(tipo,) for tipo in parametros["exportaciones"]["tipos_operacion"]]
         con.executemany("INSERT INTO tipos_exportacion VALUES (?)", tipos)
+        con.execute(
+            "CREATE TABLE conversiones (unidad VARCHAR, unidad_base VARCHAR, factor DOUBLE)"
+        )
+        conversiones = [(u, *regla) for u, regla in parametros["ivu"]["conversiones"].items()]
+        if conversiones:
+            con.executemany("INSERT INTO conversiones VALUES (?, ?, ?)", conversiones)
+        if limites is None:
+            con.execute(
+                "CREATE TABLE limites (codigo VARCHAR, unidad_base VARCHAR, anio INTEGER, "
+                "mes INTEGER, nivel VARCHAR, registros BIGINT, q1 DOUBLE, mediana DOUBLE, "
+                "q3 DOUBLE)"
+            )
+        else:
+            con.read_parquet(str(limites)).create_view("limites")
+        for nombre, valor in parametros["registros_atipicos"].items():
+            fijar(con, nombre, valor)
         con.execute(leer_sql("exportaciones"))
         familias.crear_tabla(con)
         yield con
+
+
+def fijar(con: duckdb.DuckDBPyConnection, nombre: str, valor: str | float) -> None:
+    """Deja un parámetro disponible en los SQL con getvariable."""
+    literal = "'" + valor.replace("'", "''") + "'" if isinstance(valor, str) else repr(valor)
+    con.execute(f"SET VARIABLE {nombre} = {literal}")
 
 
 def leer_sql(nombre: str) -> str:

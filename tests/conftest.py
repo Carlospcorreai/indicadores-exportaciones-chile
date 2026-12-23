@@ -8,7 +8,7 @@ from typing import Any
 import duckdb
 import pytest
 
-from expochile import base, celdas, cli, configuracion, limpieza
+from expochile import atipicos, base, celdas, cli, configuracion, limpieza
 
 CORRELACION = [
     (2017, 2022, "74031100", "74031100"),
@@ -50,10 +50,13 @@ def parametros() -> dict[str, Any]:
 
 @pytest.fixture
 def conexion(tmp_path: Path, parametros: dict[str, Any]) -> Any:
-    """Función que abre una conexión con las filas pedidas."""
+    """Función que abre una conexión con las filas pedidas.
+
+    Con marcar=True aplica la regla de registros atípicos.
+    """
     abiertas = []
 
-    def abrir(filas: list[dict[str, Any]]) -> duckdb.DuckDBPyConnection:
+    def abrir(filas: list[dict[str, Any]], marcar: bool = False) -> duckdb.DuckDBPyConnection:
         referencias = tmp_path / "referencias"
         referencias.mkdir(exist_ok=True)
         ruta = tmp_path / "salidas.csv"
@@ -84,10 +87,18 @@ def conexion(tmp_path: Path, parametros: dict[str, Any]) -> Any:
                 [(v, c, n) for v in (2012, 2017, 2022) for c, n in CLASIFICADOR],
             )
             con.table("p").write_parquet(str(referencias / "dim_producto.parquet"))
-        contexto = base.conectar(parametros, [tmp_path / "salidas.parquet"], referencias)
+        rutas, limites = [tmp_path / "salidas.parquet"], tmp_path / "limites.parquet"
+        capitulos = base.cargar_capitulos_c(cli.GRUPO_C)
+        if marcar:
+            with base.conectar(parametros, rutas, referencias) as previa:
+                celdas.preparar(previa, parametros, capitulos)
+                atipicos.calcular_limites(previa, limites)
+        contexto = base.conectar(
+            parametros, rutas, referencias, limites=limites if marcar else None
+        )
         con = contexto.__enter__()
         abiertas.append(contexto)
-        celdas.preparar(con, parametros, base.cargar_capitulos_c(cli.GRUPO_C))
+        celdas.preparar(con, parametros, capitulos)
         return con
 
     yield abrir
@@ -95,4 +106,4 @@ def conexion(tmp_path: Path, parametros: dict[str, Any]) -> Any:
         contexto.__exit__(None, None, None)
 
 
-Abrir = Callable[[list[dict[str, Any]]], duckdb.DuckDBPyConnection]
+Abrir = Callable[..., duckdb.DuckDBPyConnection]

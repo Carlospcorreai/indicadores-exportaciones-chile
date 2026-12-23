@@ -14,11 +14,11 @@ COLUMNAS = {
     "cobertura_actual": "DOUBLE", "nuevo_o_discontinuado": "DOUBLE",
     "sin_celda_comparable": "DOUBLE", "grupo_c": "DOUBLE", "familias_excluidas": "DOUBLE",
     "unidades_distintas": "DOUBLE", "valor_grupo_b": "DOUBLE", "valor_atipico": "DOUBLE",
-    "atipicos_c": "DOUBLE",
+    "atipicos_c": "DOUBLE", "registros_atipicos": "DOUBLE", "cambio_medida": "DOUBLE",
 }  # fmt: skip
 
-# Los porcentajes se calculan sobre el valor de bienes de ambos años; grupo B y
-# atípicos, sobre el valor pareado.
+# Los porcentajes se calculan sobre el valor de bienes de ambos años; grupo B, celdas
+# atípicas y cambio de medida, sobre el valor pareado.
 CONSULTA = """
 WITH base AS (
     SELECT *, CASE WHEN grupo = 'No cobre' THEN 'No cobre' ELSE 'Cobre' END AS parte,
@@ -41,7 +41,9 @@ SELECT
     coalesce(sum(v) FILTER (motivo = 'unidades distintas'), 0) / sum(v),
     coalesce(sum(v) FILTER (par AND homogeneidad = 'B'), 0) / sum(v) FILTER (par),
     coalesce(sum(v) FILTER (atipico), 0) / sum(v) FILTER (par),
-    $1
+    $1,
+    coalesce(sum(v) FILTER (estado = 'registro atípico'), 0) / sum(v),
+    coalesce(sum(v) FILTER (par AND cambia_medida), 0) / sum(v) FILTER (par)
 FROM base GROUP BY ROLLUP (parte) ORDER BY 2
 """
 
@@ -85,6 +87,7 @@ class Trabajo(NamedTuple):
     capitulos_c: list[str]
     salidas: Path
     referencias: Path
+    limites: Path
     eslabon: int
 
 
@@ -92,7 +95,9 @@ def medir_eslabon(trabajo: Trabajo) -> tuple[list[tuple[Any, ...]], list[tuple[A
     """Cobertura y familias de un eslabón. Se ejecuta en un proceso propio."""
     parametros, eslabon = trabajo.parametros, trabajo.eslabon
     rutas = [trabajo.salidas / f"{anio}.parquet" for anio in (eslabon - 1, eslabon)]
-    with base.conectar(parametros, rutas, trabajo.referencias, base.UN_HILO) as con:
+    with base.conectar(
+        parametros, rutas, trabajo.referencias, base.UN_HILO, trabajo.limites
+    ) as con:
         celdas.preparar(con, parametros, trabajo.capitulos_c)
         return medir(con, parametros, eslabon), medir_familias(con)
 

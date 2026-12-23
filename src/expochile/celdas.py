@@ -4,7 +4,7 @@ from typing import Any
 
 import duckdb
 
-from expochile.base import leer_sql
+from expochile.base import fijar, leer_sql
 
 
 class ErrorCriterio(RuntimeError):
@@ -24,12 +24,6 @@ def preparar(
     if not ivu["catodos_separar_por_pais"]:
         codigos = [(c,) for c in ivu["codigos_catodos"]]
         con.executemany("INSERT INTO codigos_sin_pais VALUES (?)", codigos)
-    con.execute(
-        "CREATE OR REPLACE TABLE conversiones (unidad VARCHAR, unidad_base VARCHAR, factor DOUBLE)"
-    )
-    conversiones = [(u, base, factor) for u, (base, factor) in ivu["conversiones"].items()]
-    if conversiones:
-        con.executemany("INSERT INTO conversiones VALUES (?, ?, ?)", conversiones)
     con.execute("CREATE OR REPLACE TABLE eslabones_trimestrales (anio INTEGER)")
     trimestrales = [(anio,) for anio in criterios["eslabones_trimestrales"]]
     if trimestrales:
@@ -51,11 +45,6 @@ def fijar_familias_con_prueba(con: duckdb.DuckDBPyConnection, tipos: list[str]) 
     con.execute("CREATE OR REPLACE TABLE familias_con_prueba (tipo VARCHAR)")
     if tipos:
         con.executemany("INSERT INTO familias_con_prueba VALUES (?)", [(t,) for t in tipos])
-
-
-def fijar(con: duckdb.DuckDBPyConnection, nombre: str, valor: str | float) -> None:
-    literal = "'" + valor.replace("'", "''") + "'" if isinstance(valor, str) else repr(valor)
-    con.execute(f"SET VARIABLE {nombre} = {literal}")
 
 
 def construir(

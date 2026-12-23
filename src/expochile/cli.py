@@ -2,11 +2,13 @@
 
 import argparse
 import sys
+from pathlib import Path
 from typing import Any
 
 import duckdb
 
 from expochile import (
+    atipicos,
     base,
     celdas,
     cobertura,
@@ -38,6 +40,7 @@ EXTERNAS = RAIZ / "config" / "externas.toml"
 MANIFIESTO_EXTERNAS = RAIZ / "manifest" / "externas.csv"
 REFERENCIAS = RAIZ / "data" / "limpios" / "referencias"
 SALIDAS = RAIZ / "data" / "limpios" / "salidas"
+LIMITES = RAIZ / "data" / "limpios" / "limites.parquet"
 INDICADORES = RAIZ / "data" / "indicadores"
 PILOTO = RAIZ / "data" / "indicadores" / "piloto"
 INDICES = RAIZ / "data" / "indicadores" / "indices"
@@ -45,6 +48,7 @@ SERIE = RAIZ / "data" / "indicadores" / "serie"
 VALIDACION = RAIZ / "docs" / "validacion.md"
 CONCILIACION = RAIZ / "docs" / "conciliacion.md"
 DETALLE_INDICES = RAIZ / "docs" / "indices_detalle.md"
+ATIPICOS = RAIZ / "docs" / "atipicos.md"
 INFORME = RAIZ / "informe"
 
 
@@ -94,8 +98,11 @@ def limpiar(anios: list[int]) -> list[tuple[Any, ...]]:
 
 
 def piloto() -> None:
-    """Indicadores, validación, IVU y sensibilidad con los años del piloto."""
-    parametros = configuracion.cargar()
+    """Indicadores, validación, IVU y sensibilidad con los años del piloto.
+
+    Es anterior a la regla de registros atípicos y se calcula sin ella.
+    """
+    parametros = atipicos.desactivar(configuracion.cargar())
     periodo = parametros["periodo"]
     actual, anterior = periodo["anio_piloto"], periodo["anio_comparacion_piloto"]
     sensible = periodo["anio_sensibilidad"]
@@ -131,7 +138,7 @@ def piloto() -> None:
 
 
 def serie() -> None:
-    """Limpieza, indicadores, conciliación y cobertura de 2012 a 2026, sin índices."""
+    """Limpieza, atípicos, indicadores, conciliación y cobertura, sin índices."""
     parametros = configuracion.cargar()
     anios = configuracion.anios(parametros)
     reglas = limpiar(anios)
@@ -140,21 +147,28 @@ def serie() -> None:
     capitulos = base.cargar_capitulos_c(GRUPO_C)
     tolerancia = parametros["validacion"]["tolerancia_usd"]
 
-    def conectar(pedidos: list[int]) -> Any:
+    def conectar(limites: Path | None) -> Any:
         # Con un solo hilo, las sumas dan los mismos decimales en cada corrida.
-        rutas = [SALIDAS / f"{a}.parquet" for a in pedidos]
-        return base.conectar(parametros, rutas, REFERENCIAS, {"threads": 1})
+        rutas = [SALIDAS / f"{a}.parquet" for a in anios]
+        return base.conectar(parametros, rutas, REFERENCIAS, {"threads": 1}, limites)
+
+    with conectar(None) as con:
+        celdas.preparar(con, parametros, capitulos)
+        print(f"limites: {atipicos.calcular_limites(con, LIMITES)} filas")
 
     cobertura_total: list[tuple[Any, ...]] = []
     familias_total: list[tuple[Any, ...]] = []
     trabajos = [
-        cobertura.Trabajo(parametros, capitulos, SALIDAS, REFERENCIAS, a) for a in anios[1:]
+        cobertura.Trabajo(parametros, capitulos, SALIDAS, REFERENCIAS, LIMITES, a)
+        for a in anios[1:]
     ]
     for medida, familias in cobertura.medir_todos(trabajos):
         cobertura_total += medida
         familias_total += familias
-    with conectar(anios) as con:
+    with conectar(LIMITES) as con:
         for nombre, filas in indicadores.calcular(con, SERIE).items():
+            print(f"{nombre}: {filas} filas")
+        for nombre, filas in atipicos.resumir(con, SERIE, ATIPICOS).items():
             print(f"{nombre}: {filas} filas")
         for nombre, valor in parametros["registros_inverosimiles"].items():
             celdas.fijar(con, nombre, valor)
@@ -188,8 +202,9 @@ def calcular_indices() -> None:
     """Índices, descomposición, sensibilidad y contrastes de toda la serie."""
     parametros = configuracion.cargar()
     anios = configuracion.anios(parametros)
-    faltan = [a for a in anios if not (SALIDAS / f"{a}.parquet").exists()]
-    if faltan or not (REFERENCIAS / "oficial_codigo.parquet").exists():
+    necesarios = [LIMITES, REFERENCIAS / "oficial_codigo.parquet"]
+    necesarios += [SALIDAS / f"{a}.parquet" for a in anios]
+    if not all(ruta.exists() for ruta in necesarios):
         raise limpieza.ErrorLimpieza("Faltan datos limpios: ejecuta make serie")
     config = descarga.cargar_fuentes(EXTERNAS)
     precio, central = externas.cargar(config, CRUDOS, MANIFIESTO_EXTERNAS)
@@ -198,22 +213,28 @@ def calcular_indices() -> None:
     inicio, respuesta = parametros["ivu"]["anio_base"], parametros["lectura"]["anio_respuesta"]
     pares = [*((a - 1, a) for a in anios if a > inicio), (inicio, respuesta)]
     trabajos = [
-        indices.Trabajo(parametros, capitulos, SALIDAS, REFERENCIAS, anterior, actual, precios)
+        indices.Trabajo(
+            parametros, capitulos, SALIDAS, REFERENCIAS, LIMITES, anterior, actual, precios
+        )
         for anterior, actual in pares
     ]
     *eslabones, directa = indices.calcular_todos(trabajos)
     anual = indices.anual(eslabones, parametros)
     mensual = indices.mensual(eslabones)
     rutas = [SALIDAS / f"{a}.parquet" for a in anios]
-    with base.conectar(parametros, rutas, REFERENCIAS, base.UN_HILO) as con:
+    with base.conectar(parametros, rutas, REFERENCIAS, base.UN_HILO, LIMITES) as con:
         cobre_mensual = cobre.comparar(con, precios, parametros["precio_cobre"])
     trimestral = {(serie, anio, t): valor for serie, anio, t, valor in central}
     tablas = {
         "anual": (indices.COLUMNAS_ANUAL, anual),
-        "descomposicion": (indices.COLUMNAS_DESCOMPOSICION, indices.descomposicion(eslabones)),
+        "descomposicion": (
+            indices.COLUMNAS_DESCOMPOSICION,
+            indices.descomposicion(eslabones, directa),
+        ),
         "mensual": (indices.COLUMNAS_MENSUAL, mensual),
         "productos": (indices.COLUMNAS_PRODUCTOS, indices.productos(eslabones)),
-        "robustez": (indices.COLUMNAS_ROBUSTEZ, indices.robustez(anual, parametros)),
+        "robustez": (indices.COLUMNAS_ROBUSTEZ, indices.robustez(anual, parametros, directa)),
+        "influencia": (indices.COLUMNAS_INFLUENCIA, indices.influencia(eslabones, parametros)),
         "tablero_sumas": (indices.COLUMNAS_TABLERO, indices.tablero(eslabones)),
         "cobre_mensual": (cobre.COLUMNAS, cobre_mensual),
         "comparables": (

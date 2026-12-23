@@ -29,6 +29,15 @@ CLAVES: dict[str, dict[str, type]] = {
         "veces_mediana": float,
         "veces_original": float,
     },
+    "registros_atipicos": {
+        "min_registros": int,
+        "veces_rango": float,
+        "factor_min": float,
+        "factor_max": float,
+        "ajuste_max": float,
+        "neto_bruto_max": float,
+        "cambio_medida": float,
+    },
     "precio_cobre": {
         "diferencia_min": float,
         "parte_explicada_min": float,
@@ -50,6 +59,7 @@ CLAVES: dict[str, dict[str, type]] = {
     "ivu.criterios": {
         "frecuencia_celda": str,
         "eslabones_trimestrales": list,
+        "eslabones_trimestrales_todos": list,
         "familias_con_prueba": list,
         "cobertura_minima": float,
         "prioridad_cantidad": list,
@@ -150,6 +160,17 @@ def _errores_de_valores(parametros: dict[str, Any]) -> list[str]:
         if valor <= 0:
             errores.append(f"registros_inverosimiles.{clave} debe ser positivo")
 
+    atipicos = parametros["registros_atipicos"]
+    if atipicos["min_registros"] < 4:
+        errores.append("registros_atipicos.min_registros debe ser al menos 4: usa cuartiles")
+    if atipicos["veces_rango"] <= 0:
+        errores.append("registros_atipicos.veces_rango debe ser positivo")
+    for clave in ("factor_min", "factor_max", "ajuste_max", "neto_bruto_max", "cambio_medida"):
+        if atipicos[clave] <= 1:
+            errores.append(f"registros_atipicos.{clave} debe ser mayor que 1")
+    if atipicos["factor_min"] >= atipicos["factor_max"]:
+        errores.append("registros_atipicos.factor_min debe ser menor que factor_max")
+
     cobre = parametros["precio_cobre"]
     for clave in ("diferencia_min", "parte_explicada_min", "parte_sin_ajuste_min"):
         if not 0 < cobre[clave] <= 1:
@@ -170,8 +191,9 @@ def _errores_de_valores(parametros: dict[str, Any]) -> list[str]:
         errores.append("ivu.criterios.frecuencia_celda debe ser mes o trimestre")
     if criterios["prioridad_cantidad"] != ["CANTIDAD_MERCANCIA", "PESO_BRUTO_KG"]:
         errores.append("ivu.criterios.prioridad_cantidad no corresponde al método")
-    if not set(criterios["eslabones_trimestrales"]) <= set(serie[1:]):
-        errores.append("ivu.criterios.eslabones_trimestrales tiene años fuera de la serie")
+    for clave in ("eslabones_trimestrales", "eslabones_trimestrales_todos"):
+        if not set(criterios[clave]) <= set(serie[1:]):
+            errores.append(f"ivu.criterios.{clave} tiene años fuera de la serie")
     for clave, tipo in CLAVES["ivu.criterios"].items():
         if tipo in (int, float) and criterios[clave] <= 0:
             errores.append(f"ivu.criterios.{clave} debe ser positivo")

@@ -85,6 +85,15 @@ def indice(sumas: Sumas) -> Indice:
     return Indice(laspeyres, paasche, ideal, valor / ideal, valor)
 
 
+def bennet(sumas: Sumas) -> Efectos:
+    """Reparte la variación del valor con diferencias en vez de logaritmos (Bennet, 1920).
+
+    El efecto valor unitario es la media de Σ q(t-1)·Δp y Σ q(t)·Δp.
+    """
+    valor_unitario = math.fsum((sumas.v0_r, -sumas.v0, sumas.v1, -sumas.v1_r)) / 2
+    return Efectos(valor_unitario, sumas.v1 - sumas.v0 - valor_unitario)
+
+
 def contribucion(parte: Sumas, total: Sumas) -> float:
     """Aporte aditivo de una parte a PF - 1 (17.41 a 17.43)."""
     ideal = indice(total).fisher
