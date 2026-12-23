@@ -2,6 +2,8 @@
 
 Autor: Carlos Correa Iñiguez
 
+**[Ver el informe](https://carlospcorreai.github.io/indicadores-exportaciones-chile/)** · [![Pruebas](https://github.com/Carlospcorreai/indicadores-exportaciones-chile/actions/workflows/pruebas.yml/badge.svg)](https://github.com/Carlospcorreai/indicadores-exportaciones-chile/actions/workflows/pruebas.yml)
+
 **Pregunta:** ¿cuánto del crecimiento exportador se debe a precio y cuánto a cantidad, en cobre y no cobre?
 
 **Respuesta para 2012–2025:** el cobre creció sobre todo por valor unitario, la aproximación al precio que permiten estos datos (87% del aumento). Las demás exportaciones crecieron sobre todo por cantidad (71%). En el total, ambos efectos pesan parecido.
@@ -39,6 +41,7 @@ El informe queda en `informe/informe.html`. La primera descarga es de unos 117 M
 | `make serie` | Limpia 2012–2026, valida y concilia |
 | `make indices` | Calcula índices, descomposición y variantes. Tarda cerca de un minuto |
 | `make informe` | Prepara gráficos y cifras, y compone el informe |
+| `make publicar` | Sube el informe ya compuesto a GitHub Pages |
 
 ## Límites
 

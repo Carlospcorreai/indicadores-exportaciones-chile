@@ -1,6 +1,6 @@
 # Plan: indicadores de exportaciones de Chile con datos de Aduanas
 
-Autor: Carlos Correa Iñiguez. Repositorio git local, todavía sin copia remota.
+Autor: Carlos Correa Iñiguez. Repositorio: https://github.com/Carlospcorreai/indicadores-exportaciones-chile
 
 ## Contexto
 

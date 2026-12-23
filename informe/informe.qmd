@@ -164,7 +164,7 @@ El total se acerca al índice del Banco Central cuando se excluyen los atípicos
 4. Los cambios del arancel de 2017, 2020 y 2022 se tratan con familias de códigos vinculados.
 5. Las celdas comparables cubren al menos {{< var cobertura_min >}} del valor de los bienes no cobre en cada par de años.
 
-El detalle está en `METODOLOGIA_IVU.md` y los resultados completos, en `docs/indices_2012_2026.md`.
+El detalle está en la [metodología](https://github.com/Carlospcorreai/indicadores-exportaciones-chile/blob/main/METODOLOGIA_IVU.md) y en los [resultados completos](https://github.com/Carlospcorreai/indicadores-exportaciones-chile/blob/main/docs/indices_2012_2026.md).
 
 ## Datos y fuentes
 
@@ -172,4 +172,4 @@ El detalle está en `METODOLOGIA_IVU.md` y los resultados completos, en `docs/in
 - **Banco Mundial:** [Commodity Price Data (The Pink Sheet)](https://www.worldbank.org/en/research/commodity-markets), con licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - **Banco Central de Chile:** [Base de Datos Estadísticos](https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_BDP/MN_BDP42/BP6M_IND_EXPORT_CR2018_B), [Boletín Estadístico del 7 de enero de 2026](https://si3.bcentral.cl/estadisticas/Principal1/enlaces/Informes/BOLETIN/pdf/BE20260107.pdf) y [Anuario de Balanza de Pagos 2025](https://si3.bcentral.cl/estadisticas/Principal1/Informes/AnuarioBDP/pdf/Anuario_BDP_2025.pdf), tabla 4. La información de origen es propiedad del Banco Central. Las variaciones y comparaciones calculadas con ella son responsabilidad exclusiva de este informe.
 
-Las tablas agregadas que sostienen cada cifra están en `informe/datos/`.
+Las [tablas agregadas](https://github.com/Carlospcorreai/indicadores-exportaciones-chile/tree/main/informe/datos) que sostienen las cifras propias y el [código](https://github.com/Carlospcorreai/indicadores-exportaciones-chile) están en GitHub.

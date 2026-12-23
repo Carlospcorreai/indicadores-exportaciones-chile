@@ -1,4 +1,4 @@
-.PHONY: setup test descargar referencias piloto serie externas indices informe all actualizar
+.PHONY: setup test descargar referencias piloto serie externas indices informe all actualizar publicar
 
 # Los pasos dependen del anterior: nunca se ejecutan a la vez.
 .NOTPARALLEL:
@@ -46,3 +46,13 @@ all: descargar externas referencias piloto serie indices informe
 
 # Ciclo mensual: igual que all, sin el piloto, que no cambia.
 actualizar: descargar externas referencias serie indices informe
+
+# Sube informe/informe.html, tal como está, a la rama gh-pages. Revisarlo antes.
+publicar:
+	@test -f informe/informe.html || { echo "Falta el informe: ejecuta make informe"; exit 1; }
+	@vacio=$$(git hash-object -w /dev/null); \
+	pagina=$$(git hash-object -w informe/informe.html); \
+	arbol=$$(printf '100644 blob %s\t.nojekyll\n100644 blob %s\tindex.html\n' $$vacio $$pagina | git mktree); \
+	previo=$$(git rev-parse -q --verify refs/heads/gh-pages); \
+	nuevo=$$(git commit-tree $$arbol $${previo:+-p $$previo} -m "Publica el informe"); \
+	git update-ref refs/heads/gh-pages $$nuevo && git push origin gh-pages
