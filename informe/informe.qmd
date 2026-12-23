@@ -16,7 +16,7 @@ format:
 ::: respuesta
 Entre 2012 y 2025, las exportaciones de cobre crecieron sobre todo por precio y las demás, por cantidad.
 
-En cobre, el valor unitario explica {{< var cobre_vu_pct >}} del aumento. En no cobre, la cantidad explica {{< var nocobre_q_pct >}}. En el total, ambos pesan parecido.
+En cobre, el valor unitario explica {{< var cobre_vu_pct >}} del aumento. En no cobre, la cantidad explica {{< var nocobre_q_pct >}}. En el total, ambos pesan parecido, pero el orden depende del año de inicio.
 :::
 
 "Precio" se aproxima aquí con el valor unitario: dólares por kilo u otra unidad, para el mismo producto, país de destino y mes. El valor unitario también cambia con la calidad, la ley del mineral y la mezcla de productos. Los montos están en dólares corrientes, así que el efecto del valor unitario incluye la inflación internacional. El cálculo describe el aumento y no identifica sus causas.
@@ -175,6 +175,17 @@ Estas cifras pueden cambiar. Gran parte del cobre se vende con un precio que se 
 
 ::: ancho-tabla
 {{< include _cuadros/variantes.md >}}
+:::
+
+</details>
+
+**Año de inicio.** Con 2025 como final fijo, el cobre crece sobre todo por valor unitario desde cualquier año de inicio. En no cobre pesa más la cantidad desde todos los años entre 2012 y 2019. En el total, la cantidad supera al valor unitario al partir de 2012, cuando el cobre estaba más caro que en los ocho años siguientes. Desde cualquier año entre 2013 y 2021 pesa más el valor unitario. Esta prueba se agregó después de ver los resultados.
+
+<details>
+<summary>Efectos hasta 2025 según el año de inicio, en millones de US$</summary>
+
+::: ancho-tabla
+{{< include _cuadros/inicios.md >}}
 :::
 
 </details>

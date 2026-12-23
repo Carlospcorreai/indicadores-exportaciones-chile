@@ -38,9 +38,9 @@ El manual es crítico con los IVU y el informe debe decirlo.
 2. `CANTIDAD_MERCANCIA` en otra unidad, cuando el código usa una sola unidad de medida en los dos períodos. El IVU cambia si se mezclan unidades (§2.25, §2.26).
 3. `PESO_BRUTO_KG` como respaldo **[criterio propio]**, solo si falta la cantidad o si cambió de medida entre los dos años (sección 7.2), e identificado en los resultados con el porcentaje del valor que depende de él. No rescata celdas con unidades mezcladas o distintas entre años, que pasan a "no descomponible" (sección 5.1).
 
-La elección se hace por código y se mantiene fija en los dos años de cada comparación. En el piloto se compara `CANTIDAD_MERCANCIA` con el peso bruto en los códigos medidos en kilos: una razón estable y no mayor que 1 apoya su uso.
+La elección se hace por celda y es la misma en los dos años de cada comparación: si algún registro de la celda, en cualquiera de los dos años, no trae una cantidad positiva, la celda completa usa el peso bruto; si además a algún registro le falta el peso bruto, pasa a "no descomponible". En el piloto se compara `CANTIDAD_MERCANCIA` con el peso bruto en los códigos medidos en kilos: una razón estable y no mayor que 1 apoya su uso.
 
-**Condiciones de cada celda.** Valor y cantidad positivos en ambos períodos, como supone la teoría del índice (§17.97). Los ajustes negativos se suman dentro de su celda. Si el neto no es positivo, la celda pasa a "no descomponible".
+**Condiciones de cada celda.** Valor y cantidad positivos en ambos períodos, como supone la teoría del índice (§17.97). Los ajustes negativos se suman dentro de su celda. Si el neto no es positivo, la celda pasa a "no descomponible". Las filas sin FOB, 13 en total y todas de 2012, no entran a las celdas.
 
 **Moneda.** El manual mide el precio que enfrenta el residente, en moneda nacional (§11.140), y admite índices en moneda extranjera como complemento (§11.141). Se mantiene el dólar porque la pregunta se refiere a exportaciones en dólares **[criterio propio]**. La versión en pesos queda como extensión.
 
@@ -59,7 +59,7 @@ Dentro de la celda se usa el valor unitario y entre celdas, un índice de Fisher
 
 Por eso los cátodos de cobre refinado se calculan sin separar por país y el resto se separa por país **[criterio propio]**. Se publican ambas variantes para cobre y no cobre.
 
-**Prueba de homogeneidad.** El manual propone calcular el coeficiente de variación de los valores unitarios de cada celda y revisar las que superen 0,5 (§6.22). Aclara que las pruebas son ilustrativas y que los parámetros se calibran con datos propios (§6.17).
+**Prueba de homogeneidad.** El manual propone calcular el coeficiente de variación de los valores unitarios de cada celda y revisar las que superen 0,5 (§6.22). Aquí es la desviación estándar muestral dividida por la media, sin ponderar, de los valores unitarios de las filas de la celda en cada año. Aclara que las pruebas son ilustrativas y que los parámetros se calibran con datos propios (§6.17).
 
 Aquí hay una limitación: el manual usa documentos individuales y cada fila de esta base ya es un grupo agregado. La dispersión medida será en general menor que la real, así que aprobar la prueba es una señal débil de homogeneidad.
 
@@ -161,7 +161,7 @@ Un registro es una fila del archivo de Aduanas. Es atípico si cumple una de est
 | Ajuste de valor | El ajuste posterior multiplica o divide el FOB original por más de 20 y aleja el valor unitario de la mediana de su producto | El factor viene de la regla de registros inverosímiles, aprobada antes **[criterio propio]** |
 | Valor unitario | El logaritmo del valor unitario queda más de 3 rangos intercuartílicos bajo el primer cuartil o sobre el tercero. El límite nunca está a menos de 2 ni a más de 100 veces la mediana | Vallas exteriores de Tukey (1977), sobre el logaritmo como en UNSD (2007). El tope de 100 es el de UNSD (2019) y del CEPII (Berthou y Emlinger, 2011) |
 
-**Grupo de referencia.** Cada registro se compara con los del mismo código y unidad, en el mismo mes si hay al menos 20. Si no, en el trimestre, el año o toda la serie. Con menos de 20 registros en toda la serie no se evalúa. Nunca se comparan códigos distintos: al probarlo, el sulfato de litio y las matas de cobre quedaban marcados por parecerse poco a sus vecinos de partida.
+**Grupo de referencia.** Cada registro se compara con los del mismo código y unidad, en el mismo mes si hay al menos 20. Si no, en el trimestre, el año o toda la serie. Con menos de 20 registros en toda la serie solo se revisa la condición de peso neto y bruto, que no necesita referencia. Los cuartiles y la mediana se calculan sobre el logaritmo natural del valor unitario, con interpolación lineal entre los valores ordenados. Nunca se comparan códigos distintos: al probarlo, el sulfato de litio y las matas de cobre quedaban marcados por parecerse poco a sus vecinos de partida.
 
 **Por qué 3 rangos.** UNSD (2007) usa 1,5 rangos para apartar observaciones al calcular un valor de referencia. Aquí el registro sale del cálculo principal, así que se usa el límite más prudente de la misma familia de reglas (Tukey, 1977; Hoaglin, Iglewicz y Tukey, 1986). En una distribución normal, 1,5 rangos dejan fuera 7 de cada mil observaciones y 3 rangos, 2 de cada millón. La opción de 1,5 es una sensibilidad.
 
@@ -200,7 +200,7 @@ La detección cuenta solo la condición del valor unitario, así que es un míni
 
 Algunos códigos registran la cantidad en otra medida desde un año dado, sin que cambie la unidad declarada. Dos casos: la madera 44079920, cuya cantidad por kilo bruto salta más de 700 veces en 2016 con el mismo valor por kilo, y los neumáticos 40111000 hacia Estados Unidos, que cambian unas 16 veces en varios meses de 2026.
 
-Una celda cambió de medida si entre los dos años se cumplen las tres condiciones:
+Una celda cambió de medida si todos sus registros traen cantidad y peso bruto y entre los dos años se cumplen las tres condiciones:
 
 1. la razón entre cantidad y peso bruto cambia más de 2 veces;
 2. el valor por unidad de cantidad cambia más de 2 veces;
@@ -251,7 +251,7 @@ Reglas aplicadas en la fase 3:
 - Los códigos que solo cambian de número se enlazan sin otra prueba.
 - Las familias que solo dividen un código (1 a n) o solo unen varios (n a 1) se tratan como un código más: entran al índice y se clasifican en A o B.
 - Las que mezclan varios códigos antiguos con varios nuevos (n a n) deben cumplir el grupo A. Si no, pasan a "no descomponible".
-- En todos los casos, los códigos de la familia deben tener la misma unidad principal.
+- En todos los casos, los códigos de la familia deben tener la misma unidad principal, que es la de mayor valor FOB de cada código en cada año.
 - Ambos años de un eslabón usan la clasificación de productos del año más reciente.
 
 La prueba se limitó a las familias n a n el 23 de diciembre de 2026, antes de calcular índices con familias. Exigirla a todas dejaba la cobertura de no cobre bajo 80% en 2016–2017 y 2021–2022 (`docs/serie_2012_2026.md`, sección 6).
@@ -266,6 +266,7 @@ La prueba se limitó a las familias n a n el 23 de diciembre de 2026, antes de c
 | Identidad | PF × QF = V(t)/V(t−1) | §16.9 |
 | Precio internacional | IVU de cátodos contra el precio del cobre | §11.66, §12.57 |
 | Referencia nacional | Contra el IVU de exportaciones del Banco Central | Ver abajo |
+| Réplica | Índices y efectos recalculados desde los archivos originales con un programa que no comparte código con el proyecto (`make replica`) | |
 
 La comparación directa importa porque el precio del cobre sube y baja, y encadenar no es apropiado cuando los precios oscilan (§16.85). Si la distancia es grande, se publican ambas series y se explica.
 
@@ -359,7 +360,9 @@ La variante "sin registros inverosímiles" se retiró: sus 18 registros quedan e
 
 **Cifras oficiales y registros atípicos.** La variante de cifras revisadas multiplica cada código por la razón entre la tabla oficial y el archivo. La tabla pudo conservar los registros atípicos o corregirlos. Se prueban ambas opciones y se usa la que deja la razón más cerca de 1.
 
-**Influencia.** El acumulado 2012–2025 se recalcula quitando un producto a la vez y un año a la vez, con los productos del tablero. Muestra de qué depende el resultado. No cuenta como variante, porque cambia la pregunta y no el método. Si al quitar un solo elemento cambia la lectura, el informe lo dice.
+**Influencia.** El acumulado 2012–2025 se recalcula quitando un producto a la vez y un año a la vez, con los productos del tablero. Muestra de qué depende el resultado. No cuenta como variante, porque cambia la pregunta y no el método. Si al quitar un solo elemento cambia la lectura, el documento de resultados lo dice.
+
+**Año de inicio.** El acumulado hasta 2025 se publica desde cada año de inicio posible. Como los efectos anuales se suman, no requiere otro cálculo. Se agregó el 23 de diciembre de 2026, después de ver los resultados, y tampoco cuenta como variante.
 
 ## Referencias
 

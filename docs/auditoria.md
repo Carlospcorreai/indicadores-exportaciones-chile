@@ -1,0 +1,84 @@
+# Auditoría del proceso
+
+Fecha: 23 de diciembre de 2026. Revisa el proceso completo, desde los archivos de Aduanas hasta el informe, con la exigencia de un artículo de investigación reproducible.
+
+La hizo Claude (Anthropic) por encargo de Carlos Correa Iñiguez. Es el mismo asistente que escribió el código, así que no reemplaza la revisión de una persona ajena al proyecto.
+
+## 1. Conclusión
+
+- **La respuesta en dólares se sostiene en cobre.** El valor unitario domina en las 17 variantes y desde cualquier año de inicio.
+- **En no cobre se sostiene la mitad.** La cantidad domina en todas las variantes. El signo del efecto valor unitario depende de la fórmula y su índice de 2025 queda entre 98,7 y 109,5.
+- **En el total, el orden es una característica del período elegido.** La cantidad supera al valor unitario al partir de 2012. Desde cualquier año entre 2013 y 2021 pesa más el valor unitario.
+- **El cálculo se puede repetir.** Una réplica escrita solo desde la metodología, sin las librerías del proyecto, da los mismos efectos hasta el centavo de dólar.
+- **Falta para enviarlo a una revista:** el manuscrito y las decisiones de la sección 5, que corresponden al autor.
+
+## 2. Hallazgos
+
+| N.º | Hallazgo | Gravedad | Resolución |
+|---|---|---|---|
+| 1 | Pocos registros con cantidades o montos imposibles determinaban el índice de no cobre: 146,7 en 2025, frente a 98,7 sin ellos | Alta | Corregido. Regla de registros atípicos, fijada antes de calcular su efecto (`METODOLOGIA_IVU.md`, sección 7) |
+| 2 | La lectura del total depende del año de inicio y no se decía | Alta | Corregido. Cuadro por año de inicio en el informe |
+| 3 | Entre 2013 y 2025 el valor unitario de los concentrados sube 26% y el índice del Banco Central, 65% | Alta | Declarado. Se agregó una variante con el precio internacional. La causa sigue abierta |
+| 4 | Con la fórmula de Bennet, el efecto valor unitario de no cobre cambia de signo | Media | Declarado. Se publican tres fórmulas de índice y dos de descomposición |
+| 5 | La comparación directa entre 2012 y 2025 se publicaba solo como índice. En dólares, el valor unitario explica 65% del aumento del cobre, frente a 87% encadenado | Media | Corregido. Es una variante más |
+| 6 | Los montos en dólares corrientes incluyen la inflación internacional en el efecto valor unitario | Media | Declarado. Falta deflactar (sección 5) |
+| 7 | Un contraste con el Banco Central trataba como meses los trimestres de no cobre de 2014 | Media | Corregido. La distancia media pasa de 3,5 a 3,3 puntos y la correlación sigue en 0,95 |
+| 8 | Algunos códigos cambian de medida entre años sin cambiar de unidad, como la madera 44079920 en 2016 | Media | Corregido. Regla de la sección 7.2 de la metodología |
+| 9 | La metodología omitía siete detalles necesarios para repetir el cálculo | Media | Corregido. Ver sección 3 |
+| 10 | El oro y los concentrados se miden en kilos, sin su contenido de metal. En 2014, el código 71081200 exportó 325 toneladas a US$ 3.496 por kilo, menos de un décimo del precio del oro | Media | Declarado. Sin oro, el índice de no cobre en 2025 es 106,2 |
+| 11 | Los totales oficiales incluyen 18 registros inverosímiles por US$ 3.213 MM, uno de ellos de US$ 1.208 MM en 2016 | Media | Declarado. Se muestra el total sin ellos (`docs/serie_2012_2026.md`, sección 2) |
+| 12 | 48 registros de cátodos hacia China, de 2019 a 2021, valen entre 24% y 42% de lo habitual (US$ 186 MM). Pueden ser otro producto mal clasificado | Baja | Excluidos por la regla. Sin confirmar con Aduanas |
+| 13 | Los cuadros del documento de resultados se copiaban a mano | Baja | Corregido. Una prueba exige que sean los que genera el programa |
+| 14 | Los filtros que usa el Banco Central se citan desde el resumen de su Estudio N.° 59, porque el documento completo no se pudo leer | Baja | Pendiente |
+
+## 3. Verificaciones
+
+| Qué se revisó | Resultado |
+|---|---|
+| Réplica independiente (`make replica`) | Lee los archivos originales y usa solo la biblioteca estándar de Python. Los 280 efectos difieren menos de un centavo de dólar y los 280 índices, solo en el redondeo del sexto decimal |
+| Cálculo anterior a la regla | La variante "con todos los registros" reproduce lo publicado antes, con una diferencia relativa máxima de 5 en un billón |
+| Totales oficiales | 2024 y 2025 coinciden por código y mes. Las diferencias de los demás años están en `docs/serie_2012_2026.md`, sección 3 |
+| Fórmulas | Reproducen las tablas 6.2, 23.14 y 23.16 del manual del FMI |
+| Identidades | Las seis partes suman la variación en cada año, grupo y variante. Índice de valor unitario por índice de cantidad es igual al índice de valor |
+| Banco Mundial | Correlación mensual de 0,99 con el precio del cobre refinado |
+| Banco Central | Correlación del total de 0,95, frente a 0,49 antes de la regla. Distancia media de 3,3 puntos, frente a 14,2 |
+| Detección de errores | La regla marcaría 99,7% del valor de no cobre si su cantidad tuviera un error de mil veces; 82% con uno de diez, y 24% con uno de dos |
+| Texto del informe | El programa se detiene si los datos dejan de sostener una de las afirmaciones del texto |
+
+**Detalles que faltaban en la metodología.** Aparecieron al escribir la réplica:
+
+1. los cuartiles se calculan con interpolación lineal;
+2. la condición de peso neto y bruto se aplica aunque el producto tenga pocos registros;
+3. el peso bruto reemplaza a la cantidad en toda la celda y en ambos años;
+4. si además falta el peso bruto, la celda pasa a "no descomponible";
+5. las 13 filas sin FOB de 2012 no entran a las celdas;
+6. el coeficiente de variación usa la desviación muestral, sin ponderar;
+7. la unidad principal de un código es la de mayor valor.
+
+**Error muestral.** No corresponde calcularlo: los datos son el registro completo de exportaciones. La incertidumbre viene de los criterios de medición y se muestra con las variantes.
+
+## 4. Registro de decisiones
+
+El historial de git guarda cada criterio en un commit anterior al del resultado.
+
+| Fecha | Decisión | Qué se conocía | Commit |
+|---|---|---|---|
+| 22 de diciembre, 18:42 | Grupos A, B y C, frecuencia, unidades y celdas atípicas | Datos de 2023 y 2024, sin ningún índice calculado | `5a6b9d9` |
+| 23 de diciembre, 01:26 | Reglas de lectura, variantes y familias arancelarias | Índice del piloto 2023–2024 | `06d76ad` |
+| 23 de diciembre, 14:21 | Regla de registros atípicos, cambio de medida, nuevas variantes, trimestres hasta 2016–2017 | Índices publicados sin la regla. No se conocía su efecto | `2806dde` |
+| 23 de diciembre, 14:39 | Törnqvist, Montgomery–Vartia y precio internacional en los concentrados | Todos los resultados | `3ea5088` |
+| 23 de diciembre | Cuadro por año de inicio | Todos los resultados | Commit de esta auditoría |
+
+Las decisiones tomadas con resultados a la vista no cambian el cálculo principal. La regla de registros atípicos sí lo cambia, y por eso el informe muestra siempre el resultado anterior.
+
+## 5. Decisiones del autor antes del envío
+
+1. **Manuscrito.** Este repositorio respalda un artículo, pero no lo contiene. Faltan la revisión de literatura, el aporte frente a estudios previos sobre Chile y la discusión.
+2. **Revista, idioma y clasificación JEL.** Posibles códigos: F14 (comercio), C43 (números índice) y Q31 (recursos no renovables).
+3. **Datos de Aduanas.** Su sitio reserva los derechos, así que el repositorio no los incluye. Conviene pedir autorización o una aclaración formal, porque muchas revistas exigen depositar los datos o explicar cómo obtenerlos. `docs/replicacion.md` trae una declaración de disponibilidad.
+4. **Depósito permanente.** Un DOI para el código y las tablas agregadas, por ejemplo en Zenodo.
+5. **Deflactor.** Elegir un índice de inflación internacional y agregar los resultados en dólares constantes. Es la observación más probable de un revisor.
+6. **Estudio N.° 59 del Banco Central.** Leer el documento completo y confirmar los filtros.
+7. **Concentrados.** Consultar al Banco Central o a Cochilco por la diferencia con su índice.
+8. **Revisión externa.** Una persona ajena al proyecto debería repetir el cálculo y revisar los supuestos.
+9. **Declaraciones.** ORCID, financiamiento, conflictos de interés, contribuciones y uso de inteligencia artificial. Para esta última, el autor puede partir de este borrador y ajustarlo a lo que hizo: "El código, los documentos y la auditoría se prepararon con ayuda de Claude (Anthropic). El autor definió la pregunta, aprobó la metodología y asume la responsabilidad por el contenido".

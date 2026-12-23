@@ -6,7 +6,7 @@ Autor: Carlos Correa Iñiguez
 
 **Pregunta:** ¿cuánto del crecimiento exportador se debe a precio y cuánto a cantidad, en cobre y no cobre?
 
-**Respuesta para 2012–2025:** el cobre creció sobre todo por valor unitario, la aproximación al precio que permiten estos datos (87% del aumento). Las demás exportaciones crecieron sobre todo por cantidad (70%). En el total, ambos efectos pesan parecido.
+**Respuesta para 2012–2025:** el cobre creció sobre todo por valor unitario, la aproximación al precio que permiten estos datos (87% del aumento). Las demás exportaciones crecieron sobre todo por cantidad (70%). En el total, ambos efectos pesan parecido, pero el orden depende del año de inicio: desde cualquier año entre 2013 y 2021 pesa más el valor unitario.
 
 ![Variación anual de las exportaciones de cobre y no cobre, separada en valor unitario, cantidad y resto. Miles de millones de US$](informe/graficos/descomposicion.svg)
 

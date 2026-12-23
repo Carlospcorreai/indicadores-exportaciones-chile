@@ -1,0 +1,77 @@
+# Paquete de replicación
+
+Describe los datos, los programas y los pasos para repetir los resultados de "Precio y cantidad en las exportaciones de Chile, 2012–2026". Sigue, en líneas generales, la [plantilla de los editores de datos en ciencias sociales](https://social-science-data-editors.github.io/template_README/), que usa la American Economic Association.
+
+## 1. Disponibilidad de los datos
+
+Todos los datos son públicos y se descargan sin costo. El repositorio no incluye los archivos originales de Aduanas, porque su sitio reserva los derechos. Incluye las tablas agregadas que sostienen cada cifra, en `informe/datos/`.
+
+| Fuente | Contenido | Condiciones | Incluida |
+|---|---|---|---|
+| [Servicio Nacional de Aduanas](https://www.aduana.cl/) | Operaciones de salida 2012–2026, tablas oficiales, códigos, clasificadores y correlaciones: 15 archivos anuales y 67 de referencia | Derechos reservados | No. `make descargar` los obtiene |
+| [Banco Mundial](https://www.worldbank.org/en/research/commodity-markets), Commodity Price Data | Precios mensuales del cobre y de otros productos | CC BY 4.0 | Promedios anuales y precio mensual del cobre |
+| [Banco Central de Chile](https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_BDP/MN_BDP42/BP6M_IND_EXPORT_CR2018_B), Base de Datos Estadísticos | Índices de precio y de valor de exportaciones | Uso permitido con cita. Información propiedad del Banco Central | Series anuales |
+
+**Versión de los datos.** `manifest/descargas.csv` registra la dirección, la fecha de descarga, el tamaño y la huella SHA-256 de cada archivo. Aduanas reemplaza sus archivos cuando los corrige. Si una huella cambia, el proceso conserva ambas versiones y los resultados pueden variar.
+
+**Declaración para el artículo.** "Los datos de exportaciones son públicos y provienen del Servicio Nacional de Aduanas de Chile. Los archivos originales no se redistribuyen, porque su sitio reserva los derechos. El repositorio contiene el código que los descarga, la huella de cada archivo usado y las tablas agregadas."
+
+## 2. Requisitos
+
+| Requisito | Detalle |
+|---|---|
+| Sistema | El proceso completo se ejecutó en macOS 27 con 8 GB de memoria. En Ubuntu corren las pruebas automáticas |
+| Programas | `make`, [`uv`](https://docs.astral.sh/uv/), [Quarto](https://quarto.org/docs/get-started/) 1.5 y `bsdtar` (en Ubuntu, paquete `libarchive-tools`) |
+| Python | 3.13. `uv` lo instala junto con las librerías, en las versiones de `uv.lock` |
+| Memoria y disco | Unos 3 GB de memoria y 0,5 GB de disco |
+| Azar | Algunas pruebas usan números aleatorios, con semilla fija. Los índices y la descomposición no dependen de ellos |
+
+## 3. Pasos
+
+```sh
+make test      # pruebas, sin descargar datos
+make all       # descarga, cálculo e informe
+make replica   # réplica independiente, después de make descargar
+```
+
+| Paso | Programa | Resultado | Tiempo aproximado |
+|---|---|---|---|
+| `make descargar` | `descarga.py`, `enlaces.py`, `esquemas.py` | Archivos originales en `data/crudos/` | Según la conexión (117 MB) |
+| `make externas` | `externas.py` | Series del Banco Mundial y del Banco Central | Según la conexión |
+| `make referencias` | `referencias.py` | Códigos, clasificadores y tablas oficiales | [[referencias]] |
+| `make piloto` | `resultados.py`, `celdas.py`, `ivu.py` | Prueba inicial 2023–2024 | [[piloto]] |
+| `make serie` | `limpieza.py`, `atipicos.py`, `validacion.py`, `conciliacion.py`, `cobertura.py` | Base limpia, registros atípicos y conciliación | [[serie]] |
+| `make indices` | `indices.py`, `familias.py`, `cobre.py` | Índices, descomposición y variantes | [[indices]] |
+| `make informe` | `informe.py`, `tablero.py`, `graficos.py`, Quarto | Tablas publicadas e `informe/informe.html` | [[informe]] |
+| `make replica` | `replica/replica.py` | Comparación con lo publicado | 1 minuto |
+
+Los programas están en `src/expochile/` y las consultas, en `sql/`. `informe/datos/SHA256SUMS` permite comprobar que una corrida da los mismos archivos.
+
+## 4. Origen de cada cuadro y figura
+
+Todos salen de `src/expochile/informe.py` (cuadros) y `src/expochile/graficos.py` (figuras), a partir de las tablas de `informe/datos/`.
+
+| Elemento del informe | Tabla de origen | Paso que la calcula |
+|---|---|---|
+| Tablero | `tablero_fob.csv`, `tablero_sumas.csv`, `comparables.csv`, `cobre_mensual.csv` | `serie`, `indices`, `externas` |
+| Figura: exportaciones de cobre y no cobre | `exportaciones.csv` | `serie` |
+| Cuadro: descomposición 2012–2025 | `descomposicion.csv` | `indices` |
+| Figura: variación anual y sus componentes | `descomposicion.csv` | `indices` |
+| Figura: índices del cobre | `indices.csv` | `indices` |
+| Figura: productos no cobre con mayor efecto | `categorias.csv` | `indices` |
+| Figura y cuadros: índices de no cobre, valor unitario y cantidad por año | `indices.csv` | `indices` |
+| Cuadro: controles con y sin registros atípicos | `indices.csv`, `directa.csv`, `contrastes.csv`, `cobre_mensual.csv` | `indices` |
+| Cuadro: enero a noviembre de 2026 | `descomposicion.csv` | `indices` |
+| Cuadro: variantes | `variantes.csv` | `indices` |
+| Cuadro: año de inicio | `descomposicion.csv` | `indices` |
+| Cuadro: contraste externo | `contrastes.csv` | `indices` |
+| Regla de registros atípicos | `registros_atipicos.csv`, `atipicos_codigos.csv`, `atipicos_deteccion.csv` | `serie` |
+| Influencia de cada producto y año | `influencia.csv` | `indices` |
+
+Las columnas de cada tabla están en [`diccionario_datos.md`](diccionario_datos.md) y las referencias bibliográficas, en [`METODOLOGIA_IVU.md`](../METODOLOGIA_IVU.md).
+
+## 5. Verificación
+
+- `make test` comprueba el código con datos sintéticos, los ejemplos del manual del FMI y las tablas publicadas. También corre en GitHub con cada cambio.
+- `make replica` recalcula la respuesta principal con un programa que no comparte código con el proyecto.
+- [`auditoria.md`](auditoria.md) reúne los hallazgos y lo que falta.

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Si usas este proyecto, cítalo así."
+type: software
+title: "Precio y cantidad en las exportaciones de Chile, 2012–2026"
+abstract: >-
+  Proceso reproducible que descarga las operaciones de salida del Servicio Nacional de
+  Aduanas de Chile, calcula índices de valor unitario y de cantidad, y separa el
+  crecimiento de las exportaciones de cobre y no cobre en ambos efectos.
+authors:
+  - family-names: "Correa Iñiguez"
+    given-names: "Carlos"
+date-released: "2026-12-23"
+license: MIT
+repository-code: "https://github.com/Carlospcorreai/indicadores-exportaciones-chile"
+url: "https://carlospcorreai.github.io/indicadores-exportaciones-chile/"
+keywords:
+  - exportaciones
+  - Chile
+  - cobre
+  - valor unitario
+  - números índice

@@ -1,4 +1,4 @@
-.PHONY: setup test descargar referencias piloto serie externas indices informe all actualizar publicar
+.PHONY: setup test descargar referencias piloto serie externas indices informe replica all actualizar publicar
 
 # Los pasos dependen del anterior: nunca se ejecutan a la vez.
 .NOTPARALLEL:
@@ -40,6 +40,11 @@ informe: setup
 	@command -v quarto >/dev/null || { echo "Falta Quarto: https://quarto.org/docs/get-started/"; exit 1; }
 	uv run --locked python -m expochile.cli informe
 	cd informe && quarto render informe.qmd
+
+# Recalcula la respuesta desde los archivos originales, sin el código del proyecto, y la
+# compara con lo publicado. Requiere make descargar.
+replica: setup
+	uv run --locked python -I replica/replica.py
 
 # Todo el proceso, desde la descarga hasta el informe.
 all: descargar externas referencias piloto serie indices informe

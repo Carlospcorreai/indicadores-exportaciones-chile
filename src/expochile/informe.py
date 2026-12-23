@@ -228,6 +228,16 @@ class Lector:
                   "sin_celda_comparable", "registros_atipicos", "no_descomponible"]  # fmt: skip
         return {c: sum(f[c] for f in filas) for c in campos}
 
+    def inicios(self, subindice: str) -> dict[int, dict[str, float]]:
+        """Descomposición hasta el año de la respuesta desde cada año de inicio posible."""
+        return {a: self.partes(subindice, a + 1, self.respuesta)
+                for a in range(self.inicio, self.respuesta)}  # fmt: skip
+
+    def domina(self, subindice: str) -> dict[int, str]:
+        """Efecto mayor, en valor absoluto, desde cada año de inicio."""
+        return {a: max(("valor_unitario", "cantidad"), key=lambda e: abs(p[e]))
+                for a, p in self.inicios(subindice).items()}  # fmt: skip
+
     def indice(self, subindice: str, anio: int, variante: str = PRINCIPAL) -> dict[str, Any]:
         return next(f for f in self.datos["indices"] if f["subindice"] == subindice
                     and f["anio"] == anio and f["variante"] == variante)  # fmt: skip
@@ -408,6 +418,15 @@ def revisar_lectura(x: Lector) -> None:
             min(ivu_no_cobre) < 100 < max(ivu_no_cobre),
         "en el total ambos efectos son positivos y su orden no es robusto":
             signos and not robusta("Total") and total["cantidad"] > total["valor_unitario"],
+        "desde cualquier año de inicio, en cobre pesa más el valor unitario":
+            set(x.domina("Total cobre").values()) == {"valor_unitario"},
+        "desde 2012 a 2019, en no cobre pesa más la cantidad":
+            {x.domina("No cobre")[a] for a in range(2012, 2020)} == {"cantidad"},
+        "en el total pesa más la cantidad desde 2012 y el valor unitario desde 2013 a 2021":
+            x.domina("Total")[2012] == "cantidad"
+            and {x.domina("Total")[a] for a in range(2013, 2022)} == {"valor_unitario"},
+        "el cobre fue más caro en 2012 que en cada año de 2013 a 2020":
+            x.precio_cobre(2012) > max(x.precio_cobre(a) for a in range(2013, 2021)),
         "en el tramo parcial el cobre sube por valor unitario y baja en cantidad":
             c26["valor_unitario"] > 0 > c26["cantidad"] and robusta("Total cobre", x.tramo_final),
         "en el tramo parcial ambos efectos de no cobre son positivos y domina el valor unitario":
@@ -638,6 +657,12 @@ def cuadros(x: Lector) -> dict[str, str]:
             for a in range(x.inicio + 1, x.final + 1)
         ])  # fmt: skip
 
+    inicios = [x.inicios(s) for s in grupos.values()]
+    desde = [
+        [str(a), *(mm(i[a][e]) for i in inicios for e in ("valor_unitario", "cantidad"))]
+        for a in inicios[0]
+    ]
+    pares = [f"{g}: {e}" for g in grupos for e in ("valor unitario", "cantidad")]
     pedidos = [("Banco Mundial", "Cobre refinado", PRINCIPAL, "Cobre refinado"),
                ("Banco Central", "Cobre refinado", PRINCIPAL, "Cobre refinado"),
                ("Banco Central", "Concentrados de cobre", PRINCIPAL, "Concentrados"),
@@ -652,9 +677,8 @@ def cuadros(x: Lector) -> dict[str, str]:
     return {
         "respuesta": partes(x.inicio + 1, x.respuesta),
         "parcial": partes(x.final, x.final),
-        "variantes": cuadro(
-            ["Variante", "Cobre: valor unitario", "Cobre: cantidad", "No cobre: valor unitario",
-             "No cobre: cantidad", "Total: valor unitario", "Total: cantidad"], variantes),
+        "variantes": cuadro(["Variante", *pares], variantes),
+        "inicios": cuadro(["Año de inicio", *pares], desde),
         "indices_valor_unitario": serie("ivu_encadenado"),
         "indices_cantidad": serie("cantidad_encadenada"),
         "regla": cuadro(["Control", "Con todos los registros", "Sin registros atípicos"], _regla(x)),
