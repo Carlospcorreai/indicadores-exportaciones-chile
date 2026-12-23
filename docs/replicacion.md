@@ -21,6 +21,8 @@ Todos los datos son públicos y se descargan sin costo. El repositorio no incluy
 
 **Versión de los datos.** `manifest/descargas.csv` registra la dirección, la fecha de descarga, el tamaño y la huella SHA-256 de cada archivo. Aduanas reemplaza sus archivos cuando los corrige. Si una huella cambia, el proceso conserva ambas versiones y los resultados pueden variar.
 
+**Licencias.** El código tiene licencia MIT. Los textos, las figuras y las tablas tienen los derechos reservados, y se pueden usar para verificar los resultados. Las [condiciones](../README.md#licencia-y-derechos-de-autor) están en el README.
+
 **Declaración para el artículo.** "Los datos de exportaciones son públicos y provienen del Servicio Nacional de Aduanas de Chile. Los archivos originales no se redistribuyen, porque su sitio reserva los derechos. El repositorio contiene el código que los descarga, la huella de cada archivo usado y las tablas agregadas."
 
 ## 2. Requisitos

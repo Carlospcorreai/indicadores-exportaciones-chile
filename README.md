@@ -76,6 +76,16 @@ El precio del cobre viene de *Commodity Price Data (The Pink Sheet)*, del Banco 
 
 GitHub muestra la cita en «Cite this repository», a partir de [`CITATION.cff`](CITATION.cff).
 
-## Licencia
+## Licencia y derechos de autor
 
-El código tiene licencia [MIT](LICENSE). Los datos de origen conservan las condiciones de Aduanas, el Banco Mundial y el Banco Central.
+© 2026 Carlos Correa Iñiguez.
+
+| Parte | Condiciones |
+|---|---|
+| La metodología (`METODOLOGIA_IVU.md`), el informe, `docs/` y los demás textos, figuras y tablas | **Todos los derechos reservados.** Se pueden leer, enlazar, usar para verificar los resultados y citar con mención del autor y la fuente. Reproducirlos, traducirlos, adaptarlos o publicarlos en otro lugar requiere autorización escrita |
+| El código: `src/`, `sql/`, `tests/`, `replica/`, `config/`, `.github/`, `Makefile`, `pyproject.toml`, `uv.lock` y, en `informe/`, `tablero.js`, `estilo.css` y `_quarto.yml` | Licencia [MIT](LICENSE) |
+| Los datos de origen, incluidas las series externas que aparecen en las tablas | Condiciones de Aduanas, del Banco Mundial (CC BY 4.0) y del Banco Central |
+
+La reserva cubre la redacción y la presentación de este proyecto. No alcanza a los métodos y fórmulas en sí ni a las obras citadas, como el manual del FMI. GitHub permite a sus usuarios ver y bifurcar los repositorios públicos dentro de su servicio; eso no autoriza otros usos.
+
+Para pedir autorización, abre un [issue](https://github.com/Carlospcorreai/indicadores-exportaciones-chile/issues).

@@ -242,6 +242,7 @@ No bloquean el avance:
 - **Fase 4:** aprobada y terminada el 23 de diciembre de 2026. La respuesta principal cubre 2012–2025; 2025–2026 va aparte y es provisorio. Las series del Banco Mundial y del Banco Central se usan solo como contraste.
 - **Fase 5:** aprobada y terminada el 23 de diciembre de 2026. Los gráficos usan `matplotlib` y el contraste con el Banco Central va en el informe, con la atribución que exigen sus condiciones.
 - **Publicación:** repositorio público, código con licencia MIT y Carlos Correa Iñiguez como autor. Aprobada y realizada el 23 de diciembre de 2026.
+- **Derechos de autor:** pedidos el 23 de diciembre de 2026, por si la metodología se publica más adelante. Los textos, las figuras y las tablas tienen los derechos reservados; el código sigue con licencia MIT (`README.md`, "Licencia y derechos de autor").
 - **Tablero:** pedido el 23 de diciembre de 2026. Muestra el valor nominal deflactado por el IVU, con filtro por producto y comparación con el Banco Central y el Banco Mundial.
 - **Precio internacional del cobre:** pedido el 23 de diciembre de 2026. El tablero compara el valor unitario mensual con el precio del Banco Mundial y explica los meses con mayor diferencia. El registro anómalo de septiembre de 2013 se mantuvo hasta la regla de registros atípicos, que lo excluye.
 - **Registros atípicos y auditoría:** pedidos el 23 de diciembre de 2026, con la serie ya publicada. La regla se fijó y se guardó en el historial antes de calcular su efecto (`METODOLOGIA_IVU.md`, sección 7.4). La auditoría está en `docs/auditoria.md`.

@@ -1,5 +1,9 @@
 # Metodología de los índices de valor unitario (IVU) de exportaciones
 
+© 2026 Carlos Correa Iñiguez. Todos los derechos reservados. Se puede leer, enlazar y citar con mención del autor y la fuente. Reproducirla, traducirla, adaptarla o publicarla en otro lugar requiere su autorización escrita ([condiciones](README.md#licencia-y-derechos-de-autor)).
+
+**Cómo citarla:** Correa Iñiguez, C. (2026). *Metodología de los índices de valor unitario (IVU) de exportaciones*. Versión del 23 de diciembre de 2026. https://github.com/Carlospcorreai/indicadores-exportaciones-chile/blob/main/METODOLOGIA_IVU.md
+
 Metodología aprobada por Carlos el 22 de diciembre de 2026. Complementa las secciones 6 y 7 de `PLAN.md`. Las reglas se fijan antes de calcular los índices; el piloto 2023-2024 está en `docs/piloto_2024.md`.
 
 **Fuente principal:** FMI y otros (2009), *Export and Import Price Index Manual: Theory and Practice*. Las citas van por párrafo: §2.14 es el párrafo 14 del capítulo 2. Lo marcado como **[criterio propio]** es una decisión para este proyecto que el manual no prescribe.
