@@ -4,13 +4,17 @@ Quarto solo compone la página. Todos los números propios salen de aquí.
 """
 
 import hashlib
+import math
 import re
+import statistics
 from pathlib import Path
 from typing import Any
 
 import duckdb
 
+from expochile import cobre as cobre_mes
 from expochile import descarga, graficos, tablero
+from expochile.ivu import Celda, fisher
 
 SUMAS = "SHA256SUMS"
 PRODUCTOS = 9
@@ -83,6 +87,15 @@ CONSULTAS = {
             'fob_anterior', 'fob_actual', 'suma_laspeyres', 'suma_paasche']), 2)
         FROM tablero_sumas ORDER BY ALL
     """,
+    "cobre_mensual": """
+        SELECT anio, mes, producto, causa, round(fob_usd, 2) AS fob_usd,
+            round(COLUMNS([
+            'peso_neto_t', 'peso_bruto_t', 'valor_unitario', 'precio_internacional',
+            'registro_valor_unitario', 'registro_peso_neto_t']), 3),
+            round(COLUMNS(['diferencia', 'ajuste', 'parte_sin_ajuste', 'cambio_precio_anterior',
+            'cambio_precio_posterior', 'diferencia_sin_registro']), 6)
+        FROM cobre_mensual ORDER BY producto, anio, mes
+    """,
     "comparables": """
         SELECT comparable, fuente, medida, anio, round(valor, 6) AS valor
         FROM comparables ORDER BY ALL
@@ -91,7 +104,7 @@ CONSULTAS = {
 ORIGEN = {
     "serie": ["resumen_anual", "provisorios", "tablero_fob"],
     "indices": ["anual", "descomposicion", "robustez", "directa", "productos", "contrastes",
-                "tablero_sumas", "comparables"],  # fmt: skip
+                "tablero_sumas", "comparables", "cobre_mensual"],  # fmt: skip
 }
 
 
@@ -162,6 +175,7 @@ class Lector:
         self.final = parametros["periodo"]["anio_final"]
         self.tramo = f"{self.inicio}–{self.respuesta}"
         self.tramo_final = f"{self.final - 1}–{self.final}"
+        self.reglas = parametros["precio_cobre"]
 
     def partes(self, subindice: str, desde: int, hasta: int) -> dict[str, float]:
         filas = [f for f in self.datos["descomposicion"]
@@ -203,6 +217,60 @@ class Lector:
         }  # fmt: skip
         return propio[1] / propio[0], central[hasta] / central[desde]
 
+    def cobre(self, producto: str) -> list[dict[str, Any]]:
+        """Meses de un producto de cobre, de mayor a menor diferencia con el precio."""
+        filas = [f for f in self.datos["cobre_mensual"] if f["producto"] == producto]
+        return sorted(filas, key=lambda f: -abs(f["diferencia"]))
+
+    def cobre_mes(self, producto: str, anio: int, mes: int) -> dict[str, Any]:
+        return next(f for f in self.cobre(producto) if (f["anio"], f["mes"]) == (anio, mes))
+
+    def correlacion_precio(self, producto: str, mes: int, provisorio: bool = False) -> float:
+        """Correlación entre la diferencia del mes y el cambio del precio hasta otro mes.
+
+        mes: -1 para el anterior, 3 para el tercero después del embarque. Los registros
+        anómalos se excluyen de la diferencia.
+        """
+        filas = self.cobre(producto)
+        precios = {f["anio"] * 12 + f["mes"]: f["precio_internacional"] for f in filas}
+        minimo = self.reglas["parte_sin_ajuste_min"]
+        diferencias, cambios = [], []
+        for f in filas:
+            otro = precios.get(f["anio"] * 12 + f["mes"] + mes)
+            if otro is not None and (f["parte_sin_ajuste"] >= minimo) == provisorio:
+                anomalo = f["causa"] == cobre_mes.REGISTRO
+                diferencias.append(f["diferencia_sin_registro" if anomalo else "diferencia"])
+                cambios.append(otro / f["precio_internacional"] - 1)
+        return statistics.correlation(diferencias, cambios)
+
+    def mejor_plazo(self, producto: str) -> int:
+        """Mes, después del embarque, cuyo precio acompaña mejor a la diferencia."""
+        return max(range(1, 7), key=lambda m: self.correlacion_precio(producto, m))
+
+    def ivu_refinado(self, anio: int, sin_registro: tuple[int, int] | None = None) -> float:
+        """Fisher anual del refinado con las celdas mensuales, con o sin un registro."""
+        meses = {(f["anio"], f["mes"]): f for f in self.cobre("Cobre refinado")}
+
+        def celda(a: int, m: int) -> tuple[float, float]:
+            f = meses[a, m]
+            fob, neto = f["fob_usd"], f["peso_neto_t"]
+            if (a, m) == sin_registro:
+                fob -= f["registro_valor_unitario"] * f["registro_peso_neto_t"]
+                neto -= f["registro_peso_neto_t"]
+            return fob, neto
+
+        pares = [(celda(anio - 1, m), celda(anio, m)) for m in range(1, 13)]
+        return fisher(Celda(v0, v1, q0, q1) for (v0, q0), (v1, q1) in pares).fisher
+
+    def concentrado_por_tonelada(self, anio: int, peso: str) -> float:
+        filas = [f for f in self.cobre("Concentrados de cobre") if f["anio"] == anio]
+        return math.fsum(f["fob_usd"] for f in filas) / math.fsum(f[peso] for f in filas)
+
+    def precio_cobre(self, anio: int) -> float:
+        return statistics.fmean(
+            f["precio_internacional"] for f in self.cobre("Cobre refinado") if f["anio"] == anio
+        )
+
     def categorias(self) -> list[dict[str, Any]]:
         """Categorías no cobre con mayor efecto, sumadas en el tramo de la respuesta."""
         sumas: dict[str, dict[str, Any]] = {}
@@ -232,6 +300,12 @@ def revisar_lectura(x: Lector) -> None:
                  for f in x.variantes("Total", x.tramo))  # fmt: skip
     respuesta = x.respuesta
     concentrados = x.concentrados(2013, 2016)
+    refinado, mineral = x.cobre("Cobre refinado"), x.cobre("Concentrados de cobre")
+    registro = refinado[0]
+    neto, bruto = (
+        x.concentrado_por_tonelada(2016, p) / x.concentrado_por_tonelada(2013, p)
+        for p in ("peso_neto_t", "peso_bruto_t")
+    )
     afirmaciones = {
         "en cobre domina el valor unitario, en todas las variantes":
             cobre["valor_unitario"] > cobre["cantidad"] > 0 and robusta("Total cobre"),
@@ -251,6 +325,27 @@ def revisar_lectura(x: Lector) -> None:
                 if f["variante"] == "principal" and f["subindice"] in ("No cobre", "Total cobre")),
         "en concentrados el valor unitario baja más que el índice del Banco Central en 2013-2016":
             concentrados[0] < concentrados[1] < 1,
+        "la mayor diferencia mensual del refinado es septiembre de 2013, por un solo registro":
+            (registro["anio"], registro["mes"], registro["causa"]) == (2013, 9, cobre_mes.REGISTRO)
+            and abs(registro["diferencia_sin_registro"]) < 0.02
+            and 0.9 < registro["registro_valor_unitario"] * 1000
+            / registro["precio_internacional"] < 1.1,
+        "noviembre de 2026 y diciembre de 2025 siguen en el refinado, con precio provisorio":
+            [(f["anio"], f["mes"], f["causa"]) for f in refinado[1:3]]
+            == [(2026, 11, cobre_mes.PROVISORIO), (2025, 12, cobre_mes.PROVISORIO)],
+        "enero de 2015 y abril de 2020 son los meses de mayor diferencia en concentrados":
+            [(f["anio"], f["mes"], f["causa"]) for f in mineral[:2]]
+            == [(2015, 1, cobre_mes.SIN_CAUSA), (2020, 4, cobre_mes.POSTERIOR)]
+            and mineral[0]["diferencia"] > 0 and mineral[1]["diferencia"] > 0,
+        "abril de 2022 queda bajo el precio en concentrados, antes de una baja":
+            x.cobre_mes("Concentrados de cobre", 2022, 4)["diferencia"] < 0
+            and x.cobre_mes("Concentrados de cobre", 2022, 4)["causa"] == cobre_mes.POSTERIOR,
+        "el refinado provisorio sigue el precio del mes anterior":
+            x.correlacion_precio("Cobre refinado", -1, provisorio=True) > 0.9,
+        "la diferencia sigue al primer mes en refinado y al tercero en concentrados":
+            (x.mejor_plazo("Cobre refinado"), x.mejor_plazo("Concentrados de cobre")) == (1, 3),
+        "por tonelada bruta los concentrados bajan menos que por tonelada neta en 2013-2016":
+            neto < bruto < concentrados[1],
         "las tres categorías con mayor efecto cantidad son cerezas, litio y salmones":
             [c["categoria"] for c in sorted(x.categorias(), key=lambda c: -c["cantidad"])[:3]]
             == ["Cerezas", "Litio", "Salmones y truchas"],
@@ -325,11 +420,55 @@ def variables(x: Lector, parametros: dict[str, Any], corte: str) -> dict[str, st
             v["bm_correlacion"] = numero(fila["correlacion"], 2)
     propio, central = x.concentrados(2013, 2016)
     v["concentrados_baja"], v["concentrados_baja_bc"] = pct(1 - propio), pct(1 - central)
+    v |= variables_cobre(x)
     coberturas = [
         min(f["cobertura_anterior"], f["cobertura_actual"])
         for f in x.datos["descomposicion"] if f["subindice"] == "No cobre"
     ]  # fmt: skip
     v["cobertura_min"] = pct(min(coberturas))
+    return v
+
+
+def variables_cobre(x: Lector) -> dict[str, str]:
+    """Cifras de la comparación mensual con el precio internacional."""
+    v = {"cobre_mayores": str(tablero.MESES_DESTACADOS)}
+    for clave, producto in (
+        ("refinado", "Cobre refinado"), ("concentrados", "Concentrados de cobre"),
+    ):  # fmt: skip
+        filas = x.cobre(producto)
+        v[f"{clave}_dif_media"] = pct(statistics.fmean(abs(f["diferencia"]) for f in filas), 1)
+        v[f"{clave}_dif_meses"] = str(sum(abs(f["diferencia"]) > 0.05 for f in filas))
+        mayores = [f["causa"] for f in filas[: tablero.MESES_DESTACADOS]]
+        v[f"{clave}_con_causa"] = str(sum(c != cobre_mes.SIN_CAUSA for c in mayores))
+        v["cobre_meses"] = str(len(filas))
+    refinado, mineral = x.cobre("Cobre refinado"), "Concentrados de cobre"
+    registro = refinado[0]
+    v["registro_dif"] = pct(-registro["diferencia"], 1)
+    v["registro_t"] = numero(registro["registro_peso_neto_t"], 0)
+    v["registro_vu"] = numero(registro["registro_valor_unitario"], 0)
+    v["registro_sin"] = pct(abs(registro["diferencia_sin_registro"]), 1)
+    mes = (registro["anio"], registro["mes"])
+    con, sin = ([x.ivu_refinado(a, s) for a in (2013, 2014)] for s in (None, mes))
+    v["registro_ivu_2013"], v["registro_ivu_2014"] = (
+        numero(100 * abs(c - s)) for c, s in zip(con, sin, strict=True)
+    )
+    v["registro_ivu_acumulado"] = pct(abs(math.prod(sin) / math.prod(con) - 1), 1)
+    v["provisorio_1"], v["provisorio_2"] = (pct(abs(f["diferencia"]), 1) for f in refinado[1:3])
+    v["correlacion_provisoria"] = numero(
+        x.correlacion_precio("Cobre refinado", -1, provisorio=True), 2
+    )
+    v["correlacion_refinado"] = numero(x.correlacion_precio("Cobre refinado", 1), 2)
+    v["correlacion_concentrados"] = numero(x.correlacion_precio(mineral, 3), 2)
+    for clave, anio, m in (("2015_01", 2015, 1), ("2020_04", 2020, 4), ("2022_04", 2022, 4)):
+        f = x.cobre_mes(mineral, anio, m)
+        v[f"concentrados_{clave}"] = pct(abs(f["diferencia"]), 1)
+        v[f"concentrados_{clave}_despues"] = pct(abs(f["cambio_precio_posterior"]), 1)
+    neto, bruto = ({a: x.concentrado_por_tonelada(a, p) for a in (2013, 2016)}
+                   for p in ("peso_neto_t", "peso_bruto_t"))  # fmt: skip
+    v["concentrados_baja_neto"] = pct(1 - neto[2016] / neto[2013])
+    v["concentrados_baja_bruto"] = pct(1 - bruto[2016] / bruto[2013])
+    v["neto_bruto_2013"], v["neto_bruto_2016"] = (pct(bruto[a] / neto[a], 1) for a in (2013, 2016))
+    v["precio_baja_2016"] = pct(1 - x.precio_cobre(2016) / x.precio_cobre(2013))
     return v
 
 

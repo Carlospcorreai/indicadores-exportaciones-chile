@@ -66,13 +66,14 @@ if (typeof document !== "undefined") (() => {
   const porNombre = new Map(D.productos.map((p) => [p.nombre, p]));
   const orden = [...D.productos].sort((a, b) => b.fob[resp] - a.fob[resp]);
   const estado = { sel: new Set(), base: D.base_externa, atipicos: false, vista: "evolucion",
-    busca: "", todos: false, columna: "nominal", sentido: -1 };
+    busca: "", todos: false, columna: "nominal", sentido: -1, cobre: Object.keys(D.cobre.productos)[0] };
 
   const num = (v, d = 0) => (v === null || !isFinite(v) ? "s/d" :
     (Math.abs(v) < 0.5 * 10 ** -d ? 0 : v).toLocaleString("es-CL",
       { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: "always" }).replace("-", "−"));
   const pct = (v) => (v === null || !isFinite(v) ? "s/d" : (v > 0.0005 ? "+" : "") +
     num(100 * v, Math.abs(v) < 0.1 ? 1 : 0) + "%");
+  const pct1 = (v) => (v > 0.0005 ? "+" : "") + num(100 * v, 1) + "%";
   const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const elegidos = () => (estado.sel.size ? orden.filter((p) => estado.sel.has(p.nombre)) : orden);
   const igual = (nombres) => estado.sel.size === nombres.length && nombres.every((n) => estado.sel.has(n));
@@ -97,6 +98,12 @@ if (typeof document !== "undefined") (() => {
   <div class="tb">
     <button type="button" class="tb-filtros" aria-expanded="false">Elegir productos y precios</button>
     <form class="tb-panel" aria-label="Filtros del tablero">
+      <div class="tb-aviso"><p>Esta vista usa solo el cobre, mes a mes. Los filtros vuelven al elegir otra pestaña.</p>
+        <p><b>Cómo se asigna la causa</b></p>
+        <p>Una causa debe alcanzar para explicar al menos ${num(100 * D.cobre.reglas.parte_explicada_min)}% de la diferencia. Se aplica la primera que cumple:</p>
+        <ol><li>Un registro anómalo: su valor por tonelada se aleja más de ${num(D.cobre.reglas.registro_veces)} veces del esperado.</li>
+          <li>Precio provisorio: ${num(100 * D.cobre.reglas.parte_sin_ajuste_min)}% o más del valor sigue sin ajuste, y el precio del mes anterior se aleja en el mismo sentido.</li>
+          <li>Precio de otro mes: el del mes anterior o el promedio de los ${num(D.cobre.reglas.meses_posteriores)} siguientes se aleja en el mismo sentido.</li></ol></div>
       <fieldset><legend>1 · Productos</legend>
         <div class="tb-chips" data-grupos></div>
         <label class="tb-campo">Sector <select data-sector><option value="">Elegir…</option>
@@ -152,14 +159,26 @@ if (typeof document !== "undefined") (() => {
     q("[data-todos]").hidden = !!estado.busca;
   }
 
-  const PESTANAS = [["evolucion", "Evolución"], ["productos", "Productos"], ["comparacion", "Comparación"]];
+  const PESTANAS = [["evolucion", "Evolución"], ["productos", "Productos"], ["comparacion", "Comparación"], ["cobre", "Precio del cobre"]];
   function pintarPestanas() {
     q(".tb-pestanas").innerHTML = PESTANAS.map(([v, t]) =>
-      `<button type="button" role="tab" data-v="${v}" aria-selected="${v === estado.vista}">${t}</button>`).join("");
+      `<button type="button" role="tab" data-v="${v}" aria-selected="${v === estado.vista}">${t === "Precio del cobre" ?
+        `<span class="tb-largo">${t}</span><span class="tb-breve" aria-label="${t}">Precio Cu</span>` : t}</button>`).join("");
   }
 
-  /* Gráfico de líneas. Los puntos parciales van sueltos y huecos. */
-  function lineas(nodo, { series, unidad, alto = 260, decimales = 0, desdeCero = false, descripcion }) {
+  function ubicarGlobo(e) {
+    globo.hidden = false;
+    const marco = raiz.firstElementChild.getBoundingClientRect(), x = e.clientX - marco.left;
+    globo.style.left = `${Math.max(4, x + 14 + globo.offsetWidth > marco.width ? x - globo.offsetWidth - 14 : x + 14)}px`;
+    globo.style.top = `${e.clientY - marco.top + 12}px`;
+  }
+
+  /* Un rótulo en enero, cada tantos años. */
+  const ejeMeses = (meses, X, alto, cada) => meses.map((t, i) => (i % (12 * cada) ? "" :
+    `<text x="${X(i)}" y="${alto - 6}" text-anchor="middle">${t.slice(-4)}</text>`)).join("");
+
+  /* Gráfico de líneas, anual o mensual (con meses). Los puntos parciales van sueltos y huecos. */
+  function lineas(nodo, { series, unidad, alto = 260, decimales = 0, desdeCero = false, meses = null, descripcion }) {
     const ancho = Math.max(260, nodo.clientWidth), m = { a: 14, d: 30 + 7 * Math.max(...series.map((s) => (s.corto || s.nombre).length)), b: 26, i: 46 };
     const vivas = series.filter((s) => s.valores.some((v) => v !== null));
     if (!vivas.length) { nodo.innerHTML = "<p class='tb-ayuda'>No hay datos suficientes para este índice.</p>"; return; }
@@ -169,7 +188,7 @@ if (typeof document !== "undefined") (() => {
     const paso = [1, 2, 5, 10].map((k) => k * p10).find((k) => k >= bruto);
     const y0 = Math.floor(minimo / paso) * paso, y1 = Math.ceil(maximo / paso) * paso;
     const hayParcial = vivas.some((s) => s.parcial !== undefined && s.parcial !== null);
-    const nX = resp + (hayParcial ? 1 : 0);
+    const tope = meses ? meses.length - 1 : resp, nX = tope + (hayParcial ? 1 : 0);
     const X = (t) => m.i + (ancho - m.i - m.d) * t / nX;
     const Y = (v) => alto - m.b - (alto - m.a - m.b) * (v - y0) / (y1 - y0);
     let g = "";
@@ -177,27 +196,28 @@ if (typeof document !== "undefined") (() => {
       g += `<line x1="${m.i}" x2="${ancho - m.d}" y1="${Y(v)}" y2="${Y(v)}" class="tb-malla"/>` +
         `<text x="${m.i - 6}" y="${Y(v) + 4}" text-anchor="end">${num(v, paso < 1 ? 1 : 0)}</text>`;
     const cada = ancho < 520 ? 4 : 2;
-    D.anios.forEach((a, t) => { if (t <= resp && (resp - t) % cada === 0 && !(hayParcial && ancho < 520 && t === resp))
+    if (meses) g += ejeMeses(meses, X, alto, cada);
+    else D.anios.forEach((a, t) => { if (t <= resp && (resp - t) % cada === 0 && !(hayParcial && ancho < 520 && t === resp))
       g += `<text x="${X(t)}" y="${alto - 6}" text-anchor="middle">${a}</text>`; });
     if (hayParcial) g += `<text x="${X(resp + 1)}" y="${alto - 6}" text-anchor="middle">${D.final}*</text>`;
     const rotulos = [];
     for (const s of vivas) {
       let camino = "", abierto = false;
       s.valores.forEach((v, t) => {
-        if (v === null || t > resp) { abierto = false; return; }
+        if (v === null || t > tope) { abierto = false; return; }
         camino += `${abierto ? "L" : "M"}${X(t).toFixed(1)},${Y(v).toFixed(1)}`; abierto = true;
       });
-      g += `<path d="${camino}" fill="none" stroke="${s.color}" stroke-width="2.2" stroke-linejoin="round"/>`;
+      g += `<path d="${camino}" fill="none" stroke="${s.color}" stroke-width="${meses ? 1.6 : 2.2}" stroke-linejoin="round"/>`;
       if (s.parcial !== undefined && s.parcial !== null)
         g += `<circle cx="${X(resp + 1)}" cy="${Y(s.parcial)}" r="4" fill="#fff" stroke="${s.color}" stroke-width="2"/>`;
-      const fin = s.parcial ?? s.valores[resp];
+      const fin = s.parcial ?? s.valores[tope];
       if (fin !== null) rotulos.push({ y: Y(fin) + 4, s, fin });
     }
     rotulos.sort((a, b) => a.y - b.y);
     for (let i = 1; i < rotulos.length; i++) rotulos[i].y = Math.max(rotulos[i].y, rotulos[i - 1].y + 15);
     const sobra = rotulos.length ? rotulos[rotulos.length - 1].y - (alto - m.b + 4) : 0;
-    if (sobra > 0) for (let i = rotulos.length - 1, tope = alto - m.b + 4; i >= 0; i--, tope -= 15)
-      rotulos[i].y = Math.min(rotulos[i].y, tope);
+    if (sobra > 0) for (let i = rotulos.length - 1, limite = alto - m.b + 4; i >= 0; i--, limite -= 15)
+      rotulos[i].y = Math.min(rotulos[i].y, limite);
     for (const r of rotulos) g += (r.s.parcial === undefined ? `<circle cx="${ancho - m.d + 13}" cy="${r.y - 4}" r="4" fill="${r.s.color}"/>` : "") +
       `<text x="${ancho - m.d + (r.s.parcial === undefined ? 21 : 10)}" y="${r.y}" class="tb-rotulo">${esc(r.s.corto || r.s.nombre)}</text>`;
     nodo.innerHTML = `<svg width="${ancho}" height="${alto}" viewBox="0 0 ${ancho} ${alto}" role="img"
@@ -207,14 +227,10 @@ if (typeof document !== "undefined") (() => {
       const caja = svg.getBoundingClientRect();
       const t = Math.max(0, Math.min(nX, Math.round((e.clientX - caja.left - m.i) / (ancho - m.i - m.d) * nX)));
       guia.setAttribute("x1", X(t)); guia.setAttribute("x2", X(t)); guia.setAttribute("visibility", "visible");
-      const valor = (s) => (t > resp ? s.parcial : s.valores[t]);
-      globo.innerHTML = `<b>${t > resp ? parcial : D.anios[t]}</b>` + vivas.filter((s) => valor(s) !== null && valor(s) !== undefined)
+      const valor = (s) => (t > tope ? s.parcial : s.valores[t]);
+      globo.innerHTML = `<b>${meses ? meses[t] : t > resp ? parcial : D.anios[t]}</b>` + vivas.filter((s) => valor(s) !== null && valor(s) !== undefined)
         .map((s) => `<div><i style="background:${s.color}"></i>${esc(s.nombre)}: <b>${num(valor(s), decimales)}</b> ${unidad}</div>`).join("");
-      globo.hidden = false;
-      const marco = raiz.firstElementChild.getBoundingClientRect();
-      const x = e.clientX - marco.left;
-      globo.style.left = `${Math.max(4, x + 14 + globo.offsetWidth > marco.width ? x - globo.offsetWidth - 14 : x + 14)}px`;
-      globo.style.top = `${e.clientY - marco.top + 12}px`;
+      ubicarGlobo(e);
     };
     svg.onpointerleave = () => { globo.hidden = true; guia.setAttribute("visibility", "hidden"); };
   }
@@ -306,7 +322,79 @@ if (typeof document !== "undefined") (() => {
     for (const [k] of paneles) for (const x of series(k)) x.valores.forEach((v, t) => { if (v !== null) exportar.push([k, x.nombre, D.anios[t], v]); });
   }
 
+  /* Diferencia de cada mes, con los meses de la tabla destacados. */
+  function barras(nodo, { valores, meses, destacados, detalle, descripcion }) {
+    const alto = 190, ancho = Math.max(260, nodo.clientWidth), m = { a: 12, d: 12, b: 26, i: 46 };
+    const mayor = Math.max(...valores.map(Math.abs)), paso = mayor > 0.1 ? 0.1 : mayor > 0.05 ? 0.05 : 0.01;
+    const y1 = Math.ceil(mayor / paso) * paso, n = valores.length;
+    const X = (t) => m.i + (ancho - m.i - m.d) * (t + 0.5) / n, Y = (v) => m.a + (alto - m.a - m.b) * (y1 - v) / (2 * y1);
+    let g = "";
+    for (let k = -Math.round(y1 / paso); k <= Math.round(y1 / paso); k++)
+      g += `<line x1="${m.i}" x2="${ancho - m.d}" y1="${Y(k * paso)}" y2="${Y(k * paso)}" class="tb-malla${k ? "" : " tb-cero"}"/>` +
+        `<text x="${m.i - 6}" y="${Y(k * paso) + 4}" text-anchor="end">${k > 0 ? "+" : ""}${num(100 * k * paso)}%</text>`;
+    const w = Math.max(1, (ancho - m.i - m.d) / n - 1);
+    valores.forEach((v, t) => { g += `<rect x="${(X(t) - w / 2).toFixed(1)}" y="${Math.min(Y(0), Y(v)).toFixed(1)}" width="${w.toFixed(1)}"
+      height="${Math.abs(Y(v) - Y(0)).toFixed(1)}" fill="${destacados.has(t) ? COLOR.propio : "#b5b5b5"}"/>`; });
+    nodo.innerHTML = `<svg width="${ancho}" height="${alto}" viewBox="0 0 ${ancho} ${alto}" role="img" aria-label="${esc(descripcion)}">${g}${
+      ejeMeses(meses, (t) => X(t), alto, ancho < 520 ? 4 : 2)}</svg>`;
+    const svg = nodo.firstElementChild;
+    svg.onpointermove = (e) => {
+      const t = Math.max(0, Math.min(n - 1, Math.floor((e.clientX - svg.getBoundingClientRect().left - m.i) / (ancho - m.i - m.d) * n)));
+      globo.innerHTML = `<b>${meses[t]}</b><div>Diferencia: <b>${pct1(valores[t])}</b></div><div>${esc(detalle(t))}</div>`;
+      ubicarGlobo(e);
+    };
+    svg.onpointerleave = () => { globo.hidden = true; };
+  }
+
+  function vistaCobre() {
+    const { meses, productos } = D.cobre, c = productos[estado.cobre], refinado = estado.cobre === "Cobre refinado";
+    const orden_ = meses.map((_, t) => t).sort((a, b) => Math.abs(c.diferencia[b]) - Math.abs(c.diferencia[a]));
+    const mayores = orden_.slice(0, D.cobre.destacados), ult = meses.length - 1;
+    const respecto = (v) => `${num(Math.abs(100 * v), 1)}% más ${v > 0 ? "alto" : "bajo"}`;
+    const siguientes = `el promedio de los ${num(D.cobre.reglas.meses_posteriores)} meses siguientes`;
+    const causas = {
+      "un registro": (t) => `Un registro de ${num(c.registro_peso_neto_t[t])} t a US$ ${num(c.registro_valor_unitario[t])} por tonelada. Sin él, la diferencia es ${pct1(c.diferencia_sin_registro[t])}`,
+      "precio provisorio": (t) => `Precio provisorio en ${num(100 * c.parte_sin_ajuste[t])}% del valor. El precio del mes anterior era US$ ${num(c.precio_internacional[t - 1])}`,
+      "precio posterior al embarque": (t) => `Precio posterior al embarque: ${siguientes} fue ${respecto(c.cambio_precio_posterior[t])}`,
+      "precio anterior al embarque": (t) => `Precio anterior al embarque: el del mes previo fue ${respecto(c.cambio_precio_anterior[t])}`,
+      "precio anterior o posterior al embarque": (t) => `Precio de otro mes: el del mes previo fue ${respecto(c.cambio_precio_anterior[t])} y ${siguientes}, ${respecto(c.cambio_precio_posterior[t])}`,
+      "sin identificar": () => "Sin causa identificada",
+      "diferencia menor": () => `Bajo ${num(100 * D.cobre.reglas.diferencia_min)}% no se busca causa`,
+    };
+    const detalle = (t) => causas[c.causa[t]](t);
+    q("[data-titulo]").textContent = `${estado.cobre} y precio internacional`;
+    q("[data-cifras]").innerHTML = [
+      ["Diferencia media", num(100 * c.diferencia.reduce((s, v) => s + Math.abs(v), 0) / meses.length, 1) + "%", `${meses.length} meses, sin considerar el signo`],
+      ["Meses con más de 5%", String(c.diferencia.filter((v) => Math.abs(v) > 0.05).length), `de ${meses.length}`],
+      ["Mayor diferencia", pct1(c.diferencia[mayores[0]]), meses[mayores[0]]],
+      ["Último mes", pct1(c.diferencia[ult]), `${meses[ult]}; ${num(100 * c.parte_sin_ajuste[ult])}% del valor sin ajuste`],
+    ].map(([a, b, d]) => `<div><span>${a}</span><strong>${b}</strong><small>${d}</small></div>`).join("");
+    /* El concentrado vale una fracción del metal: se compara como índice. */
+    const promedio = (v) => { const x = v.filter((_, t) => meses[t].endsWith(String(D.base_externa))); return x.reduce((s, y) => s + y, 0) / x.length; };
+    const escala = (v) => (refinado ? v : v.map((x) => 100 * x / promedio(v)));
+    q("[data-vista]").innerHTML = `<div class="tb-chips tb-comparables">${Object.keys(productos).map((p) =>
+      `<button type="button" data-cobre="${esc(p)}" aria-pressed="${p === estado.cobre}">${esc(p)}</button>`).join("")}</div>` +
+      figura("Valor unitario y precio internacional", refinado ? "US$ por tonelada, por mes" : `Promedio de ${D.base_externa} = 100, por mes. El valor unitario es por tonelada de concentrado`, "precio") +
+      figura("Diferencia de cada mes", `Valor unitario frente al precio internacional, según la relación habitual de ese año. En negro, los ${mayores.length} meses con mayor diferencia`, "diferencia") +
+      `<p class="fig-titulo">Los ${mayores.length} meses con mayor diferencia</p><div class="tb-meses">${tabla(["Mes", "Valor unitario, US$/t", "Precio, US$/t", "Diferencia", "Causa probable"],
+        mayores.map((t) => [meses[t], num(c.valor_unitario[t]), num(c.precio_internacional[t]), pct1(c.diferencia[t]), detalle(t)]))}</div>
+      <p class="fig-fuente">La relación habitual es la mediana anual entre valor unitario y precio. La causa sale de reglas fijas: es compatible con los datos y no está demostrada caso a caso. Fuentes: elaboración propia con datos del Servicio Nacional de Aduanas; Banco Mundial, Commodity Price Data (CC BY 4.0)</p>`;
+    lineas(q('[data-g="precio"]'), { meses, unidad: refinado ? "US$/t" : "", decimales: refinado ? 0 : 1, alto: 270,
+      descripcion: `${estado.cobre}: valor unitario y precio internacional por mes`,
+      series: [{ nombre: "Precio internacional", corto: "Precio", color: COLOR["Banco Mundial"], valores: escala(c.precio_internacional) },
+        { nombre: "Valor unitario", color: COLOR.propio, valores: escala(c.valor_unitario) }] });
+    barras(q('[data-g="diferencia"]'), { valores: c.diferencia, meses, destacados: new Set(mayores), detalle,
+      descripcion: `${estado.cobre}: diferencia mensual entre el valor unitario y el precio internacional` });
+    exportar = [["mes", "valor_unitario_usd_t", "precio_internacional_usd_t", "diferencia", "parte_sin_ajuste", "causa_probable"],
+      ...meses.map((x, t) => [x, c.valor_unitario[t], c.precio_internacional[t], c.diferencia[t], c.parte_sin_ajuste[t], c.causa[t]])];
+  }
+
   function pintar() {
+    raiz.firstElementChild.classList.toggle("tb-cobre", estado.vista === "cobre");
+    if (estado.vista === "cobre") {
+      pintarPestanas(); vistaCobre();
+      q("[data-confianza]").innerHTML = ""; q("[data-csv]").hidden = false; return;
+    }
     const p = elegidos(), s = calculo.serie(D, p, estado.atipicos, estado.base);
     const otra = calculo.serie(D, p, !estado.atipicos, estado.base);
     const cambio = (v) => (v[resp] === null || !v[0] ? null : v[resp] / v[0] - 1);
@@ -347,6 +435,7 @@ if (typeof document !== "undefined") (() => {
     if (b.dataset.orden) {
       estado.sentido = estado.columna === b.dataset.orden ? -estado.sentido : -1; estado.columna = b.dataset.orden;
     } else if (b.dataset.solo) { estado.sel = new Set([b.dataset.solo]); estado.vista = "evolucion"; }
+    else if (b.dataset.cobre) estado.cobre = b.dataset.cobre;
     else if (b.dataset.comparar) estado.sel = new Set(D.comparables.find((c) => c.nombre === b.dataset.comparar).productos);
     pintar();
   };

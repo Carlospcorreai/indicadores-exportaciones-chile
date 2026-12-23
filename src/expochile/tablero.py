@@ -15,6 +15,14 @@ MESES_CORTOS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "
 BASE_EXTERNA = 2018
 INICIO_EXTERNA = 2013
 SUMAS = ["fob_anterior", "fob_actual", "suma_laspeyres", "suma_paasche"]
+# Meses de cobre con mayor diferencia que se destacan y explican.
+MESES_DESTACADOS = 12
+# Columnas del cobre mensual y sus decimales.
+COBRE: dict[str, int | None] = {
+    "valor_unitario": 1, "precio_internacional": 1, "diferencia": 5, "causa": None,
+    "parte_sin_ajuste": 4, "cambio_precio_anterior": 4, "cambio_precio_posterior": 4,
+    "registro_valor_unitario": 1, "registro_peso_neto_t": 1, "diferencia_sin_registro": 5,
+}  # fmt: skip
 Datos = dict[str, list[dict[str, Any]]]
 
 
@@ -79,6 +87,26 @@ def _comparables(
     return salida
 
 
+def _cobre(datos: Datos, reglas: dict[str, Any]) -> dict[str, Any]:
+    """Valor unitario mensual y precio internacional, en columnas para que pese menos."""
+    productos: dict[str, dict[str, list[Any]]] = {}
+    meses: list[str] = []
+    for f in datos["cobre_mensual"]:
+        columnas = productos.setdefault(f["producto"], {c: [] for c in COBRE})
+        for c, decimales in COBRE.items():
+            valor = f[c]
+            redondear = decimales is not None and valor is not None
+            columnas[c].append(round(valor, decimales) if redondear else valor)
+        mes = f"{MESES_CORTOS[f['mes'] - 1]} {f['anio']}"
+        if mes not in meses:
+            meses.append(mes)
+    if any(len(c["causa"]) != len(meses) for c in productos.values()):
+        raise ErrorTablero("Los productos de cobre no tienen los mismos meses")
+    return {
+        "meses": meses, "productos": productos, "reglas": reglas, "destacados": MESES_DESTACADOS,
+    }  # fmt: skip
+
+
 def armar(
     datos: Datos, parametros: dict[str, Any], config: list[dict[str, Any]], mes: str
 ) -> dict[str, Any]:
@@ -101,6 +129,7 @@ def armar(
         "servicios": SERVICIOS,
         "productos": productos,
         "comparables": _comparables(datos, anios, productos, config),
+        "cobre": _cobre(datos, parametros["precio_cobre"]),
     }
 
 

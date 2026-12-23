@@ -83,6 +83,18 @@ La cantidad de concentrados se mide en peso del mineral. El cobre contenido pued
 [Fuente: elaboración propia con datos del Servicio Nacional de Aduanas]{.fig-fuente}
 :::
 
+### Meses alejados del precio internacional
+
+El valor unitario mensual del refinado sigue de cerca el precio internacional del Banco Mundial: la diferencia media es {{< var refinado_dif_media >}} y supera 5% en {{< var refinado_dif_meses >}} de {{< var cobre_meses >}} meses. En los concentrados, la diferencia media es {{< var concentrados_dif_media >}} y supera 5% en {{< var concentrados_dif_meses >}} meses. Cada diferencia se mide contra la relación habitual del año, porque el concentrado contiene solo una parte de cobre. De los {{< var cobre_mayores >}} meses con mayor diferencia de cada producto, {{< var refinado_con_causa >}} del refinado y {{< var concentrados_con_causa >}} de los concentrados tienen una causa compatible con los datos.
+
+La mayor diferencia del refinado es septiembre de 2013, {{< var registro_dif >}} bajo el precio, y viene de un solo registro: {{< var registro_t >}} toneladas a US$ {{< var registro_vu >}} por tonelada. Es probable que su cantidad esté multiplicada por mil. Sin él, la diferencia es {{< var registro_sin >}}. El registro se mantiene, porque los criterios se fijaron antes de ver la serie. Cambia el índice del refinado en {{< var registro_ivu_2013 >}} puntos en 2013 y {{< var registro_ivu_2014 >}} en 2014, con signos opuestos; el acumulado cambia {{< var registro_ivu_acumulado >}}.
+
+Le siguen noviembre de 2026 ({{< var provisorio_1 >}} sobre el precio) y diciembre de 2025 ({{< var provisorio_2 >}} bajo el precio), dos meses con valores provisorios. En los meses provisorios, el valor del refinado se parece al precio del mes anterior: mientras más cambió el precio entre ambos meses, mayor es la diferencia (correlación de {{< var correlacion_provisoria >}}).
+
+Con el precio ya definido, la diferencia de los concentrados se mueve sobre todo con el precio del tercer mes después del embarque (correlación de {{< var correlacion_concentrados >}}); la del refinado, con el del mes siguiente ({{< var correlacion_refinado >}}). Es coherente con los contratos de concentrados, que [según Cochilco](https://www.cochilco.cl/web/download/302/2021/8110/exportacion-de-concentrados-de-cobre-caracterizacion-de-condiciones-comerciales.pdf) pueden usar el precio de un período posterior. En abril de 2020 los concentrados quedaron {{< var concentrados_2020_04 >}} sobre el precio, que después subió {{< var concentrados_2020_04_despues >}}. En abril de 2022 quedaron {{< var concentrados_2022_04 >}} bajo el precio, que después bajó {{< var concentrados_2022_04_despues >}}. El mes con mayor diferencia, enero de 2015 ({{< var concentrados_2015_01 >}} sobre el precio), no tiene causa identificada.
+
+La pestaña «Precio del cobre» del [tablero](#tablero-de-exportaciones-reales) muestra todos los meses.
+
 ## No cobre: cerezas, litio y salmones
 
 Las cerezas, el litio y los salmones encabezan el aumento de cantidad. En litio, el valor unitario subió con fuerza en 2022 y cayó en los tres años siguientes. Como la caída ocurrió sobre un valor exportado mucho mayor, el efecto acumulado es negativo: US$ {{< var litio_vu >}} millones.
@@ -158,7 +170,7 @@ Estas cifras pueden cambiar. Gran parte del cobre se vende con un precio que se 
 {{< include _cuadros/contraste.md >}}
 :::
 
-El total se acerca al índice del Banco Central cuando se excluyen los atípicos. En concentrados, la distancia es mayor: entre 2013 y 2016 este índice baja {{< var concentrados_baja >}} y el del Banco Central, {{< var concentrados_baja_bc >}}. La causa no está establecida. El [tablero](#tablero-de-exportaciones-reales) compara más productos.
+El total se acerca al índice del Banco Central cuando se excluyen los atípicos. En concentrados, la distancia es mayor: entre 2013 y 2016 este índice baja {{< var concentrados_baja >}} y el del Banco Central, {{< var concentrados_baja_bc >}}. Una parte menor viene del peso: el neto equivalía a {{< var neto_bruto_2013 >}} del bruto en 2013 y a {{< var neto_bruto_2016 >}} en 2016, lo que apunta a un cambio en la forma de registrarlo. Por tonelada neta, el valor baja {{< var concentrados_baja_neto >}}; por tonelada bruta, {{< var concentrados_baja_bruto >}}. El precio internacional baja {{< var precio_baja_2016 >}} en el mismo período. El resto de la distancia con el Banco Central no tiene causa establecida. El [tablero](#tablero-de-exportaciones-reales) compara más productos.
 
 **Límites**
 
@@ -175,6 +187,7 @@ El total se acerca al índice del Banco Central cuando se excluyen los atípicos
 4. Los cambios del arancel de 2017, 2020 y 2022 se tratan con familias de códigos vinculados.
 5. Las celdas comparables cubren al menos {{< var cobertura_min >}} del valor de los bienes no cobre en cada par de años.
 6. El tablero divide el valor nominal de los productos elegidos por su índice de Fisher. Lo recalcula para cada selección, y aplica el mismo índice a la parte sin celda comparable.
+7. En el cobre, cada mes se contrasta con el precio internacional. La causa de las diferencias se busca con reglas fijas y no cambia los índices.
 
 El detalle está en la [metodología](https://github.com/Carlospcorreai/indicadores-exportaciones-chile/blob/main/METODOLOGIA_IVU.md) y en los [resultados completos](https://github.com/Carlospcorreai/indicadores-exportaciones-chile/blob/main/docs/indices_2012_2026.md).
 
@@ -182,6 +195,7 @@ El detalle está en la [metodología](https://github.com/Carlospcorreai/indicado
 
 - **Servicio Nacional de Aduanas de Chile:** operaciones de salida 2012–2026, descargadas hasta el {{< var corte >}}. Aduanas puede reemplazar sus archivos; el proyecto registra la huella digital (SHA-256) de cada uno.
 - **Banco Mundial:** [Commodity Price Data (The Pink Sheet)](https://www.worldbank.org/en/research/commodity-markets), con licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Cochilco:** [Exportación de concentrados de cobre: caracterización de condiciones comerciales](https://www.cochilco.cl/web/download/302/2021/8110/exportacion-de-concentrados-de-cobre-caracterizacion-de-condiciones-comerciales.pdf), 2021.
 - **Banco Central de Chile:** [Base de Datos Estadísticos](https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_BDP/MN_BDP42/BP6M_IND_EXPORT_CR2018_B), [Boletín Estadístico del 7 de enero de 2026](https://si3.bcentral.cl/estadisticas/Principal1/enlaces/Informes/BOLETIN/pdf/BE20260107.pdf) y [Anuario de Balanza de Pagos 2025](https://si3.bcentral.cl/estadisticas/Principal1/Informes/AnuarioBDP/pdf/Anuario_BDP_2025.pdf), tabla 4. La información de origen es propiedad del Banco Central. Las variaciones, los valores reales y las comparaciones calculadas con ella son responsabilidad exclusiva de este informe.
 
 Las [tablas agregadas](https://github.com/Carlospcorreai/indicadores-exportaciones-chile/tree/main/informe/datos) que sostienen las cifras propias y el [código](https://github.com/Carlospcorreai/indicadores-exportaciones-chile) están en GitHub.

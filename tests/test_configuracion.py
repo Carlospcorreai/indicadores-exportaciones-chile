@@ -81,6 +81,16 @@ def test_reglas_de_lectura_coherentes(parametros):
         assert texto in str(error.value)
 
 
+def test_reglas_del_precio_del_cobre(parametros):
+    parametros["precio_cobre"] |= {
+        "diferencia_min": 0.0, "registro_veces": 1.0, "meses_posteriores": 0,
+    }  # fmt: skip
+    with pytest.raises(ErrorConfiguracion) as error:
+        validar(parametros)
+    for clave in ("diferencia_min", "registro_veces", "meses_posteriores"):
+        assert f"precio_cobre.{clave}" in str(error.value)
+
+
 def test_archivo_mal_formado(tmp_path):
     ruta = tmp_path / "parametros.toml"
     ruta.write_text("[periodo\n", encoding="utf-8")

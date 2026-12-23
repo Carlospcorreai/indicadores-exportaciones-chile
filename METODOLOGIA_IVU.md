@@ -182,6 +182,12 @@ La comparación directa importa porque el precio del cobre sube y baja, y encade
 
 **Sensibilidades del índice**, de una en una: sin separar por país; año completo en vez de mes; peso bruto en todos los códigos; sin grupo B; sin atípicos; 6 dígitos; cobre con precio internacional. Se presenta el rango de resultados junto a la estimación principal.
 
+**Meses alejados del precio internacional.** El valor unitario mensual del cobre refinado y de los concentrados se compara con el precio del Banco Mundial. Sirve para revisar los datos y no cambia los índices. **[criterio propio]**
+
+- La diferencia de un mes es su valor unitario dividido por el precio y por la relación habitual del año, menos 1. La relación habitual es la mediana anual de valor unitario entre precio, porque el concentrado vale una fracción del metal.
+- Desde 3% se busca una causa, que debe alcanzar para explicar al menos la mitad de la diferencia. En orden: un registro anómalo, un precio provisorio cercano al del mes anterior, o el precio de otro mes (el anterior o el promedio de los tres siguientes).
+- La causa es compatible con los datos y no queda demostrada caso a caso. Una prueba reparte al azar los cambios de precio entre los 12 meses con mayor diferencia. En refinado la regla se cumple en 11 de los 11 meses que no vienen de un registro (4,7 esperables por azar); en concentrados, en 9 de 12 (2,0 esperables).
+
 **Tablero de exportaciones reales.** El valor real de un grupo de productos es V(t) / [P(t) / P(base)], con P como índice de Fisher encadenado de ese grupo. Las cuatro sumas del Fisher se agregan entre productos, así que cada selección tiene su propio índice exacto.
 
 - El índice de las celdas comparables se aplica a todo el valor del grupo, incluida la parte sin celda comparable y los servicios.

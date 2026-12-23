@@ -43,6 +43,20 @@ fob_minimo = 20000000.0
 veces_mediana = 20.0
 veces_original = 20.0
 
+[precio_cobre]
+# Reglas para buscar la causa de la diferencia entre el valor unitario mensual del cobre
+# y el precio internacional (METODOLOGIA_IVU.md, sección 9). No afectan los índices.
+# Bajo esta diferencia no se busca causa.
+diferencia_min = 0.03
+# Una causa debe alcanzar para explicar al menos esta parte de la diferencia.
+parte_explicada_min = 0.5
+# Un registro es anómalo si su valor unitario se aleja más de estas veces del esperado.
+registro_veces = 2.0
+# Un mes es provisorio si al menos esta parte de su valor sigue sin ajuste.
+parte_sin_ajuste_min = 0.5
+# Meses siguientes al embarque que se promedian para el precio posterior.
+meses_posteriores = 3
+
 [ivu]
 formula = "fisher"
 comparacion = "mismo_mes_anio_anterior"

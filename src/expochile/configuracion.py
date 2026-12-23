@@ -29,6 +29,13 @@ CLAVES: dict[str, dict[str, type]] = {
         "veces_mediana": float,
         "veces_original": float,
     },
+    "precio_cobre": {
+        "diferencia_min": float,
+        "parte_explicada_min": float,
+        "registro_veces": float,
+        "parte_sin_ajuste_min": float,
+        "meses_posteriores": int,
+    },
     "ivu": {
         "formula": str,
         "comparacion": str,
@@ -142,6 +149,15 @@ def _errores_de_valores(parametros: dict[str, Any]) -> list[str]:
     for clave, valor in parametros["registros_inverosimiles"].items():
         if valor <= 0:
             errores.append(f"registros_inverosimiles.{clave} debe ser positivo")
+
+    cobre = parametros["precio_cobre"]
+    for clave in ("diferencia_min", "parte_explicada_min", "parte_sin_ajuste_min"):
+        if not 0 < cobre[clave] <= 1:
+            errores.append(f"precio_cobre.{clave} debe estar entre 0 y 1")
+    if cobre["registro_veces"] <= 1:
+        errores.append("precio_cobre.registro_veces debe ser mayor que 1")
+    if cobre["meses_posteriores"] < 1:
+        errores.append("precio_cobre.meses_posteriores debe ser al menos 1")
 
     ivu = parametros["ivu"]
     if serie and ivu["anio_base"] not in serie:

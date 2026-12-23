@@ -141,6 +141,26 @@ Sumas de las celdas comparables. Se pueden agregar entre productos: el Fisher de
 | `suma_laspeyres` | Suma de V(t−1) × r, con r como relativo de valor unitario |
 | `suma_paasche` | Suma de V(t) / r |
 
+### `cobre_mensual.csv`
+
+Valor unitario mensual del cobre refinado y de los concentrados frente al precio internacional del Banco Mundial. Es un control de los datos y no entra al cálculo de los índices. Las reglas están en `METODOLOGIA_IVU.md`, sección 9.
+
+| Columna | Descripción |
+|---|---|
+| `anio`, `mes`, `producto` | Mes de embarque, y cobre refinado o concentrados |
+| `fob_usd` | Valor FOB con los ajustes de precio que ya registró Aduanas |
+| `peso_neto_t`, `peso_bruto_t` | Toneladas netas y brutas. En concentrados es peso del mineral |
+| `valor_unitario` | US$ por tonelada neta |
+| `precio_internacional` | Precio mensual del cobre, US$ por tonelada |
+| `diferencia` | Valor unitario dividido por el precio y por la relación habitual del año, menos 1 |
+| `ajuste` | Cambio del valor FOB respecto del declarado al exportar |
+| `parte_sin_ajuste` | Parte del valor con precio por definir y sin ajuste registrado |
+| `cambio_precio_anterior` | Precio del mes anterior dividido por el del mes, menos 1 |
+| `cambio_precio_posterior` | Precio promedio de los tres meses siguientes dividido por el del mes, menos 1 |
+| `registro_valor_unitario`, `registro_peso_neto_t` | Registro que más mueve el valor unitario del mes: su valor por tonelada y sus toneladas netas |
+| `diferencia_sin_registro` | Diferencia del mes sin ese registro |
+| `causa` | Primera causa compatible con la diferencia, o `sin identificar`. Bajo 3% dice `diferencia menor` |
+
 ### `comparables.csv`
 
 Series anuales externas que usa el tablero. Las del Banco Central son propiedad del Banco Central de Chile (Base de Datos Estadísticos). Las del Banco Mundial vienen de Commodity Price Data, con licencia CC BY 4.0.

@@ -13,6 +13,7 @@ from expochile import cli, configuracion, informe, tablero
 
 PARAMETROS = configuracion.cargar()
 DATOS = cli.INFORME / "datos"
+TABLAS = ("tablero_fob", "tablero_sumas", "comparables", "cobre_mensual")
 GRUPOS = {
     "Total": lambda p: True,
     "Total cobre": lambda p: p["sector"] == "Cobre",
@@ -33,7 +34,7 @@ def leer(nombre):
 
 @pytest.fixture(scope="module")
 def armado():
-    datos = {n: leer(n) for n in ("tablero_fob", "tablero_sumas", "comparables")}
+    datos = {n: leer(n) for n in TABLAS}
     config = tablero.cargar_comparables(cli.EXTERNAS)
     return tablero.armar(datos, PARAMETROS, config, "noviembre")
 
@@ -59,8 +60,28 @@ def test_las_comparables_del_banco_central_tienen_valor_parecido(armado):
         assert math.fsum(distancia) / 13 <= 10, c["nombre"]
 
 
+def test_el_cobre_mensual_llega_completo(armado):
+    c = armado["cobre"]
+    assert (c["meses"][0], c["meses"][-1]) == ("ene 2012", "nov 2026")
+    assert len(c["meses"]) == 179
+    assert list(c["productos"]) == ["Cobre refinado", "Concentrados de cobre"]
+    for columnas in c["productos"].values():
+        assert set(columnas) == set(tablero.COBRE)
+        assert all(len(v) == 179 for v in columnas.values())
+    refinado = c["productos"]["Cobre refinado"]
+    peor = min(range(179), key=lambda i: refinado["diferencia"][i])
+    assert (c["meses"][peor], refinado["causa"][peor]) == ("sep 2013", "un registro")
+
+
+def test_meses_distintos_entre_productos_detienen_el_tablero():
+    datos = {n: leer(n) for n in TABLAS}
+    datos["cobre_mensual"] = datos["cobre_mensual"][:-1]
+    with pytest.raises(tablero.ErrorTablero, match="mismos meses"):
+        tablero.armar(datos, PARAMETROS, [], "noviembre")
+
+
 def test_un_producto_inexistente_detiene_el_tablero():
-    datos = {n: leer(n) for n in ("tablero_fob", "tablero_sumas", "comparables")}
+    datos = {n: leer(n) for n in TABLAS}
     with pytest.raises(tablero.ErrorTablero, match="Trufas"):
         tablero.armar(datos, PARAMETROS, [{"nombre": "X", "productos": ["Trufas"]}], "noviembre")
     with pytest.raises(tablero.ErrorTablero, match="no hay series"):
@@ -105,4 +126,4 @@ def test_el_navegador_reproduce_los_indices_publicados(armado, tmp_path):
 
 
 def test_las_tablas_del_tablero_se_publican():
-    assert {"tablero_fob", "tablero_sumas", "comparables"} <= set(informe.CONSULTAS)
+    assert set(TABLAS) <= set(informe.CONSULTAS)

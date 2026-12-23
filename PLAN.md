@@ -243,6 +243,7 @@ No bloquean el avance:
 - **Fase 5:** aprobada y terminada el 23 de diciembre de 2026. Los gráficos usan `matplotlib` y el contraste con el Banco Central va en el informe, con la atribución que exigen sus condiciones.
 - **Publicación:** repositorio público, código con licencia MIT y Carlos Correa Iñiguez como autor. Aprobada y realizada el 23 de diciembre de 2026.
 - **Tablero:** pedido el 23 de diciembre de 2026. Muestra el valor nominal deflactado por el IVU, con filtro por producto y comparación con el Banco Central y el Banco Mundial.
+- **Precio internacional del cobre:** pedido el 23 de diciembre de 2026. El tablero compara el valor unitario mensual con el precio del Banco Mundial y explica los meses con mayor diferencia. El registro anómalo de septiembre de 2013 se mantiene en el cálculo.
 - **Criterios del IVU:** fijados antes de calcular el índice (`METODOLOGIA_IVU.md`, sección 11).
 - **Ajustes tardíos:** el archivo es el cálculo principal y las cifras oficiales revisadas son la sensibilidad (por código y mes en 2018–2021, por código y año en 2022–2024). Si difieren más de 1 punto, se muestran ambas. Aprobado el 23 de diciembre de 2026.
 - **Frecuencia:** trimestres para no cobre en 2012–2013 y 2013–2014, con el cálculo mensual como sensibilidad. El cobre es mensual. Aprobado el 23 de diciembre de 2026.

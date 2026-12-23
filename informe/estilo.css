@@ -75,14 +75,40 @@ summary { cursor: pointer; font-weight: 600; }
 .tb-nota:empty { display: none; }
 .tb-filtros { display: none; }
 .tb-comparables { margin: .2rem 0 1rem; }
+.tb-aviso { display: none; font-size: .85rem; line-height: 1.45; color: #555; }
+.tb-aviso p { margin: 0 0 .5rem; }
+.tb-aviso ol { margin: 0; padding-left: 1.1rem; }
+.tb-aviso li { margin-bottom: .45rem; }
+.tb-breve { display: none; }
+.tb-cobre .tb-aviso { display: block; }
+.tb-cobre .tb-panel fieldset { display: none; }
+.tb svg .tb-cero { stroke: #999; }
+.tb-meses th:last-child, .tb-meses td:last-child { text-align: left; min-width: 15rem; }
+.tb-meses td:not(:last-child), .tb-meses th { white-space: nowrap; }
+.tb .tb-meses td:last-child { white-space: normal; }
+.tb-meses .tb-tabla { max-height: none; }
+.tb-meses table { margin-top: 0; }
+/* El índice flotante de Quarto tapa las pestañas del tablero. */
+#quarto-toc-toggle { display: none !important; }
+@media (max-width: 1100px) { .tb-cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 860px) {
   .tb { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
   .tb-filtros { display: block; width: 100%; border: 1px solid #191919; border-radius: 6px; background: #fff; color: #191919; padding: .45rem; font-weight: 600; }
   .tb-panel { display: none; }
   .tb-filtros[aria-expanded="true"] + .tb-panel { display: block; }
+  .tb-cobre .tb-filtros { display: none; }
+  .tb-cobre .tb-panel { display: block; order: 2; }
+  .tb-pestanas { gap: .9rem; }
+  .tb-pestanas button { white-space: nowrap; font-size: .9rem; }
+  .tb-largo { display: none; }
+  .tb-breve { display: inline; }
+  .tb-meses tr { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; border-bottom: 1px solid #e6e6e6; }
+  .tb-meses th, .tb-meses td { border-bottom: 0; }
+  .tb .tb-meses td:last-child { grid-column: 1 / -1; min-width: 0; padding-top: 0; color: #666; }
+  .tb .tb-meses thead th { white-space: normal; }
+  .tb-meses thead th:last-child { display: none; }
   .tb-ranking td:nth-child(2), .tb-ranking th:nth-child(2) { display: none; }
   .tb-lista { max-height: 12rem; }
-  .tb-cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tb-tabla th, .tb-tabla td { white-space: normal; padding: .35rem .3rem; }
   .tb-barra { min-width: 0; }
   .tb-barra i { display: none; }

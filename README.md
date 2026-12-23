@@ -18,7 +18,7 @@ Autor: Carlos Correa Iñiguez
 2. Limpia 15 años de datos y los contrasta con las tablas oficiales, por código y mes.
 3. Calcula índices de valor unitario y de cantidad (Fisher) y reparte la variación en dólares (LMDI), según el manual de índices de precios de exportación del FMI.
 4. Repite el cálculo con diez variantes y lo compara con series del Banco Mundial y del Banco Central.
-5. Compone un informe web con un tablero interactivo: exportaciones reales por producto, a precios de un mismo año, comparadas con el Banco Central y el Banco Mundial. Si los datos dejan de sostener una afirmación del texto, el proceso se detiene.
+5. Compone un informe web con un tablero interactivo: exportaciones reales por producto, a precios de un mismo año, comparadas con el Banco Central y el Banco Mundial, y el cobre mes a mes con su precio internacional. Si los datos dejan de sostener una afirmación del texto, el proceso se detiene.
 
 ## Cómo ejecutarlo
 

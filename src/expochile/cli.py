@@ -10,6 +10,7 @@ from expochile import (
     base,
     celdas,
     cobertura,
+    cobre,
     conciliacion,
     configuracion,
     descarga,
@@ -203,6 +204,9 @@ def calcular_indices() -> None:
     *eslabones, directa = indices.calcular_todos(trabajos)
     anual = indices.anual(eslabones, parametros)
     mensual = indices.mensual(eslabones)
+    rutas = [SALIDAS / f"{a}.parquet" for a in anios]
+    with base.conectar(parametros, rutas, REFERENCIAS, base.UN_HILO) as con:
+        cobre_mensual = cobre.comparar(con, precios, parametros["precio_cobre"])
     trimestral = {(serie, anio, t): valor for serie, anio, t, valor in central}
     tablas = {
         "anual": (indices.COLUMNAS_ANUAL, anual),
@@ -211,6 +215,7 @@ def calcular_indices() -> None:
         "productos": (indices.COLUMNAS_PRODUCTOS, indices.productos(eslabones)),
         "robustez": (indices.COLUMNAS_ROBUSTEZ, indices.robustez(anual, parametros)),
         "tablero_sumas": (indices.COLUMNAS_TABLERO, indices.tablero(eslabones)),
+        "cobre_mensual": (cobre.COLUMNAS, cobre_mensual),
         "comparables": (
             externas.COLUMNAS_COMPARABLES,
             externas.comparables(config, parametros["periodo"], CRUDOS, MANIFIESTO_EXTERNAS),
