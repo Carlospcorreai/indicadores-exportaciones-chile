@@ -418,7 +418,21 @@ def principal() -> int:
             for nombre, incluidos in SUBINDICES.items():
                 partes = [sumas[g] for g in sorted(incluidos) if g in sumas]
                 resultado[variante, nombre, actual] = [math.fsum(c) for c in zip(*partes, strict=True)]
-    return comparar(resultado, {a: t for a, (_, t) in resumen.items()})
+    totales = {a: t for a, (_, t) in resumen.items()}
+    return comparar(resultado, totales, exportado(totales, grupos))
+
+
+def exportado(totales, grupos) -> dict[tuple[str, int], float]:
+    """Valor FOB de cada grupo y año, con todos los registros. Los servicios son no cobre."""
+    montos = defaultdict(list)
+    for anio, partes in totales.items():
+        vigente = grupos[version(anio)]
+        for (_, codigo, servicio, _), fob in partes.items():
+            propio = "no cobre" if servicio else vigente.get(codigo, "no cobre")
+            for nombre, incluidos in SUBINDICES.items():
+                if propio in incluidos:
+                    montos[nombre, anio].append(fob)
+    return {clave: math.fsum(lista) for clave, lista in montos.items()}
 
 
 # --- Comparación con lo publicado
@@ -429,7 +443,7 @@ def leer(nombre: str) -> list[dict[str, str]]:
         return list(csv.DictReader(archivo))
 
 
-def comparar(resultado, totales) -> int:
+def comparar(resultado, totales, fob) -> int:
     peores = defaultdict(lambda: (0.0, ""))
 
     def anotar(que: str, propio: float, publicado: float, donde: str, escala: float) -> None:
@@ -437,10 +451,19 @@ def comparar(resultado, totales) -> int:
         if distancia >= peores[que][0]:
             peores[que] = (distancia, f"{donde}: réplica {propio:.6g}, publicado {publicado:.6g}")
 
-    for f in leer("exportaciones"):
-        if f["grupo"] == "Total":
-            propio = math.fsum(totales[int(f["anio"])].values())
-            anotar("Exportaciones", propio, float(f["fob_usd"]), f["anio"], float(f["fob_usd"]))
+    # Valor FOB dividido por el índice encadenado, con 2012 como base.
+    for f in leer("valor_deflactado"):
+        clave = (f["nombre"], int(f["anio"]))
+        if clave in fob:
+            anios = range(ANIOS[0] + 1, clave[1] + 1)
+            sumas = [resultado[f["variante"], f["nombre"], a] for a in anios]
+            indice = math.prod(math.sqrt(v0_r / v0 * v1 / v1_r) for v0, v1, v0_r, v1_r, *_ in sumas)
+            for que, propio, columna in (
+                ("Valor FOB", fob[clave], "fob_usd"),
+                (f"Valor deflactado, {f['variante']}", fob[clave] / indice, "fob_deflactado_usd"),
+            ):
+                publicado = float(f[columna])
+                anotar(que, propio, publicado, str(clave), publicado)
     atipicos = defaultdict(float)
     for f in leer("registros_atipicos"):
         if f["resultado"] in ("valor unitario", "ajuste de valor", "neto mayor que el bruto"):

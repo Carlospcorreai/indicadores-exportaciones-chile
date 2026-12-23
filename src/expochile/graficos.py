@@ -1,5 +1,6 @@
 """Gráficos del informe, en SVG y en dos anchos: computador y teléfono."""
 
+import math
 import re
 from collections.abc import Callable
 from pathlib import Path
@@ -23,6 +24,9 @@ COLOR = {
     "valor_unitario": "#257de0",
     "cantidad": "#f2a600",
     "resto": "#a3a3a3",
+    # Los mismos del tablero.
+    "fob": "#6b6b6b",
+    "deflactado": "#b87700",
 }
 TINTA, TINTA_SUAVE, GRILLA = "#191919", "#666666", "#e4e4e4"
 FUENTE = "system-ui, -apple-system, 'Segoe UI', Arial, sans-serif"
@@ -86,16 +90,31 @@ def _anios(eje: Axes, ultimo: int, paso: int = 4) -> None:
 
 
 def exportaciones(datos: Datos, ancho: bool) -> Figure:
-    figura, eje = plt.subplots(figsize=(7.6, 3.6) if ancho else (4, 3.4))
-    for grupo in ("Cobre", "No cobre"):
-        puntos = [(f["anio"], f["fob_usd"] / 1e9) for f in datos["exportaciones"]
-                  if f["grupo"] == grupo]  # fmt: skip
-        _linea(eje, puntos, COLOR[grupo], parcial=True)
-        x, y = puntos[-1]
-        _rotulo(eje, x, y, f"{grupo}\n{miles(y)}")
-    eje.set_ylim(0)
-    eje.set_xlim(2011.4, 2026 + (1.9 if ancho else 3.4))
-    _anios(eje, 2026, 2 if ancho else 7)
+    """Dólares FOB y valor deflactado. El último año va suelto porque tiene menos meses."""
+    figura, ejes = _paneles(ancho, 3.6)
+    fob = ("FOB", "principal", "fob_usd", "fob", "-")
+    deflactado = ("Deflactado", "principal", "fob_deflactado_usd", "deflactado", "-")
+    todos = ("Deflactado,\ncon atípicos", "con todos los registros", "fob_deflactado_usd",
+             "deflactado", (0, (2, 1.5)))  # fmt: skip
+    paneles = [("Cobre", "Total cobre", [fob, deflactado]),
+               ("No cobre", "No cobre", [todos, fob, deflactado])]  # fmt: skip
+    for eje, (titulo, grupo, series) in zip(ejes, paneles, strict=True):
+        for nombre, variante, campo, color, trazo in series:
+            puntos = [(f["anio"], f[campo] / 1e9) for f in datos["valor_deflactado"]
+                      if (f["nivel"], f["nombre"], f["variante"]) == ("grupo", grupo, variante)]
+            *completos, (anio, valor) = puntos
+            x, y = zip(*completos, strict=True)
+            grosor = 2 if trazo == "-" else 1.4
+            eje.plot(x, y, color=COLOR[color], ls=trazo, lw=grosor)
+            eje.plot([anio], [valor], "o", ms=6, mfc="white", mec=COLOR[color], mew=grosor)
+            _rotulo(eje, anio, valor, nombre)
+        eje.set_title(titulo)
+        eje.set_xlim(2011.4, 2026 + 5.6)
+        _anios(eje, 2026, 7)
+        eje.yaxis.set_major_locator(MultipleLocator(20))
+        eje.tick_params(labelleft=True)
+    # Al final: los dos paneles comparten el eje y deben caber todos los puntos.
+    ejes[0].set_ylim(0, 20 * math.ceil(max(eje.dataLim.ymax for eje in ejes) / 20))
     return figura
 
 

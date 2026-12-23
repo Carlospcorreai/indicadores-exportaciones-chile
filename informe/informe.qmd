@@ -16,14 +16,16 @@ format:
 ::: respuesta
 Entre 2012 y 2025, las exportaciones de cobre crecieron sobre todo por precio y las demás, por cantidad.
 
-En cobre, el valor unitario explica {{< var cobre_vu_pct >}} del aumento. En no cobre, la cantidad explica {{< var nocobre_q_pct >}}. En el total, ambos pesan parecido, pero el orden depende del año de inicio.
+En dólares FOB, el cobre creció {{< var cobre_cambio_fob >}} y las demás exportaciones, {{< var nocobre_cambio_fob >}}. Deflactado por su valor unitario, el cobre creció {{< var cobre_cambio_deflactado >}} y las demás, entre {{< var nocobre_deflactado_min >}} y {{< var nocobre_deflactado_max >}} según el cálculo.
+
+Al repartir los dólares, el valor unitario explica {{< var cobre_vu_pct >}} del aumento del cobre, y la cantidad, {{< var nocobre_q_pct >}} del aumento de las demás. En el total, ambos pesan parecido, pero el orden depende del año de inicio.
 :::
 
 "Precio" se aproxima aquí con el valor unitario: dólares por kilo u otra unidad, para el mismo producto, país de destino y mes. El valor unitario también cambia con la calidad, la ley del mineral y la mezcla de productos. Los montos están en dólares corrientes, así que el efecto del valor unitario incluye la inflación internacional. El cálculo describe el aumento y no identifica sus causas.
 
-## Tablero de exportaciones reales
+## Tablero: dólares FOB y valor deflactado {#tablero-exportaciones}
 
-El valor real es el valor nominal dividido por el índice de valor unitario (IVU) de los productos elegidos. Muestra cuánto cambió la cantidad exportada, medida en dólares de un mismo año.
+Cada producto o grupo aparece en dólares FOB y deflactado por su índice de valor unitario (IVU). El valor deflactado muestra cuánto cambió el volumen exportado, a precios de un mismo año.
 
 :::: {.column-page}
 ```{=html}
@@ -31,21 +33,58 @@ El valor real es el valor nominal dividido por el índice de valor unitario (IVU
 ```
 ::::
 
-## Exportaciones
+## Dólares FOB y valor deflactado, 2012–2025
 
-El total pasó de US$ {{< var total_fob_2012 >}} millones en 2012 a US$ {{< var total_fob_2025 >}} millones en 2025. Entre enero y {{< var ultimo_mes >}} de 2026 suma US$ {{< var total_fob_2026 >}} millones, {{< var total_alza_parcial >}} más que en los mismos meses de 2025.
+El valor deflactado divide los dólares FOB de cada año por el índice de valor unitario del grupo. Con 2012 como base, estima cuánto valdría lo exportado cada año con los valores unitarios de 2012.
+
+El total pasó de US$ {{< var total_fob_2012 >}} millones en 2012 a US$ {{< var total_fob_2025 >}} millones en 2025, {{< var total_cambio_fob >}} más. Deflactado, llega a US$ {{< var total_deflactado >}} millones, {{< var total_cambio_deflactado >}} más.
+
+::: ancho-tabla
+{{< include _cuadros/deflactado.md >}}
+:::
+
+El rango reúne cinco cálculos: tres fórmulas encadenadas, la comparación directa entre 2012 y 2025 y el índice sin celdas atípicas.
+
+- **Cobre.** La mayor parte del aumento en dólares desaparece al deflactar. El valor deflactado se mantuvo entre US$ {{< var cobre_deflactado_piso >}} y {{< var cobre_deflactado_techo >}} mil millones en todo el período.
+- **No cobre.** El aumento se mantiene al deflactar, porque el índice de valor unitario cambió poco. Su tamaño es menos preciso: el cálculo principal da {{< var nocobre_cambio_deflactado >}} y los otros cuatro, entre {{< var nocobre_otros_min >}} y {{< var nocobre_otros_max >}}. Con todos los registros el cambio sería {{< var nocobre_deflactado_todos >}}, por las cantidades imposibles que excluye la [regla de registros atípicos](#registros-atípicos).
 
 ::: figura
-[Exportaciones de cobre y no cobre]{.fig-titulo}
+[Exportaciones en dólares FOB y deflactadas por su valor unitario]{.fig-titulo}
 
-[Miles de millones de US$ corrientes, FOB. El último punto cubre enero a {{< var ultimo_mes >}} de 2026]{.fig-unidad}
+[Miles de millones de US$. El valor deflactado usa valores unitarios de 2012. El punto suelto cubre enero a {{< var ultimo_mes >}} de 2026]{.fig-unidad}
 
-[![Dos líneas, 2012 a 2026. Cobre baja hasta 2016 y sube desde 2020. No cobre se mantiene estable hasta 2021 y da un salto en 2022.](graficos/exportaciones.svg)]{.ancha}[![Dos líneas, 2012 a 2026. Cobre baja hasta 2016 y sube desde 2020. No cobre se mantiene estable hasta 2021 y da un salto en 2022.](graficos/exportaciones_angosto.svg)]{.angosta}
+[![Dos paneles con líneas de 2012 a 2026. En cobre, los dólares FOB bajan hasta 2016 y saltan en 2021, mientras el valor deflactado casi no cambia. En no cobre, ambas medidas suben y terminan 2025 casi iguales. Con los registros atípicos, el valor deflactado de no cobre se dispara en 2020 y se desploma en 2021.](graficos/exportaciones.svg)]{.ancha}[![Dos paneles con líneas de 2012 a 2026. En cobre, los dólares FOB bajan hasta 2016 y saltan en 2021, mientras el valor deflactado casi no cambia. En no cobre, ambas medidas suben y terminan 2025 casi iguales. Con los registros atípicos, el valor deflactado de no cobre se dispara en 2020 y se desploma en 2021.](graficos/exportaciones_angosto.svg)]{.angosta}
 
 [Fuente: elaboración propia con datos del Servicio Nacional de Aduanas]{.fig-fuente}
 :::
 
+El valor deflactado mide volumen. Para medir poder de compra haría falta un índice de precios externo. El índice de cada grupo se aplica a todo su valor, incluidos los servicios y los productos sin par comparable. Como cada grupo usa su propio índice, el cobre y lo demás no suman el total deflactado.
+
+<details>
+<summary>Principales productos en dólares FOB y deflactados, en millones de US$</summary>
+
+::: ancho-tabla
+{{< include _cuadros/deflactado_productos.md >}}
+:::
+
+Productos con índice propio y más de US$ {{< var valor_principal >}} millones en 2025. El índice de 2012 es 100. Un año lleva aviso si las celdas comparables cubren menos de 80% del valor o si las dos fórmulas que promedia el índice se alejan más de 5%; el máximo es {{< var avisos_posibles >}}.
+
+El valor deflactado del oro no es confiable. Se registra en kilos sin informar su pureza, y su índice baja aunque el precio internacional del oro subió {{< var oro_precio >}}.
+
+</details>
+
+<details>
+<summary>Dólares FOB y valor deflactado por año, en millones de US$</summary>
+
+::: ancho-tabla
+{{< include _cuadros/deflactado_anual.md >}}
+:::
+
+</details>
+
 ## Descomposición del crecimiento, 2012–2025
+
+El aumento en dólares FOB se reparte entre valor unitario, cantidad y una parte que no se puede separar.
 
 ::: ancho-tabla
 {{< include _cuadros/respuesta.md >}}
@@ -55,7 +94,7 @@ El total pasó de US$ {{< var total_fob_2012 >}} millones en 2012 a US$ {{< var 
 - **No cobre.** La cantidad domina en todas las variantes: entre US$ {{< var nocobre_q_min >}} y {{< var nocobre_q_max >}} millones. El aporte del valor unitario es menor y su signo es incierto: de {{< var nocobre_vu_min >}} a {{< var nocobre_vu_max >}}.
 - **Total.** Los dos efectos son positivos en todas las variantes, pero cuál es mayor cambia en {{< var total_variantes_opuestas >}} de ellas. Los datos no permiten afirmar que uno domine.
 
-Las cuatro últimas filas del cuadro reúnen lo que no se puede separar en precio y cantidad: productos exportados en uno solo de los dos años o sin par en el mismo país y mes, registros atípicos, servicios, maquinaria y bienes únicos.
+Las cuatro últimas filas del cuadro reúnen lo que no se puede separar en precio y cantidad: productos exportados en uno solo de los dos años o sin par en el mismo país y mes, registros atípicos, servicios, maquinaria y bienes únicos. El valor deflactado les aplica el mismo índice que al resto del grupo, así que sus porcentajes no son comparables con los de este cuadro.
 
 ::: figura
 [Variación anual de las exportaciones y sus componentes]{.fig-titulo}
@@ -93,7 +132,7 @@ La comparación también muestra el efecto de excluir los registros atípicos. C
 
 Con el precio ya definido, la diferencia de los concentrados se mueve sobre todo con el precio del tercer mes después del embarque (correlación de {{< var correlacion_concentrados >}}); la del refinado, con el del mes siguiente ({{< var correlacion_refinado >}}). Es coherente con los contratos de concentrados, que [según Cochilco](https://www.cochilco.cl/web/download/302/2021/8110/exportacion-de-concentrados-de-cobre-caracterizacion-de-condiciones-comerciales.pdf) pueden usar el precio de un período posterior. En abril de 2020 los concentrados quedaron {{< var concentrados_2020_04 >}} sobre el precio, que después subió {{< var concentrados_2020_04_despues >}}. En abril de 2022 quedaron {{< var concentrados_2022_04 >}} bajo el precio, que después bajó {{< var concentrados_2022_04_despues >}}. El mes con mayor diferencia, enero de 2015 ({{< var concentrados_2015_01 >}} sobre el precio), no tiene causa identificada.
 
-La pestaña «Precio del cobre» del [tablero](#tablero-de-exportaciones-reales) muestra todos los meses.
+La pestaña «Precio del cobre» del [tablero](#tablero-exportaciones) muestra todos los meses.
 
 ## No cobre: cerezas, litio y salmones
 
@@ -158,17 +197,25 @@ El nivel del índice todavía depende de la fórmula y del camino entre ambos a�
 
 ## Enero a noviembre de 2026, cifras provisorias
 
+Las exportaciones suman US$ {{< var total_fob_2026 >}} millones, {{< var total_alza_parcial >}} más que en los mismos meses de 2025. Deflactadas suben {{< var total_deflactado_parcial >}}: las de cobre bajan {{< var cobre_deflactado_parcial >}} y las demás suben {{< var nocobre_deflactado_parcial >}}.
+
+::: ancho-tabla
+{{< include _cuadros/deflactado_parcial.md >}}
+:::
+
+La descomposición muestra lo mismo en dólares: el valor unitario explica {{< var total_vu_pct_parcial >}} del aumento.
+
 ::: ancho-tabla
 {{< include _cuadros/parcial.md >}}
 :::
 
-El valor unitario explica {{< var total_vu_pct_parcial >}} del aumento respecto de los mismos meses de 2025. En cobre, el valor unitario sube {{< var cobre_ivu_parcial >}} y la cantidad comparable baja {{< var cobre_cantidad_parcial >}}.
+En cobre, el valor unitario sube {{< var cobre_ivu_parcial >}} y la cantidad comparable baja {{< var cobre_cantidad_parcial >}}. El valor deflactado baja menos porque incluye las exportaciones sin celda comparable.
 
 Estas cifras pueden cambiar. Gran parte del cobre se vende con un precio que se define después del embarque, y {{< var provisorio_final >}} del valor del cobre exportado desde julio de 2026 todavía no trae ese ajuste.
 
 ## Confianza en los resultados
 
-**Variantes.** El cálculo se repitió con {{< var variantes >}} variantes, que cambian un criterio a la vez. Las reglas para leer los resultados se fijaron antes de calcularlos. La regla de registros atípicos se agregó con la serie ya publicada, y sus límites se fijaron sin conocer su efecto. El precio internacional en los concentrados se agregó después de ver los resultados.
+**Variantes.** El cálculo se repitió con {{< var variantes >}} variantes, que cambian un criterio a la vez. Las reglas para leer los resultados se fijaron antes de calcularlos. La regla de registros atípicos se agregó con la serie ya publicada, y sus límites se fijaron sin conocer su efecto. El precio internacional en los concentrados y el valor deflactado se agregaron después de ver los resultados.
 
 <details>
 <summary>Efectos 2012–2025 en cada variante, en millones de US$</summary>
@@ -198,7 +245,7 @@ Estas cifras pueden cambiar. Gran parte del cobre se vende con un precio que se 
 
 El total se acerca al índice del Banco Central cuando se excluyen los registros atípicos. En concentrados la distancia es mayor: entre 2013 y 2025 este índice sube {{< var concentrados_sube >}} y el del Banco Central, {{< var concentrados_sube_bc >}}. Con el índice del Banco Central, el precio pesaría todavía más en el aumento del cobre, y la cantidad, menos.
 
-Buena parte de la distancia se forma entre 2013 y 2016, cuando este índice baja {{< var concentrados_baja >}} y el del Banco Central, {{< var concentrados_baja_bc >}}. Una parte menor viene del peso: el neto equivalía a {{< var neto_bruto_2013 >}} del bruto en 2013 y a {{< var neto_bruto_2016 >}} en 2016, lo que apunta a un cambio en la forma de registrarlo. Por tonelada neta, el valor baja {{< var concentrados_baja_neto >}}; por tonelada bruta, {{< var concentrados_baja_bruto >}}. El precio internacional baja {{< var precio_baja_2016 >}} en el mismo período. El resto de la distancia con el Banco Central no tiene causa establecida. El [tablero](#tablero-de-exportaciones-reales) compara más productos.
+Buena parte de la distancia se forma entre 2013 y 2016, cuando este índice baja {{< var concentrados_baja >}} y el del Banco Central, {{< var concentrados_baja_bc >}}. Una parte menor viene del peso: el neto equivalía a {{< var neto_bruto_2013 >}} del bruto en 2013 y a {{< var neto_bruto_2016 >}} en 2016, lo que apunta a un cambio en la forma de registrarlo. Por tonelada neta, el valor baja {{< var concentrados_baja_neto >}}; por tonelada bruta, {{< var concentrados_baja_bruto >}}. El precio internacional baja {{< var precio_baja_2016 >}} en el mismo período. El resto de la distancia con el Banco Central no tiene causa establecida. El [tablero](#tablero-exportaciones) compara más productos.
 
 **Límites**
 
@@ -216,7 +263,7 @@ Buena parte de la distancia se forma entre 2013 y 2016, cuando este índice baja
 4. Los índices usan la fórmula de Fisher, ponderada por valor FOB y encadenada por año, según el manual de índices de precios de exportación del FMI.
 5. Los cambios del arancel de 2017, 2020 y 2022 se tratan con familias de códigos vinculados.
 6. Las celdas comparables cubren al menos {{< var cobertura_min >}} del valor de los bienes no cobre en cada par de años.
-7. El tablero divide el valor nominal de los productos elegidos por su índice de Fisher. Lo recalcula para cada selección, y aplica el mismo índice a la parte sin celda comparable.
+7. El valor deflactado divide los dólares FOB de un grupo o producto por su índice de Fisher encadenado, y aplica el mismo índice a la parte sin celda comparable. El tablero recalcula el índice para cada selección de productos.
 8. En el cobre, cada mes se contrasta con el precio internacional. La causa de las diferencias se busca con reglas fijas y no cambia los índices.
 
 El detalle está en la [metodología](https://github.com/Carlospcorreai/indicadores-exportaciones-chile/blob/main/METODOLOGIA_IVU.md), en los [resultados completos](https://github.com/Carlospcorreai/indicadores-exportaciones-chile/blob/main/docs/indices_2012_2026.md) y en la [auditoría del proceso](https://github.com/Carlospcorreai/indicadores-exportaciones-chile/blob/main/docs/auditoria.md).
@@ -226,7 +273,7 @@ El detalle está en la [metodología](https://github.com/Carlospcorreai/indicado
 - **Servicio Nacional de Aduanas de Chile:** operaciones de salida 2012–2026, descargadas hasta el {{< var corte >}}. Aduanas puede reemplazar sus archivos; el proyecto registra la huella digital (SHA-256) de cada uno.
 - **Banco Mundial:** [Commodity Price Data (The Pink Sheet)](https://www.worldbank.org/en/research/commodity-markets), con licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - **Cochilco:** [Exportación de concentrados de cobre: caracterización de condiciones comerciales](https://www.cochilco.cl/web/download/302/2021/8110/exportacion-de-concentrados-de-cobre-caracterizacion-de-condiciones-comerciales.pdf), 2021.
-- **Banco Central de Chile:** [Base de Datos Estadísticos](https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_BDP/MN_BDP42/BP6M_IND_EXPORT_CR2018_B), [Boletín Estadístico del 7 de enero de 2026](https://si3.bcentral.cl/estadisticas/Principal1/enlaces/Informes/BOLETIN/pdf/BE20260107.pdf) y [Anuario de Balanza de Pagos 2025](https://si3.bcentral.cl/estadisticas/Principal1/Informes/AnuarioBDP/pdf/Anuario_BDP_2025.pdf), tabla 4. La información de origen es propiedad del Banco Central. Las variaciones, los valores reales y las comparaciones calculadas con ella son responsabilidad exclusiva de este informe.
+- **Banco Central de Chile:** [Base de Datos Estadísticos](https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_BDP/MN_BDP42/BP6M_IND_EXPORT_CR2018_B), [Boletín Estadístico del 7 de enero de 2026](https://si3.bcentral.cl/estadisticas/Principal1/enlaces/Informes/BOLETIN/pdf/BE20260107.pdf) y [Anuario de Balanza de Pagos 2025](https://si3.bcentral.cl/estadisticas/Principal1/Informes/AnuarioBDP/pdf/Anuario_BDP_2025.pdf), tabla 4. La información de origen es propiedad del Banco Central. Las variaciones, los valores deflactados y las comparaciones calculadas con ella son responsabilidad exclusiva de este informe.
 
 Las [tablas agregadas](https://github.com/Carlospcorreai/indicadores-exportaciones-chile/tree/main/informe/datos) que sostienen las cifras propias y el [código](https://github.com/Carlospcorreai/indicadores-exportaciones-chile) están en GitHub.
 

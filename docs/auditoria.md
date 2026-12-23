@@ -21,7 +21,7 @@ La hizo Claude (Anthropic) por encargo de Carlos Correa Iñiguez. Es el mismo as
 | 3 | Entre 2013 y 2025 el valor unitario de los concentrados sube 26% y el índice del Banco Central, 65% | Alta | Declarado. Se agregó una variante con el precio internacional. La causa sigue abierta |
 | 4 | Con la fórmula de Bennet, el efecto valor unitario de no cobre cambia de signo | Media | Declarado. Se publican tres fórmulas de índice y dos de descomposición |
 | 5 | La comparación directa entre 2012 y 2025 se publicaba solo como índice. En dólares, el valor unitario explica 65% del aumento del cobre, frente a 87% encadenado | Media | Corregido. Es una variante más |
-| 6 | Los montos en dólares corrientes incluyen la inflación internacional en el efecto valor unitario | Media | Declarado. Falta deflactar (sección 5) |
+| 6 | Los montos en dólares corrientes incluyen la inflación internacional en el efecto valor unitario | Media | En parte. Los resultados se muestran también deflactados por el índice de valor unitario, que mide volumen. La inflación sigue en el efecto valor unitario (sección 5) |
 | 7 | Un contraste con el Banco Central trataba como meses los trimestres de no cobre de 2014 | Media | Corregido. La distancia media pasa de 3,5 a 3,3 puntos y la correlación sigue en 0,95 |
 | 8 | Algunos códigos cambian de medida entre años sin cambiar de unidad, como la madera 44079920 en 2016 | Media | Corregido. Regla de la sección 7.2 de la metodología |
 | 9 | La metodología omitía siete detalles necesarios para repetir el cálculo | Media | Corregido. Ver sección 3 |
@@ -30,12 +30,13 @@ La hizo Claude (Anthropic) por encargo de Carlos Correa Iñiguez. Es el mismo as
 | 12 | 48 registros de cátodos hacia China, de 2019 a 2021, valen entre 24% y 42% de lo habitual (US$ 186 MM). Pueden ser otro producto mal clasificado | Baja | Excluidos por la regla. Sin confirmar con Aduanas |
 | 13 | Los cuadros del documento de resultados se copiaban a mano | Baja | Corregido. Una prueba exige que correspondan a las tablas publicadas |
 | 14 | Los filtros del índice del Banco Central se citan desde el resumen de su Estudio N.° 59, porque el documento completo no se pudo leer | Baja | En parte. Otra fuente del Banco confirma la fórmula (Moya, 2009). Faltan los filtros |
+| 15 | Deflactadas con el índice principal, las exportaciones de no cobre crecen 46% entre 2012 y 2025. Con los otros cuatro cálculos crecen entre 32% y 36% | Media | Declarado. El informe muestra el rango junto al cálculo principal. Su fórmula se fijó antes de calcular el índice; la regla de registros atípicos, después de publicar la serie y sin conocer su efecto (sección 4) |
 
 ## 3. Verificaciones
 
 | Qué se revisó | Resultado |
 |---|---|
-| Réplica independiente (`make replica`) | Lee los archivos originales y usa solo la biblioteca estándar de Python. Los 280 efectos difieren menos de un centavo de dólar y los 280 índices, solo en el redondeo del sexto decimal |
+| Réplica independiente (`make replica`) | Lee los archivos originales y usa solo la biblioteca estándar de Python. Los 280 efectos difieren menos de un centavo de dólar y los 280 índices, solo en el redondeo del sexto decimal. El valor deflactado de los grupos difiere menos de una parte en cien millones, por ese mismo redondeo |
 | Clon limpio | Desde los archivos ya descargados, todas las tablas y el informe salen idénticos, byte a byte. La descarga no se repitió |
 | Cálculo anterior a la regla | La variante "con todos los registros" reproduce lo publicado antes, con una diferencia relativa máxima de 5 en un billón |
 | Totales oficiales | 2024 y 2025 coinciden por código y mes. Las diferencias de los demás años están en `docs/serie_2012_2026.md`, sección 3 |
@@ -68,7 +69,8 @@ Los criterios del cálculo principal quedaron en un commit anterior al de sus re
 | 23 de diciembre, 01:26 | Reglas de lectura, variantes y familias arancelarias | Índice del piloto 2023–2024 | `06d76ad` |
 | 23 de diciembre, 14:21 | Regla de registros atípicos, cambio de medida, nuevas variantes, trimestres hasta 2016–2017 | Índices publicados sin la regla. No se conocía su efecto | `2806dde` |
 | 23 de diciembre, 14:39 | Törnqvist, Montgomery–Vartia y precio internacional en los concentrados | Todos los resultados | `3ea5088` |
-| 23 de diciembre | Cuadro por año de inicio | Todos los resultados | Commit de esta auditoría |
+| 23 de diciembre | Cuadro por año de inicio | Todos los resultados | `c6d3cc2` |
+| 23 de diciembre | Valor deflactado por el índice de valor unitario | Todos los resultados | El que agrega `valor_deflactado.csv` |
 
 Las decisiones tomadas con resultados a la vista no cambian el cálculo principal. La regla de registros atípicos sí lo cambia, y por eso el informe muestra siempre el resultado anterior.
 
@@ -78,7 +80,7 @@ Las decisiones tomadas con resultados a la vista no cambian el cálculo principa
 2. **Revista, idioma y clasificación JEL.** Posibles códigos: F14 (comercio), C43 (números índice) y Q31 (recursos no renovables).
 3. **Datos de Aduanas.** Su sitio reserva los derechos, así que el repositorio no los incluye. Conviene pedir autorización o una aclaración formal, porque muchas revistas exigen depositar los datos o explicar cómo obtenerlos. `docs/replicacion.md` trae una declaración de disponibilidad.
 4. **Depósito permanente y licencia.** Un DOI para el código y las tablas agregadas, por ejemplo en Zenodo, que también acepta archivos con [embargo](https://about.zenodo.org/policies/) hasta la fecha que fije el autor. Los textos, las figuras y las tablas tienen los derechos reservados; la revista puede pedir una licencia abierta o una cesión de derechos.
-5. **Deflactor.** Elegir un índice de inflación internacional y agregar los resultados en dólares constantes. Es la observación más probable de un revisor.
+5. **Deflactor.** El autor eligió mostrar los resultados en dólares FOB y deflactados por el índice de valor unitario. Un revisor puede pedir además dólares de poder de compra constante, que requieren un índice de precios externo.
 6. **Documentos del Banco Central.** Leer completo el [Estudio N.° 59](https://www.bcentral.cl/contenido/-/details/estudio-economico-estadistico-n-59) y confirmar los filtros. Leer también su nota sobre las [diferencias con las cifras de Aduanas](https://www.bcentral.cl/w/publicaciones/estadistica/bdp-fuentes-y-metodos-2026/1-medicion-del-comercio-exterior-de-bienes-diferencias-entre-cifras-del-bcch-y-aduanas) y su recuadro de noviembre de 2026 sobre la [valorización del cobre](https://www.bcentral.cl/documents/33528/2546144/BDP_20261811__Recuadro_Valorizaci%C3%B3n_cobre_fruta.pdf/9a65e52c-ec4b-42a3-e07d-d970de2d2347?t=1795026941335). El sitio no permitió leerlos de forma automática.
 7. **Concentrados.** Si esos documentos no explican la diferencia con el índice del Banco Central, consultar al Banco o a Cochilco.
 8. **Revisión externa.** Una persona ajena al proyecto debería repetir el cálculo y revisar los supuestos.

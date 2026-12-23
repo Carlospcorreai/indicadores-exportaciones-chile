@@ -244,6 +244,7 @@ No bloquean el avance:
 - **Publicación:** repositorio público, código con licencia MIT y Carlos Correa Iñiguez como autor. Aprobada y realizada el 23 de diciembre de 2026.
 - **Derechos de autor:** pedidos el 23 de diciembre de 2026, por si la metodología se publica más adelante. Los textos, las figuras y las tablas tienen los derechos reservados; el código sigue con licencia MIT (`README.md`, "Licencia y derechos de autor").
 - **Tablero:** pedido el 23 de diciembre de 2026. Muestra el valor nominal deflactado por el IVU, con filtro por producto y comparación con el Banco Central y el Banco Mundial.
+- **Valor deflactado:** pedido el 23 de diciembre de 2026. Los resultados se muestran en dólares FOB y deflactados por el índice de valor unitario, sin un índice de precios externo (`METODOLOGIA_IVU.md`, sección 13).
 - **Precio internacional del cobre:** pedido el 23 de diciembre de 2026. El tablero compara el valor unitario mensual con el precio del Banco Mundial y explica los meses con mayor diferencia. El registro anómalo de septiembre de 2013 se mantuvo hasta la regla de registros atípicos, que lo excluye.
 - **Registros atípicos y auditoría:** pedidos el 23 de diciembre de 2026, con la serie ya publicada. La regla se fijó y se guardó en el historial antes de calcular su efecto (`METODOLOGIA_IVU.md`, sección 7.4). La auditoría está en `docs/auditoria.md`.
 - **Criterios del IVU:** fijados antes de calcular el índice (`METODOLOGIA_IVU.md`, sección 11).

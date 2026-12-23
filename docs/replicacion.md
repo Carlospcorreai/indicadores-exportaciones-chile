@@ -63,14 +63,14 @@ Todos usan las tablas de `informe/datos/`. Los cuadros los escribe `src/expochil
 | Elemento del informe | Tabla de origen | Paso que la calcula |
 |---|---|---|
 | Tablero | `tablero_fob.csv`, `tablero_sumas.csv`, `comparables.csv`, `cobre_mensual.csv` | `serie`, `indices`, `externas` |
-| Figura: exportaciones de cobre y no cobre | `exportaciones.csv` | `serie` |
+| Figura y cuadros: dólares FOB y valor deflactado | `valor_deflactado.csv`. El rango usa además `indices.csv` y `directa.csv` | `informe`, con tablas de `serie` e `indices` |
 | Cuadro: descomposición 2012–2025 | `descomposicion.csv` | `indices` |
 | Figura: variación anual y sus componentes | `descomposicion.csv` | `indices` |
 | Figura: índices del cobre | `indices.csv` | `indices` |
 | Figura: productos no cobre con mayor efecto | `categorias.csv` | `indices` |
 | Figura y cuadros: índices de no cobre, valor unitario y cantidad por año | `indices.csv` | `indices` |
 | Cuadro: controles con y sin registros atípicos | `indices.csv`, `directa.csv`, `contrastes.csv`, `cobre_mensual.csv` | `indices` |
-| Cuadro: enero a noviembre de 2026 | `descomposicion.csv` | `indices` |
+| Cuadros: enero a noviembre de 2026 | `valor_deflactado.csv`, `descomposicion.csv` | `informe`, `indices` |
 | Cuadro: variantes | `variantes.csv` | `indices` |
 | Cuadro: año de inicio | `descomposicion.csv` | `indices` |
 | Cuadro: contraste externo | `contrastes.csv` | `indices` |
@@ -82,5 +82,5 @@ Las columnas de cada tabla están en [`diccionario_datos.md`](diccionario_datos.
 ## 5. Verificación
 
 - `make test` comprueba el código con datos sintéticos, los ejemplos del manual del FMI y las tablas publicadas. También corre en GitHub con cada cambio.
-- `make replica` recalcula la respuesta principal con un programa que no comparte código con el proyecto.
+- `make replica` recalcula la respuesta principal y el valor deflactado de cada grupo con un programa que no comparte código con el proyecto.
 - [`auditoria.md`](auditoria.md) reúne los hallazgos y lo que falta.

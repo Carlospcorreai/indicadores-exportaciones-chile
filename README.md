@@ -8,6 +8,15 @@ Autor: Carlos Correa Iñiguez
 
 **Respuesta para 2012–2025:** el cobre creció sobre todo por valor unitario, la aproximación al precio que permiten estos datos (87% del aumento). Las demás exportaciones crecieron sobre todo por cantidad (70%). En el total, ambos efectos pesan parecido, pero el orden depende del año de inicio: desde cualquier año entre 2013 y 2021 pesa más el valor unitario.
 
+| Cambio 2012–2025 | Cobre | No cobre | Total |
+|---|---|---|---|
+| En dólares FOB | 30% | 45% | 37% |
+| Deflactado por el índice de valor unitario | 6% | 46% | 24% |
+| Deflactado, rango según el cálculo | 6% a 7% | 32% a 46% | 17% a 24% |
+| Deflactado, con todos los registros | 6% | −1% | −6% |
+
+El valor deflactado mide volumen, con los valores unitarios de 2012. En no cobre, el cálculo principal da 46% y los otros cuatro, entre 32% y 36%. Con todos los registros baja por unas pocas cantidades imposibles, que la regla de registros atípicos excluye.
+
 ![Variación anual de las exportaciones de cobre y no cobre, separada en valor unitario, cantidad y resto. Miles de millones de US$](informe/graficos/descomposicion.svg)
 
 *Variación anual en miles de millones de US$. 2026 compara enero a noviembre y es provisorio. Fuente: elaboración propia con datos del Servicio Nacional de Aduanas.*
@@ -19,7 +28,7 @@ Autor: Carlos Correa Iñiguez
 3. Separa los registros atípicos con una regla fija y muestra siempre el resultado con y sin ellos.
 4. Calcula índices de valor unitario y de cantidad (Fisher) y reparte la variación en dólares (LMDI), según el manual de índices de precios de exportación del FMI.
 5. Repite el cálculo con 17 variantes y lo compara con series del Banco Mundial y del Banco Central.
-6. Compone un informe web con un tablero interactivo: exportaciones reales por producto, a precios de un mismo año, comparadas con el Banco Central y el Banco Mundial, y el cobre mes a mes con su precio internacional. Si los datos dejan de sostener una afirmación del texto, el proceso se detiene.
+6. Compone un informe web con un tablero interactivo: cada producto en dólares FOB y deflactado por su índice de valor unitario, comparado con el Banco Central y el Banco Mundial, y el cobre mes a mes con su precio internacional. Si los datos dejan de sostener una afirmación del texto, el proceso se detiene.
 
 ## Cómo ejecutarlo
 
@@ -50,7 +59,7 @@ El informe queda en `informe/informe.html`. La primera descarga es de unos 117 M
 - El valor unitario también cambia con la calidad, la ley del mineral y la mezcla de productos.
 - La descomposición es contable y no identifica causas.
 - El cobre de los últimos meses se registra con precios provisorios.
-- Los montos están en dólares corrientes: el valor unitario incluye la inflación internacional.
+- Los montos FOB están en dólares corrientes y el efecto valor unitario incluye la inflación internacional. El valor deflactado mide volumen; el poder de compra requeriría un índice de precios externo.
 - Algunos registros traen cantidades o montos imposibles. Una regla los separa, y el índice de no cobre se muestra con y sin ellos. Su nivel es menos preciso que el del cobre.
 
 ## Documentos

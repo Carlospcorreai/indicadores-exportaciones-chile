@@ -33,7 +33,7 @@ Las descripciones de los códigos están en `data/limpios/referencias/`, tomadas
 
 ## 2. Tablas del informe: `informe/datos/`
 
-Montos en US$ corrientes. `SHA256SUMS` permite comprobar que una nueva corrida da los mismos archivos. El programa o la consulta que produce cada tabla está en [`replicacion.md`](replicacion.md).
+Montos en US$ corrientes, salvo el valor deflactado. `SHA256SUMS` permite comprobar que una nueva corrida da los mismos archivos. El programa o la consulta que produce cada tabla está en [`replicacion.md`](replicacion.md).
 
 La columna `variante` dice con qué criterio se calculó cada fila. Las dos más usadas:
 
@@ -195,6 +195,23 @@ Sumas de las celdas comparables. Se pueden agregar entre productos: el Fisher de
 | `fob_anterior`, `fob_actual` | Valor en cada año, V(t−1) y V(t) |
 | `suma_laspeyres` | Suma de V(t−1) × r, con r como relativo de valor unitario |
 | `suma_paasche` | Suma de V(t) / r |
+
+### `valor_deflactado.csv`
+
+Valor FOB de cada grupo y producto, y el mismo valor dividido por su índice de valor unitario (`METODOLOGIA_IVU.md`, sección 13).
+
+| Columna | Descripción |
+|---|---|
+| `variante` | `principal` o `con todos los registros` |
+| `nivel` | `grupo` (Total, Total cobre y No cobre) o `producto` |
+| `nombre` | Grupo, como en `indices.csv`, o producto, como en `tablero_fob.csv` |
+| `anio`, `meses` | Año y meses incluidos |
+| `fob_usd` | Valor exportado, en US$ corrientes |
+| `ivu` | Índice de valor unitario, 2012 = 100. Vacío si el producto no tiene celdas comparables, y desde el primer año en que le faltan |
+| `fob_deflactado_usd` | `fob_usd` × 100 / `ivu`: el valor exportado con los valores unitarios de 2012 |
+| `variacion_fob`, `variacion_deflactada` | Cambio de cada valor respecto del año anterior. En el último año, respecto de los mismos meses |
+| `cobertura` | Parte del valor en celdas comparables, la menor de los dos años. Considera solo los productos que tienen índice, así que en los grupos supera un poco a la de `descomposicion.csv` |
+| `laspeyres_paasche` | Laspeyres dividido por Paasche, respecto del año anterior. Lejos de 1, el índice es menos confiable |
 
 ### `cobre_mensual.csv`
 

@@ -27,6 +27,8 @@ from expochile.ivu import Celda, fisher
 
 SUMAS = "SHA256SUMS"
 PRODUCTOS = 9
+# Exportación del año de la respuesta desde la que un producto entra al cuadro, en US$.
+VALOR_PRINCIPAL = 1e9
 Datos = graficos.Datos
 MESES = [
     "enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre",
@@ -122,6 +124,51 @@ CONSULTAS = {
         SELECT anio, producto, variante, round(COLUMNS([
             'fob_anterior', 'fob_actual', 'suma_laspeyres', 'suma_paasche']), 2)
         FROM tablero_sumas ORDER BY ALL
+    """,
+    # Valor FOB de cada grupo y producto, y el mismo valor dividido por su índice de Fisher
+    # encadenado. Las sumas del Fisher se agregan entre productos, igual que en el tablero.
+    # El índice se corta en el primer año sin celdas comparables.
+    "valor_deflactado": """
+        WITH partes AS (
+            SELECT f.*, v.variante, s.* EXCLUDE (anio, producto, variante),
+                f.producto IN (SELECT producto FROM tablero_sumas) AS con_indice,
+                unnest([
+                    {'nivel': 'grupo', 'nombre': 'Total'},
+                    {'nivel': 'grupo',
+                     'nombre': if(f.sector = 'Cobre', 'Total cobre', 'No cobre')},
+                    {'nivel': 'producto', 'nombre': f.producto}
+                ], recursive := true)
+            FROM (FROM tablero_fob) f
+            CROSS JOIN (SELECT DISTINCT variante FROM tablero_sumas) v
+            LEFT JOIN (FROM tablero_sumas) s
+                ON (s.anio, s.producto, s.variante) = (f.anio, f.producto, v.variante)
+        ), por_anio AS (
+            SELECT variante, nivel, nombre, anio, any_value(meses) AS meses,
+                bool_or(con_indice) AS con_indice, sum(fob_usd) AS fob,
+                sum(fob_mismos_meses_anio_anterior_usd) AS previo,
+                sum(suma_laspeyres) / nullif(sum(fob_anterior), 0) AS laspeyres,
+                sum(fob_actual) / nullif(sum(suma_paasche), 0) AS paasche,
+                least(
+                    sum(fob_anterior)
+                        / sum(fob_mismos_meses_anio_anterior_usd) FILTER (con_indice),
+                    sum(fob_actual) / sum(fob_usd) FILTER (con_indice)
+                ) AS cobertura
+            FROM partes GROUP BY ALL
+        ), encadenado AS (
+            SELECT *, sqrt(laspeyres * paasche) AS fisher,
+                if(con_indice AND count(laspeyres) OVER w = anio - min(anio) OVER (),
+                    round(100 * coalesce(product(sqrt(laspeyres * paasche)) OVER w, 1), 6),
+                    NULL) AS ivu
+            FROM por_anio WINDOW w AS (PARTITION BY variante, nivel, nombre ORDER BY anio)
+        )
+        SELECT variante, nivel, nombre, anio, meses, round(fob, 2) AS fob_usd, ivu,
+            round(100 * round(fob, 2) / ivu, 2) AS fob_deflactado_usd,
+            round(fob / nullif(previo, 0) - 1, 6) AS variacion_fob,
+            round(if(ivu IS NULL, NULL, fob / nullif(previo, 0) / fisher - 1), 6)
+                AS variacion_deflactada,
+            round(cobertura, 6) AS cobertura,
+            round(laspeyres / paasche, 6) AS laspeyres_paasche
+        FROM encadenado ORDER BY ALL
     """,
     "cobre_mensual": """
         SELECT anio, mes, producto, causa, registros_atipicos,
@@ -219,6 +266,10 @@ class Lector:
         self.tramo = f"{self.inicio}–{self.respuesta}"
         self.tramo_final = f"{self.final - 1}–{self.final}"
         self.reglas = parametros["precio_cobre"]
+        self.cobertura_min = parametros["ivu"]["criterios"]["cobertura_minima"]
+        self.limites = tuple(
+            parametros["lectura"][f"laspeyres_paasche_{x}"] for x in ("min", "max")
+        )
 
     def partes(self, subindice: str, desde: int, hasta: int) -> dict[str, float]:
         filas = [f for f in self.datos["descomposicion"]
@@ -348,15 +399,54 @@ class Lector:
             self.indice(subindice, a)[campo] for a in range(self.inicio + 1, self.respuesta + 1)
         )
 
-    def ivu_no_cobre(self) -> list[float]:
-        """Índice de no cobre según la fórmula, el camino y las celdas atípicas."""
+    def ivu_por_calculo(self, subindice: str) -> list[float]:
+        """Índice del año de la respuesta según la fórmula, el camino y las celdas atípicas."""
         directa = next(f for f in self.datos["directa"]
-                       if (f["variante"], f["subindice"]) == (PRINCIPAL, "No cobre"))  # fmt: skip
+                       if (f["variante"], f["subindice"]) == (PRINCIPAL, subindice))  # fmt: skip
         return [
-            *(self.acumulado("No cobre", f) for f in ("fisher", "tornqvist", "montgomery_vartia")),
+            *(self.acumulado(subindice, f) for f in ("fisher", "tornqvist", "montgomery_vartia")),
             100 * directa["ivu_directo"],
-            self.indice("No cobre", self.respuesta, SIN_CELDAS)["ivu_encadenado"],
+            self.indice(subindice, self.respuesta, SIN_CELDAS)["ivu_encadenado"],
         ]
+
+    def deflactado(self, nombre: str, anio: int, variante: str = PRINCIPAL) -> dict[str, Any]:
+        """Dólares FOB, índice y valor deflactado de un grupo o producto."""
+        return next(f for f in self.datos["valor_deflactado"]
+                    if (f["nombre"], f["anio"], f["variante"]) == (nombre, anio, variante))  # fmt: skip
+
+    def cambio(self, nombre: str, variante: str = PRINCIPAL) -> tuple[float, float]:
+        """Cambio entre el inicio y el año de la respuesta: en dólares FOB y deflactado."""
+        antes, ahora = (self.deflactado(nombre, a, variante) for a in (self.inicio, self.respuesta))
+        fob, real = (ahora[c] / antes[c] - 1 for c in ("fob_usd", "fob_deflactado_usd"))
+        return fob, real
+
+    def rango_deflactado(self, subindice: str, otros: bool = False) -> tuple[float, float]:
+        """Menor y mayor cambio deflactado con los índices de ivu_por_calculo.
+
+        otros: deja fuera el primero, que es el cálculo principal.
+        """
+        fob, _ = self.cambio(subindice)
+        indices = self.ivu_por_calculo(subindice)[1 if otros else 0 :]
+        cambios = [(1 + fob) / (ivu / 100) - 1 for ivu in indices]
+        return min(cambios), max(cambios)
+
+    def avisos(self, producto: str) -> int:
+        """Años con poca cobertura o con Laspeyres y Paasche alejados, como en el tablero."""
+        anios = range(self.inicio + 1, self.respuesta + 1)
+        minimo, maximo = self.limites
+        buenos = 0
+        for f in (self.deflactado(producto, a) for a in anios):
+            buenos += (f["ivu"] is not None and f["cobertura"] >= self.cobertura_min
+                       and minimo <= f["laspeyres_paasche"] <= maximo)  # fmt: skip
+        return len(anios) - buenos
+
+    def principales(self) -> list[str]:
+        """Productos con índice y más de VALOR_PRINCIPAL exportado, sin las categorías "Resto"."""
+        filas = [f for f in self.datos["valor_deflactado"]
+                 if (f["nivel"], f["variante"], f["anio"]) == ("producto", PRINCIPAL, self.respuesta)
+                 and f["ivu"] is not None and f["fob_usd"] >= VALOR_PRINCIPAL
+                 and not f["nombre"].startswith("Resto")]  # fmt: skip
+        return [f["nombre"] for f in sorted(filas, key=lambda f: -f["fob_usd"])]
 
     def concentrado_por_tonelada(self, anio: int, peso: str) -> float:
         filas = [f for f in self.cobre("Concentrados de cobre") if f["anio"] == anio]
@@ -396,7 +486,11 @@ def revisar_lectura(x: Lector) -> None:
                  for f in x.variantes("Total", x.tramo))  # fmt: skip
     respuesta = x.respuesta
     concentrados, acumulados = x.concentrados(2013, 2016), x.concentrados(2013, respuesta)
-    ivu_no_cobre = x.ivu_no_cobre()
+    ivu_no_cobre = x.ivu_por_calculo("No cobre")
+    cambios = {s: x.cambio(s) for s in ("Total cobre", "Cobre refinado", "Concentrados de cobre",
+                                        "No cobre", "Litio", "Total")}  # fmt: skip
+    rango, otros = x.rango_deflactado("No cobre"), x.rango_deflactado("No cobre", otros=True)
+    parciales = {s: x.deflactado(s, x.final) for s in ("Total cobre", "No cobre", "Total")}
     central = {v: x.contraste("Banco Central", "Total", v) for v in (PRINCIPAL, TODOS)}
     refinado, mineral = x.cobre("Cobre refinado"), x.cobre("Concentrados de cobre")
     registro = max(refinado, key=lambda f: abs(f["diferencia_con_todos"]))
@@ -416,6 +510,24 @@ def revisar_lectura(x: Lector) -> None:
             and x.variante("No cobre", BENNET)["efecto_valor_unitario"] < 0,
         "según la fórmula, el índice de no cobre termina bajo o sobre 100":
             min(ivu_no_cobre) < 100 < max(ivu_no_cobre),
+        "deflactado, el cobre crece mucho menos que en dólares FOB, con cualquier cálculo":
+            0 < x.rango_deflactado("Total cobre")[1] < cambios["Total cobre"][0] / 3,
+        "deflactado, no cobre crece parecido a los dólares FOB, y menos con los otros cálculos":
+            abs(cambios["No cobre"][1] - cambios["No cobre"][0]) < 0.05
+            and math.isclose(rango[1], cambios["No cobre"][1], abs_tol=1e-4)
+            and 0.25 < otros[0] < otros[1] < rango[1] - 0.05,
+        "con todos los registros, no cobre deflactado no crece":
+            -0.05 < x.cambio("No cobre", TODOS)[1] < 0,
+        "deflactado, el refinado baja y los concentrados suben, ambos menos que en dólares":
+            cambios["Cobre refinado"][1] < cambios["Cobre refinado"][0] < 0
+            < cambios["Concentrados de cobre"][1] < cambios["Concentrados de cobre"][0],
+        "en 2026 el cobre deflactado baja, no cobre sube y el total sube poco":
+            parciales["Total cobre"]["variacion_deflactada"] < 0
+            < parciales["Total"]["variacion_deflactada"] < 0.05
+            < parciales["No cobre"]["variacion_deflactada"],
+        "el índice del oro tiene aviso todos los años y baja":
+            x.avisos("Oro") == x.respuesta - x.inicio
+            and x.deflactado("Oro", x.respuesta)["ivu"] < 100,
         "en el total ambos efectos son positivos y su orden no es robusto":
             signos and not robusta("Total") and total["cantidad"] > total["valor_unitario"],
         "desde cualquier año de inicio, en cobre pesa más el valor unitario":
@@ -519,7 +631,7 @@ def variables(x: Lector, parametros: dict[str, Any], corte: str) -> dict[str, st
         i = x.indice("No cobre", x.respuesta, variante)
         v[f"nocobre_ivu{clave}"] = numero(i["ivu_encadenado"])
         v[f"nocobre_cantidad{clave}"] = numero(i["cantidad_encadenada"])
-    ivu_no_cobre = x.ivu_no_cobre()
+    ivu_no_cobre = x.ivu_por_calculo("No cobre")
     v["nocobre_ivu_min"], v["nocobre_ivu_max"] = (
         numero(f(ivu_no_cobre)) for f in (min, max)
     )
@@ -562,13 +674,40 @@ def variables(x: Lector, parametros: dict[str, Any], corte: str) -> dict[str, st
     v["concentrados_baja"], v["concentrados_baja_bc"] = pct(1 - propio), pct(1 - central)
     propio, central = x.concentrados(2013, x.respuesta)
     v["concentrados_sube"], v["concentrados_sube_bc"] = pct(propio - 1), pct(central - 1)
-    v |= variables_cobre(x)
+    v |= variables_cobre(x) | variables_deflactado(x)
     coberturas = [
         min(f["cobertura_anterior"], f["cobertura_actual"])
         for f in x.datos["descomposicion"]
         if f["subindice"] == "No cobre" and f["variante"] == PRINCIPAL
     ]  # fmt: skip
     v["cobertura_min"] = pct(min(coberturas))
+    return v
+
+
+def variables_deflactado(x: Lector) -> dict[str, str]:
+    """Cambios en dólares FOB y deflactados por el índice de valor unitario."""
+    v = {"total_deflactado": mm(x.deflactado("Total", x.respuesta)["fob_deflactado_usd"])}
+    for clave, nombre in (("cobre", "Total cobre"), ("nocobre", "No cobre"), ("total", "Total")):
+        fob, real = x.cambio(nombre)
+        minimo, maximo = x.rango_deflactado(nombre)
+        v[f"{clave}_cambio_fob"], v[f"{clave}_cambio_deflactado"] = pct(fob), pct(real)
+        v[f"{clave}_deflactado_min"], v[f"{clave}_deflactado_max"] = pct(minimo), pct(maximo)
+        v[f"{clave}_deflactado_todos"] = pct(x.cambio(nombre, TODOS)[1])
+        parcial = x.deflactado(nombre, x.final)["variacion_deflactada"]
+        v[f"{clave}_deflactado_parcial"] = pct(abs(parcial))
+    v["nocobre_otros_min"], v["nocobre_otros_max"] = map(
+        pct, x.rango_deflactado("No cobre", otros=True)
+    )
+    serie = [x.deflactado("Total cobre", a)["fob_deflactado_usd"] / 1e9
+             for a in range(x.inicio, x.respuesta + 1)]  # fmt: skip
+    v["cobre_deflactado_piso"], v["cobre_deflactado_techo"] = (
+        numero(f(serie), 0) for f in (min, max)
+    )
+    oro = {f["anio"]: f["valor"] for f in x.datos["comparables"]
+           if (f["comparable"], f["fuente"]) == ("Oro", "Banco Mundial")}  # fmt: skip
+    v["oro_precio"] = pct(oro[x.respuesta] / oro[x.inicio] - 1)
+    v["valor_principal"] = numero(VALOR_PRINCIPAL / 1e6, 0)
+    v["avisos_posibles"] = str(x.respuesta - x.inicio)
     return v
 
 
@@ -677,6 +816,7 @@ def cuadros(x: Lector) -> dict[str, str]:
     return {
         "respuesta": partes(x.inicio + 1, x.respuesta),
         "parcial": partes(x.final, x.final),
+        **cuadros_deflactados(x, grupos),
         "variantes": cuadro(["Variante", *pares], variantes),
         "inicios": cuadro(["Año de inicio", *pares], desde),
         "indices_valor_unitario": serie("ivu_encadenado"),
@@ -684,6 +824,64 @@ def cuadros(x: Lector) -> dict[str, str]:
         "regla": cuadro(["Control", "Con todos los registros", "Sin registros atípicos"], _regla(x)),
         "contraste": cuadro(
             ["Índice y fuente", "Correlación", "Distancia media (puntos)"], filas),
+    }  # fmt: skip
+
+
+def cuadros_deflactados(x: Lector, grupos: dict[str, str]) -> dict[str, str]:
+    """Dólares FOB y valor deflactado por el índice de valor unitario, a precios del inicio."""
+    nombres = list(grupos.values())
+    cambios = [x.cambio(n) for n in nombres]
+    todos = [x.cambio(n, TODOS)[1] for n in nombres]
+    fob = [[mm(x.deflactado(n, a)["fob_usd"]) for n in nombres] for a in (x.inicio, x.respuesta)]
+    ahora = [x.deflactado(n, x.respuesta) for n in nombres]
+    rangos = [" a ".join(map(pct, x.rango_deflactado(n))) for n in nombres]
+    filas = [
+        [f"Dólares FOB, {x.inicio}", *fob[0]],
+        [f"Dólares FOB, {x.respuesta}", *fob[1]],
+        ["**Cambio en dólares FOB**", *(f"**{pct(c)}**" for c, _ in cambios)],
+        [f"Índice de valor unitario, {x.respuesta} ({x.inicio} = 100)",
+         *(numero(f["ivu"]) for f in ahora)],
+        [f"Valor deflactado, {x.respuesta}", *(mm(f["fob_deflactado_usd"]) for f in ahora)],
+        ["**Cambio deflactado**", *(f"**{pct(c)}**" for _, c in cambios)],
+        ["Rango según el cálculo", *rangos],
+        ["Con todos los registros", *map(pct, todos)],
+    ]  # fmt: skip
+
+    finales = [x.deflactado(n, x.final) for n in nombres]
+    parcial = [
+        ["Dólares FOB", *(pct(f["variacion_fob"]) for f in finales)],
+        ["Índice de valor unitario",
+         *(pct(x.indice(n, x.final)["fisher"] - 1) for n in nombres)],
+        ["**Valor deflactado**", *(f"**{pct(f['variacion_deflactada'])}**" for f in finales)],
+        ["Valor deflactado, con todos los registros",
+         *(pct(x.deflactado(n, x.final, TODOS)["variacion_deflactada"]) for n in nombres)],
+    ]  # fmt: skip
+
+    productos = []
+    for nombre in x.principales():
+        antes, despues = (x.deflactado(nombre, a) for a in (x.inicio, x.respuesta))
+        dolares, real = x.cambio(nombre)
+        productos.append([nombre, mm(antes["fob_usd"]), mm(despues["fob_usd"]), pct(dolares),
+                          numero(despues["ivu"]), mm(despues["fob_deflactado_usd"]), pct(real),
+                          str(x.avisos(nombre))])  # fmt: skip
+
+    columnas = [(n, c, PRINCIPAL) for n in nombres for c in ("fob_usd", "fob_deflactado_usd")]
+    columnas.append(("No cobre", "fob_deflactado_usd", TODOS))
+    por_anio = [[str(a), *(mm(x.deflactado(n, a, v)[c]) for n, c, v in columnas)]
+                for a in range(x.inicio, x.final + 1)]  # fmt: skip
+    ultimo_mes = tablero.MESES_CORTOS[finales[0]["meses"] - 1]
+    por_anio[-1][0] += f" (ene–{ultimo_mes})"
+    pares = [f"{g}: {c}" for g in grupos for c in ("FOB", "deflactado")]
+    return {
+        "deflactado": cuadro(["US$ MM", *grupos], filas),
+        "deflactado_parcial": cuadro(
+            [f"Cambio frente a los mismos meses de {x.respuesta}", *grupos], parcial),
+        "deflactado_productos": cuadro(
+            ["Producto", f"FOB {x.inicio}", f"FOB {x.respuesta}", "Cambio FOB",
+             f"Índice {x.respuesta}", f"Deflactado {x.respuesta}", "Cambio deflactado",
+             "Años con aviso"], productos),
+        "deflactado_anual": cuadro(
+            ["Año", *pares, "No cobre: deflactado con todos los registros"], por_anio),
     }  # fmt: skip
 
 

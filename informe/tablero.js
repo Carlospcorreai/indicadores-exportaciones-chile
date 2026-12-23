@@ -2,7 +2,8 @@
 const calculo = (() => {
   const suma = (filas, i) => filas.reduce((s, f) => s + f[i], 0);
 
-  /* Serie de una selección de productos: nominal, IVU encadenado (Fisher) y real.
+  /* Serie de una selección de productos: valor FOB (nominal), IVU encadenado (Fisher) y
+     valor deflactado (real), que es el valor FOB dividido por el IVU.
      Las cuatro sumas de cada producto se agregan antes de aplicar la fórmula.
      conAtipicos: usa todos los registros, también los atípicos. */
   function serie(datos, productos, conAtipicos, base) {
@@ -63,7 +64,7 @@ if (typeof document !== "undefined") (() => {
   const ultimo = D.anios.length - 1, resp = D.anios.indexOf(D.respuesta);
   const porNombre = new Map(D.productos.map((p) => [p.nombre, p]));
   const orden = [...D.productos].sort((a, b) => b.fob[resp] - a.fob[resp]);
-  const estado = { sel: new Set(), base: D.base_externa, atipicos: false, vista: "evolucion",
+  const estado = { sel: new Set(), base: D.inicio, atipicos: false, vista: "evolucion",
     busca: "", todos: false, columna: "nominal", sentido: -1, cobre: Object.keys(D.cobre.productos)[0] };
 
   const num = (v, d = 0) => (v === null || !isFinite(v) ? "s/d" :
@@ -110,9 +111,9 @@ if (typeof document !== "undefined") (() => {
         <div class="tb-lista" data-lista></div>
         <button type="button" class="tb-enlace" data-todos></button>
       </fieldset>
-      <fieldset><legend>2 · A precios de</legend><div class="tb-opciones" data-base></div></fieldset>
+      <fieldset><legend>2 · Deflactar a precios de</legend><div class="tb-opciones" data-base></div></fieldset>
       <fieldset><legend>3 · Registros atípicos</legend><div class="tb-opciones" data-atipicos></div>
-        <p class="tb-ayuda">Registros con un valor unitario muy lejos del habitual de su producto. Al excluirlos no entran al índice; el valor nominal los conserva.</p></fieldset>
+        <p class="tb-ayuda">Registros con un valor unitario muy lejos del habitual de su producto. Al excluirlos no entran al índice; el valor FOB los conserva.</p></fieldset>
     </form>
     <div class="tb-cuerpo">
       <div class="tb-pestanas" role="tablist"></div>
@@ -241,30 +242,30 @@ if (typeof document !== "undefined") (() => {
 
   function vistaEvolucion(s) {
     const nodo = q("[data-vista]"), t = titulo();
-    nodo.innerHTML = figura("Valor nominal y valor real", `Miles de millones de US$. El valor real descuenta el cambio del IVU y usa precios de ${estado.base}`, "nivel") +
+    nodo.innerHTML = figura("Valor FOB y valor deflactado", `Miles de millones de US$. El valor deflactado divide el valor FOB por el IVU, a precios de ${estado.base}`, "nivel") +
       figura("Índice de valor unitario (IVU)", `${estado.base} = 100. Fisher encadenado`, "ivu") +
       `<p class="fig-fuente">* ${D.final} cubre enero a ${D.mes} y no se compara con años completos. Fuente: elaboración propia con datos del Servicio Nacional de Aduanas</p>
-      <details><summary>Ver los datos en una tabla</summary>${tabla(["Año", "Nominal, US$ MM", `Real, US$ MM de ${estado.base}`, "IVU"],
+      <details><summary>Ver los datos en una tabla</summary>${tabla(["Año", "FOB, US$ MM", `Deflactado, US$ MM a precios de ${estado.base}`, "IVU"],
         D.anios.map((a, i) => [i === ultimo ? `${a}*` : a, num(s.nominal[i]), num(s.real[i]), num(s.ivu[i], 1)]))}</details>`;
     const mil = (v) => v.map((x) => (x === null ? null : x / 1000));
     const nominal = mil(s.nominal), real = mil(s.real);
     const mayor = Math.max(...nominal), d = mayor < 1 ? 2 : 1;
-    lineas(q('[data-g="nivel"]'), { unidad: "mil MM", decimales: d, desdeCero: true, descripcion: `${t}: valor nominal y real por año`,
-      series: [{ nombre: "Nominal", color: COLOR.nominal, valores: nominal, parcial: nominal[ultimo] },
-        { nombre: "Real", color: COLOR.real, valores: real, parcial: real[ultimo] }] });
+    lineas(q('[data-g="nivel"]'), { unidad: "mil MM", decimales: d, desdeCero: true, descripcion: `${t}: valor FOB y valor deflactado por año`,
+      series: [{ nombre: "FOB", color: COLOR.nominal, valores: nominal, parcial: nominal[ultimo] },
+        { nombre: "Deflactado", color: COLOR.real, valores: real, parcial: real[ultimo] }] });
     lineas(q('[data-g="ivu"]'), { unidad: "", decimales: 1, alto: 200, descripcion: `${t}: índice de valor unitario por año`,
       series: [{ nombre: "IVU", color: COLOR.ivu, valores: s.ivu, parcial: s.ivu[ultimo] }] });
-    exportar = [["anio", "meses", "nominal_usd_mm", `real_usd_mm_de_${estado.base}`, `ivu_${estado.base}_100`],
+    exportar = [["anio", "meses", "fob_usd_mm", `deflactado_usd_mm_a_precios_de_${estado.base}`, `ivu_${estado.base}_100`],
       ...D.anios.map((a, i) => [a, i === ultimo ? D.meses : 12, s.nominal[i], s.real[i], s.ivu[i]])];
   }
 
-  const COLUMNAS = [["nombre", "Producto"], ["nominal", `Nominal ${D.respuesta}`], ["real", `Real ${D.respuesta}`],
-    ["dreal", "Cambio real"], ["divu", "Cambio IVU"], ["duda", "Años con aviso"]];
+  const COLUMNAS = [["nombre", "Producto"], ["nominal", `FOB ${D.respuesta}`], ["real", `Deflactado ${D.respuesta}`],
+    ["dfob", "Cambio FOB"], ["dreal", "Cambio deflactado"], ["divu", "Cambio IVU"], ["duda", "Años con aviso"]];
   function vistaProductos() {
     const filas = elegidos().map((p) => {
       const s = calculo.serie(D, [p], estado.atipicos, estado.base);
       const cambio = (v) => (v[0] === null || v[resp] === null || !v[0] ? null : v[resp] / v[0] - 1);
-      return { nombre: p.nombre, nominal: s.nominal[resp], real: s.real[resp], dreal: cambio(s.real), divu: cambio(s.ivu),
+      return { nombre: p.nombre, nominal: s.nominal[resp], real: s.real[resp], dfob: cambio(s.nominal), dreal: cambio(s.real), divu: cambio(s.ivu),
         duda: p.con_indice ? s.dudas.filter((a) => a <= D.respuesta).length : null };
     });
     const c = estado.columna;
@@ -272,15 +273,15 @@ if (typeof document !== "undefined") (() => {
       a[c] === null ? 1 : b[c] === null ? -1 : estado.sentido * (a[c] - b[c])));
     const mayor = Math.max(...filas.map((f) => f.real || 0)) || 1;
     q("[data-vista]").innerHTML = `<p class="fig-titulo">Cada producto con su propio índice</p>
-      <p class="fig-unidad">US$ millones; real a precios de ${estado.base}. Cambios entre ${D.inicio} y ${D.respuesta}. Pulsa un producto para verlo solo</p>
+      <p class="fig-unidad">US$ millones; deflactado a precios de ${estado.base}. Cambios entre ${D.inicio} y ${D.respuesta}. Pulsa un producto para verlo solo</p>
       <div class="tb-tabla tb-ranking"><table><thead><tr>${COLUMNAS.map(([k, t]) => `<th scope="col"
         aria-sort="${k === c ? (estado.sentido < 0 ? "descending" : "ascending") : "none"}"><button type="button" data-orden="${k}">${t}${k === c ? (estado.sentido < 0 ? " ↓" : " ↑") : ""}</button></th>`).join("")}</tr></thead>
       <tbody>${filas.map((f) => `<tr><th scope="row"><button type="button" class="tb-enlace" data-solo="${esc(f.nombre)}">${esc(f.nombre)}</button></th>
         <td>${num(f.nominal)}</td><td class="tb-barra"><i style="--parte:${((f.real || 0) / mayor).toFixed(4)}"></i><span>${num(f.real)}</span></td>
-        <td>${pct(f.dreal)}</td><td>${pct(f.divu)}</td><td>${f.duda === null ? "s/d" : f.duda}</td></tr>`).join("")}</tbody></table></div>
-      <p class="fig-fuente">Años con aviso: de ${resp} comparaciones anuales, en cuántas las celdas comparables cubren menos de ${num(100 * D.cobertura_min)}% del valor o Laspeyres y Paasche se alejan más de 5%. Mientras más avisos, menos confiable es el índice. s/d: sin índice. Los valores reales de cada producto no suman el total real, porque los índices encadenados no son aditivos.</p>`;
-    exportar = [["producto", `nominal_${D.respuesta}_usd_mm`, `real_${D.respuesta}_usd_mm_de_${estado.base}`, "cambio_real", "cambio_ivu", "anios_con_aviso"],
-      ...filas.map((f) => [f.nombre, f.nominal, f.real, f.dreal, f.divu, f.duda])];
+        <td>${pct(f.dfob)}</td><td>${pct(f.dreal)}</td><td>${pct(f.divu)}</td><td>${f.duda === null ? "s/d" : f.duda}</td></tr>`).join("")}</tbody></table></div>
+      <p class="fig-fuente">Años con aviso: de ${resp} comparaciones anuales, en cuántas las celdas comparables cubren menos de ${num(100 * D.cobertura_min)}% del valor o Laspeyres y Paasche se alejan más de 5%. Mientras más avisos, menos confiable es el índice. s/d: sin índice. Los valores deflactados de cada producto no suman el total deflactado, porque los índices encadenados no son aditivos.</p>`;
+    exportar = [["producto", `fob_${D.respuesta}_usd_mm`, `deflactado_${D.respuesta}_usd_mm_a_precios_de_${estado.base}`, "cambio_fob", "cambio_deflactado", "cambio_ivu", "anios_con_aviso"],
+      ...filas.map((f) => [f.nombre, f.nominal, f.real, f.dfob, f.dreal, f.divu, f.duda])];
   }
 
   function vistaComparacion() {
@@ -303,9 +304,9 @@ if (typeof document !== "undefined") (() => {
       if (e.valor) e.real = e.valor.map((v, t) => (v === null || !e.precio[t] ? null : 100 * v / e.precio[t]));
       externas[fuente_] = e;
     }
-    const paneles = [["real", "Exportaciones reales", "Valor dividido por el índice de precio"],
+    const paneles = [["real", "Valor deflactado", "Valor dividido por el índice de precio"],
       ["precio", "Precio", "Este informe usa valor unitario; el Banco Mundial, el precio internacional"],
-      ["valor", "Valor nominal", "Sirve para ver si ambas fuentes miden lo mismo"]]
+      ["valor", "Valor en dólares", "Sirve para ver si ambas fuentes miden lo mismo"]]
       .filter(([k]) => k === "precio" || Object.values(externas).some((e) => e[k]));
     const series = (k) => [{ nombre: "Este informe", color: COLOR.propio, valores: propio[k] },
       ...Object.entries(externas).filter(([, e]) => e[k]).map(([f, e]) => ({ nombre: f, corto: f.replace("Banco ", "B. "), color: COLOR[f], valores: e[k] }))];
@@ -314,7 +315,7 @@ if (typeof document !== "undefined") (() => {
     nodo.innerHTML = botones + tabla([`Cambio ${D.inicio_externa}–${D.respuesta}`, "Este informe", ...Object.keys(externas)],
       paneles.map(([k, t]) => [t, pct(cambio(propio[k])), ...Object.values(externas).map((e) => (e[k] ? pct(cambio(e[k])) : "–"))])) +
       paneles.map(([k, t, u]) => figura(t, `${D.base_externa} = 100. ${u}`, k)).join("") +
-      `<p class="fig-fuente">Fuentes: elaboración propia con datos del Servicio Nacional de Aduanas${externas["Banco Central"] ? "; Banco Central de Chile, Base de Datos Estadísticos. La información de origen es propiedad del Banco Central; el valor real se calcula aquí y es responsabilidad de este informe" : ""}${externas["Banco Mundial"] ? "; Banco Mundial, Commodity Price Data (CC BY 4.0), promedio anual" : ""}. Las definiciones de producto son parecidas, no idénticas.${c.nombre === "Total de bienes" ? " Aquí el total no incluye servicios." : ""}</p>`;
+      `<p class="fig-fuente">Fuentes: elaboración propia con datos del Servicio Nacional de Aduanas${externas["Banco Central"] ? "; Banco Central de Chile, Base de Datos Estadísticos. La información de origen es propiedad del Banco Central; el valor deflactado se calcula aquí y es responsabilidad de este informe" : ""}${externas["Banco Mundial"] ? "; Banco Mundial, Commodity Price Data (CC BY 4.0), promedio anual" : ""}. Las definiciones de producto son parecidas, no idénticas.${c.nombre === "Total de bienes" ? " Aquí el total no incluye servicios." : ""}</p>`;
     for (const [k, t] of paneles) lineas(q(`[data-g="${k}"]`), { series: series(k), unidad: "", decimales: 1, alto: 210, descripcion: `${c.nombre}: ${t}, comparación entre fuentes` });
     exportar = [["medida", "fuente", "anio", `indice_${D.base_externa}_100`]];
     for (const [k] of paneles) for (const x of series(k)) x.valores.forEach((v, t) => { if (v !== null) exportar.push([k, x.nombre, D.anios[t], v]); });
@@ -403,10 +404,10 @@ if (typeof document !== "undefined") (() => {
     q("[data-titulo]").textContent = titulo();
     const alterna = estado.atipicos ? "sin registros atípicos" : "con todos los registros";
     q("[data-cifras]").innerHTML = [
-      [`Valor nominal ${D.respuesta}`, `US$\u00a0${num(s.nominal[resp])}\u00a0MM`, `${pct(cambio(s.nominal))} desde ${D.inicio}`],
-      [`Valor real ${D.respuesta}`, s.real[resp] === null ? "s/d" : `US$\u00a0${num(s.real[resp])}\u00a0MM`, `a precios de ${estado.base}`],
-      [`Cambio real ${D.inicio}–${D.respuesta}`, pct(cambio(s.real)), `${pct(cambio(otra.real))} ${alterna}`],
-      [`Cambio real ${parcial}`, pct(s.parcialReal), `frente a los mismos meses de ${D.respuesta}; ${pct(otra.parcialReal)} ${alterna}`],
+      [`Valor FOB ${D.respuesta}`, `US$\u00a0${num(s.nominal[resp])}\u00a0MM`, `${pct(cambio(s.nominal))} desde ${D.inicio}`],
+      [`Valor deflactado ${D.respuesta}`, s.real[resp] === null ? "s/d" : `US$\u00a0${num(s.real[resp])}\u00a0MM`, `a precios de ${estado.base}`],
+      [`Cambio deflactado ${D.inicio}–${D.respuesta}`, pct(cambio(s.real)), `${pct(cambio(otra.real))} ${alterna}`],
+      [`Cambio deflactado ${parcial}`, pct(s.parcialReal), `frente a los mismos meses de ${D.respuesta}; ${pct(otra.parcialReal)} ${alterna}`],
     ].map(([a, b, c]) => `<div><span>${a}</span><strong>${b}</strong><small>${c}</small></div>`).join("");
     ({ evolucion: () => vistaEvolucion(s), productos: vistaProductos, comparacion: vistaComparacion })[estado.vista]();
     const sinIndice = p.every((x) => !x.con_indice);

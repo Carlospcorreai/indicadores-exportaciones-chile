@@ -287,13 +287,7 @@ La comparación directa importa porque el precio del cobre sube y baja, y encade
 - Desde 3% se busca una causa, que debe alcanzar para explicar al menos la mitad de la diferencia. En orden: un registro anómalo, un precio provisorio cercano al del mes anterior, o el precio de otro mes (el anterior o el promedio de los tres siguientes).
 - La causa es compatible con los datos y no queda demostrada caso a caso. Una prueba reparte al azar los cambios de precio entre los 12 meses con mayor diferencia. En refinado la regla se cumple en 12 de 12 meses (5,0 esperables por azar); en concentrados, en 9 de 12 (2,0 esperables).
 
-**Tablero de exportaciones reales.** El valor real de un grupo de productos es V(t) / [P(t) / P(base)], con P como índice de Fisher encadenado de ese grupo. Las cuatro sumas del Fisher se agregan entre productos, así que cada selección tiene su propio índice exacto.
-
-- El índice de las celdas comparables se aplica a todo el valor del grupo, incluida la parte sin celda comparable y los servicios.
-- Usa el cálculo principal, sin registros atípicos. El cambio real con todos los registros aparece siempre al lado. **[criterio propio]**
-- El último año, si está incompleto, solo se compara con los mismos meses del anterior.
-- Los valores reales de los productos no suman el valor real del grupo, porque los índices encadenados no son aditivos.
-- Las series del Banco Central se usan solo si su valor nominal se parece al de Aduanas (`config/externas.toml`).
+**Tablero.** Calcula el valor deflactado de la sección 13 para cualquier selección de productos. Las cuatro sumas del Fisher se agregan entre productos, así que cada selección tiene su propio índice exacto. Las series del Banco Central se usan solo si su valor en dólares se parece al de Aduanas (`config/externas.toml`).
 
 ## 10. Pruebas numéricas con ejemplos del manual
 
@@ -368,9 +362,26 @@ La variante "sin registros inverosímiles" se retiró: sus 18 registros quedan e
 
 **Año de inicio.** El acumulado hasta 2025 se publica desde cada año de inicio posible. Como los efectos anuales se suman, no requiere otro cálculo. Se agregó el 23 de diciembre de 2026, después de ver los resultados, y tampoco cuenta como variante.
 
+## 13. Valor deflactado por el índice de valor unitario
+
+Los resultados se presentan en dólares FOB corrientes y, al lado, deflactados por su índice de valor unitario. El autor lo pidió el 23 de diciembre de 2026, después de ver los resultados. Usa los índices ya calculados y no cambia ninguno. **[criterio propio]**
+
+VD(t) = V(t) / [P(t) / P(2012)]
+
+V(t) es el valor FOB total de un grupo o producto y P, su índice de Fisher encadenado. El manual llama deflactar a esta división, que convierte un valor en una medida de volumen (§1.156). En las celdas comparables el resultado sigue al índice de cantidad de Fisher, por la identidad de la sección 9.
+
+- **Interpretación.** Estima cuánto valdría lo exportado en el año t con los valores unitarios de 2012. Mide volumen. Medir poder de compra requiere un índice de precios externo, que este proyecto no usa: la inflación internacional sigue incluida en los dólares FOB y en el efecto valor unitario.
+- **Cobertura.** El índice de las celdas comparables se aplica a todo el valor del grupo, incluidos los servicios, los registros atípicos y las partes sin celda comparable. Por eso el valor deflactado no crece igual que el índice de cantidad.
+- **Presentación.** El índice principal excluye los registros atípicos, y el cambio con todos los registros aparece al lado. El cambio 2012–2025 se informa además como rango entre cinco cálculos: Fisher, Törnqvist y Montgomery–Vartia encadenados, Fisher directo y Fisher sin celdas atípicas.
+- **Año incompleto.** El último año se compara solo con los mismos meses del anterior: (1 + cambio del valor FOB) / (1 + cambio del índice) − 1.
+- **Sumas.** Cada grupo o producto usa su propio índice. Los valores deflactados no suman el del total, porque los índices encadenados no son aditivos.
+- **Avisos.** Por producto se cuentan los años en que las celdas comparables cubren menos de 80% del valor o Laspeyres y Paasche se alejan más de 5%. El índice de un producto se corta en el primer año sin celdas comparables.
+
+El tablero usa 2012, 2018 o 2025 como base. La base cambia el nivel del valor deflactado y deja iguales sus variaciones.
+
 ## Referencias
 
-- FMI, OIT, OCDE, Eurostat, CEPE y Banco Mundial (2009). *Export and Import Price Index Manual: Theory and Practice*. Capítulos usados: 2, 4, 5, 6, 10, 11, 12, 16, 17 y 23. [Ficha del FMI](https://www.imf.org/en/publications/manuals-guides/issues/2016/12/31/export-and-import-price-index-manual-theory-and-practice-19587).
+- FMI, OIT, OCDE, Eurostat, CEPE y Banco Mundial (2009). *Export and Import Price Index Manual: Theory and Practice*. Capítulos usados: 1, 2, 4, 5, 6, 10, 11, 12, 16, 17 y 23. [Ficha del FMI](https://www.imf.org/en/publications/manuals-guides/issues/2016/12/31/export-and-import-price-index-manual-theory-and-practice-19587).
 - Méndez, M. I. *Metodología de Cálculo de Índices de Valor Unitario de Exportaciones e Importaciones de Bienes*. Estudio Económico Estadístico N.° 59, Banco Central de Chile. Conviene confirmar en el PDF los detalles sobre filtros antes de citarlos.
 - Ang, B. W. (2005). "The LMDI approach to decomposition analysis: a practical guide". *Energy Policy* 33(7), 867–871. [doi:10.1016/j.enpol.2003.10.010](https://doi.org/10.1016/j.enpol.2003.10.010).
 - Bennet, T. L. (1920). "The Theory of Measurement of Changes in Cost of Living". *Journal of the Royal Statistical Society* 83(3), 455–462. [doi:10.2307/2340960](https://doi.org/10.2307/2340960).

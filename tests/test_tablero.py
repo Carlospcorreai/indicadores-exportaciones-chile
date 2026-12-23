@@ -96,13 +96,13 @@ def test_la_pagina_no_permite_cerrar_el_bloque_de_datos():
     assert "<b>" not in pagina
 
 
-@pytest.mark.skipif(shutil.which("node") is None, reason="necesita node")
-def test_el_navegador_reproduce_los_indices_publicados(armado, tmp_path):
+def en_el_navegador(armado, grupos, tmp_path):
+    """Serie de cada grupo y variante, a precios de 2012, con el programa del tablero."""
     (tmp_path / "datos.json").write_text(json.dumps(armado), encoding="utf-8")
     pedidos = [
         {"productos": [p["nombre"] for p in armado["productos"] if dentro(p)],
          "atipicos": variante == TODOS, "subindice": nombre, "variante": variante}
-        for nombre, dentro in GRUPOS.items() for variante in tablero.JUEGOS
+        for nombre, dentro in grupos.items() for variante in tablero.JUEGOS
     ]  # fmt: skip
     (tmp_path / "pedidos.json").write_text(json.dumps(pedidos), encoding="utf-8")
     programa = f"""
@@ -114,8 +114,13 @@ def test_el_navegador_reproduce_los_indices_publicados(armado, tmp_path):
     salida = subprocess.run(
         ["node", "-e", programa], cwd=tmp_path, capture_output=True, check=True, text=True
     )
-    series = {(p["subindice"], p["variante"]): s
-              for p, s in zip(pedidos, json.loads(salida.stdout), strict=True)}  # fmt: skip
+    return {(p["subindice"], p["variante"]): s
+            for p, s in zip(pedidos, json.loads(salida.stdout), strict=True)}  # fmt: skip
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="necesita node")
+def test_el_navegador_reproduce_los_indices_publicados(armado, tmp_path):
+    series = en_el_navegador(armado, GRUPOS, tmp_path)
     with (DATOS / "indices.csv").open(encoding="utf-8") as archivo:
         filas = [f for f in csv.DictReader(archivo) if (f["subindice"], f["variante"]) in series]
     assert len(filas) == 14 * len(series)
@@ -125,6 +130,42 @@ def test_el_navegador_reproduce_los_indices_publicados(armado, tmp_path):
         assert (int(f["anio"]) in s["marcados"]) == (f["marcado"] == "true")
         # Valor real por índice, igual al valor nominal.
         assert s["real"][i] * s["ivu"][i] / 100 == pytest.approx(s["nominal"][i])
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="necesita node")
+def test_el_valor_deflactado_publicado_es_el_del_tablero(armado, tmp_path):
+    """Los 75 productos y los tres grupos, con sus cortes, cambios parciales y avisos."""
+    grupos = {n: GRUPOS[n] for n in ("Total", "Total cobre", "No cobre")}
+    grupos |= {p["nombre"]: lambda q, n=p["nombre"]: q["nombre"] == n for p in armado["productos"]}
+    series = en_el_navegador(armado, grupos, tmp_path)
+    tabla = leer("valor_deflactado")
+    assert len(tabla) == 15 * len(series) - 2  # un producto no se exportó en un año
+    sumas = {(f["producto"], f["variante"], f["anio"]): [f[c] for c in tablero.SUMAS]
+             for f in leer("tablero_sumas")}  # fmt: skip
+
+    def holgura(f, desde):
+        """El navegador recibe montos redondeados a US$ 100: hasta US$ 50 de error en cada suma."""
+        usadas = (sumas.get((f["nombre"], f["variante"], a), []) for a in range(desde, f["anio"] + 1))
+        return 1e-5 + 1.1 * math.fsum(50 / v / 2 for s in usadas for v in s)
+
+    x = informe.Lector({"valor_deflactado": tabla}, PARAMETROS)
+    for f in tabla:
+        s, i = series[f["nombre"], f["variante"]], f["anio"] - 2012
+        assert s["nominal"][i] == pytest.approx(f["fob_usd"] / 1e6, abs=0.01)
+        if f["ivu"] is None:
+            # El tablero parte siempre en 100; sin índice, la tabla deja el año vacío.
+            assert s["ivu"][i] is None or i == 0
+            continue
+        margen = holgura(f, 2013)
+        assert s["ivu"][i] == pytest.approx(f["ivu"], rel=margen)
+        real = f["fob_deflactado_usd"] / 1e6
+        assert s["real"][i] == pytest.approx(real, abs=margen * real + 2e-4 * 100 / f["ivu"])
+        if f["anio"] == 2026:
+            parcial = 1 + f["variacion_deflactada"]
+            assert 1 + s["parcialReal"] == pytest.approx(parcial, rel=holgura(f, 2026) + 1e-4)
+    for nombre in x.principales():
+        dudas = [a for a in series[nombre, "principal"]["dudas"] if a <= 2025]
+        assert x.avisos(nombre) == len(dudas), nombre
 
 
 def test_las_tablas_del_tablero_se_publican():

@@ -70,7 +70,8 @@ summary { cursor: pointer; font-weight: 600; }
 .tb-tabla th, .tb-tabla td { text-align: right; padding: .35rem .5rem; border-bottom: 1px solid #e6e6e6; font-weight: 400; }
 .tb-tabla thead th { position: sticky; top: 0; background: #fff; font-weight: 600; z-index: 1; }
 .tb-tabla th:first-child { text-align: left; }
-.tb-ranking thead button { border: 0; background: none; padding: 0; font: inherit; color: inherit; }
+.tb-ranking thead th { white-space: normal; vertical-align: bottom; }
+.tb-ranking thead button { border: 0; background: none; padding: 0; font: inherit; color: inherit; text-align: inherit; }
 .tb-barra { position: relative; min-width: 8rem; }
 .tb-barra i { position: absolute; left: .4rem; top: calc(50% - .5rem); height: 1rem; width: calc((100% - 5rem) * var(--parte)); background: #f2c667; border-radius: 0 3px 3px 0; }
 .tb-barra span { position: relative; }
@@ -101,8 +102,8 @@ summary { cursor: pointer; font-weight: 600; }
   .tb-filtros[aria-expanded="true"] + .tb-panel { display: block; }
   .tb-cobre .tb-filtros { display: none; }
   .tb-cobre .tb-panel { display: block; order: 2; }
-  .tb-pestanas { gap: .9rem; }
-  .tb-pestanas button { white-space: nowrap; font-size: .9rem; }
+  .tb-pestanas { gap: .6rem; justify-content: space-between; }
+  .tb-pestanas button { white-space: nowrap; font-size: .86rem; }
   .tb-largo { display: none; }
   .tb-breve { display: inline; }
   .tb-meses tr { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; border-bottom: 1px solid #e6e6e6; }
@@ -110,10 +111,11 @@ summary { cursor: pointer; font-weight: 600; }
   .tb .tb-meses td:last-child { grid-column: 1 / -1; min-width: 0; padding-top: 0; color: #666; }
   .tb .tb-meses thead th { white-space: normal; }
   .tb-meses thead th:last-child { display: none; }
-  .tb-ranking td:nth-child(2), .tb-ranking th:nth-child(2) { display: none; }
+  /* Quedan el valor FOB, sus dos cambios y los avisos. */
+  .tb-ranking :is(td, th):is(:nth-child(3), :nth-child(6)) { display: none; }
+  .tb-ranking table, .tb-ranking .tb-enlace { font-size: .78rem; }
+  .tb-ranking :is(td, th) { padding: .35rem .2rem !important; }
   .tb-lista { max-height: 12rem; }
   .tb-tabla th, .tb-tabla td { white-space: normal; padding: .35rem .3rem; }
-  .tb-barra { min-width: 0; }
-  .tb-barra i { display: none; }
   .tb-cifras strong { font-size: 1.08rem; }
 }

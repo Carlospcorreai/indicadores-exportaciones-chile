@@ -9,6 +9,7 @@ import duckdb
 import pytest
 
 from expochile import cli, configuracion, graficos, informe, limpieza
+from expochile.indices import TODOS
 from expochile.informe import ErrorInforme, Lector
 
 PARAMETROS = configuracion.cargar()
@@ -74,6 +75,50 @@ def test_cifras_coinciden_con_las_tablas(lector):
         assert cifras[f"{clave}_vu_pct"] == f"{100 * d['valor_unitario'] / d['variacion']:.0f}%"
 
 
+def test_el_valor_deflactado_es_el_fob_dividido_por_su_indice(publicados, lector):
+    """Recalcula la tabla con las otras tablas publicadas y revisa las cifras del texto."""
+    exportado = {("Total cobre" if f["grupo"] == "Cobre" else f["grupo"], f["anio"]): f
+                 for f in publicados["exportaciones"]}  # fmt: skip
+    exportado |= {(f["producto"], f["anio"]): f for f in publicados["tablero_fob"]}
+    indices = {(f["variante"], f["subindice"], f["anio"]): f["ivu_encadenado"]
+               for f in publicados["indices"]}  # fmt: skip
+    tabla = {(f["variante"], f["nombre"], f["anio"]): f for f in publicados["valor_deflactado"]}
+    assert len(tabla) == len(publicados["valor_deflactado"])
+    assert {n for _, n, _ in tabla} == {n for n, _ in exportado}
+    comparados = 0
+    for (variante, nombre, anio), f in tabla.items():
+        fob = exportado[nombre, anio]
+        assert f["fob_usd"] == pytest.approx(fob["fob_usd"], abs=0.02)
+        if (variante, nombre, anio) in indices:
+            assert f["ivu"] == pytest.approx(indices[variante, nombre, anio], abs=2e-6)
+            comparados += 1
+        if f["ivu"] is None:
+            assert f["fob_deflactado_usd"] is None and f["variacion_deflactada"] is None
+            continue
+        assert f["fob_deflactado_usd"] == pytest.approx(f["fob_usd"] / f["ivu"] * 100, abs=0.02)
+        if anio == 2012:
+            assert (f["ivu"], f["fob_deflactado_usd"]) == (100, f["fob_usd"])
+            continue
+        # El último año, incompleto, se compara con los mismos meses del anterior.
+        previo = fob["fob_mismos_meses_anio_anterior_usd"]
+        cambio = f["ivu"] / tabla[variante, nombre, anio - 1]["ivu"]
+        assert f["variacion_fob"] == pytest.approx(f["fob_usd"] / previo - 1, abs=2e-6)
+        real = f["fob_usd"] / previo / cambio - 1
+        assert f["variacion_deflactada"] == pytest.approx(real, abs=1e-5 * (1 + abs(real)))
+    # Total, cobre, no cobre y los cuatro productos que tienen índice propio publicado.
+    assert comparados == 7 * 14 * 2
+
+    cifras = informe.variables(lector, PARAMETROS, "hoy")
+    for clave, nombre in (("cobre", "Total cobre"), ("nocobre", "No cobre"), ("total", "Total")):
+        fob = exportado[nombre, 2025]["fob_usd"] / exportado[nombre, 2012]["fob_usd"]
+        principal, todos = (indices[v, nombre, 2025] / 100
+                            for v in ("principal", "con todos los registros"))  # fmt: skip
+        for cifra, razon in (("cambio_fob", fob), ("cambio_deflactado", fob / principal),
+                             ("deflactado_todos", fob / todos)):  # fmt: skip
+            esperada = f"{100 * (razon - 1):.0f}%".replace("-", "−")
+            assert cifras[f"{clave}_{cifra}"] == esperada
+
+
 def test_un_cambio_de_resultado_detiene_el_informe(lector):
     for fila in lector.datos["variantes"]:
         if fila["subindice"] == "Total cobre" and fila["variante"] == "peso bruto":
@@ -124,7 +169,7 @@ def test_los_demas_cuadros_del_documento_corresponden_a_las_tablas(lector):
                "Fisher directo, 2012 contra 2025", "Fisher encadenado, sin celdas atípicas",
                "Fisher encadenado, sin oro"]  # fmt: skip
     sin_oro = 100 * x.sin_producto("No cobre", "Oro")["ivu"]
-    filas += [[n, numero(i)] for n, i in zip(nombres, [*x.ivu_no_cobre(), sin_oro], strict=True)]
+    filas += [[n, numero(i)] for n, i in zip(nombres, [*x.ivu_por_calculo("No cobre"), sin_oro], strict=True)]
 
     # Sección 7.1: cambio acumulado desde 2013, propio y del Banco Central.
     central = {(f["comparable"], f["medida"], f["anio"]): f["valor"]
@@ -154,6 +199,23 @@ def test_los_demas_cuadros_del_documento_corresponden_a_las_tablas(lector):
     documento = (cli.RAIZ / "docs" / "indices_2012_2026.md").read_text(encoding="utf-8")
     lineas = set(documento.splitlines())
     esperadas = ["| " + " | ".join(f) + " |" for f in filas]
+    assert [e for e in esperadas if e not in lineas] == []
+
+
+def test_el_cuadro_del_readme_corresponde_a_las_tablas(lector):
+    x, pct, grupos = lector, informe.pct, ("Total cobre", "No cobre", "Total")
+    filas = {
+        "En dólares FOB": [pct(x.cambio(g)[0]) for g in grupos],
+        "Deflactado por el índice de valor unitario": [pct(x.cambio(g)[1]) for g in grupos],
+        "Deflactado, rango según el cálculo":
+            [" a ".join(map(pct, x.rango_deflactado(g))) for g in grupos],
+        "Deflactado, con todos los registros": [pct(x.cambio(g, TODOS)[1]) for g in grupos],
+    }  # fmt: skip
+    readme = (cli.RAIZ / "README.md").read_text(encoding="utf-8")
+    menor, mayor = map(pct, x.rango_deflactado("No cobre", otros=True))
+    assert f"y los otros cuatro, entre {menor} y {mayor}." in readme
+    lineas = set(readme.splitlines())
+    esperadas = [f"| {n} | " + " | ".join(f) + " |" for n, f in filas.items()]
     assert [e for e in esperadas if e not in lineas] == []
 
 
