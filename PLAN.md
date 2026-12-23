@@ -227,7 +227,7 @@ El piloto está en `docs/piloto_2024.md`. La serie está en `docs/serie_2012_202
 
 Para la fase 6: preparar, revisar y aprobar su detalle.
 
-Antes de publicar: decidir si te registras en la Base de Datos Estadísticos del Banco Central. Sus condiciones permiten publicar y adaptar los datos citando la fuente, y piden estar registrado para utilizarlos.
+Banco Central: sus condiciones permiten publicar y adaptar los datos citando la fuente, y piden estar registrado para utilizarlos. El autor ya está registrado (23 de diciembre de 2026), así que el contraste se mantiene.
 
 No bloquean el avance:
 - Consulta a OIRS sobre la reutilización de los datos: por ahora no se envía. La base y los archivos originales siguen sin publicarse.
