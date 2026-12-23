@@ -22,6 +22,7 @@ informe/*_files/
 informe/*.html
 informe/_variables.yml
 informe/_cuadros/
+informe/_tablero.html
 
 # macOS
 .DS_Store

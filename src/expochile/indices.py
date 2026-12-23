@@ -91,6 +91,7 @@ class Eslabon(NamedTuple):
     escenarios: dict[str, Atomos]
     partes: dict[tuple[str, bool, str], tuple[float, float]]
     productos: list[tuple[str, str, str, Sumas]]
+    tablero: list[tuple[str, bool, Sumas]] = []
 
 
 def _sumar(
@@ -108,6 +109,19 @@ def _productos(con: duckdb.DuckDBPyConnection) -> list[tuple[str, str, str, Suma
     listas: dict[tuple[str, str, str], list[Sumas]] = defaultdict(list)
     for codigo, categoria, _, grupo, _, _, _, *valores in con.execute(CELDAS).fetchall():
         listas[codigo, categoria, grupo].append(terminos(Celda(*valores)))
+    return [(*clave, acumular(lista)) for clave, lista in sorted(listas.items())]
+
+
+def _tablero(con: duckdb.DuckDBPyConnection) -> list[tuple[str, bool, Sumas]]:
+    """Sumas por producto del tablero, con las celdas atípicas aparte.
+
+    Las sumas se agregan entre productos: con ellas el tablero calcula el Fisher
+    de cualquier selección.
+    """
+    listas: dict[tuple[str, bool], list[Sumas]] = defaultdict(list)
+    for _, categoria, _, grupo, _, _, atipico, *valores in con.execute(CELDAS).fetchall():
+        producto = categoria if grupo == "No cobre" else grupo
+        listas[producto, atipico].append(terminos(Celda(*valores)))
     return [(*clave, acumular(lista)) for clave, lista in sorted(listas.items())]
 
 
@@ -150,7 +164,7 @@ def calcular(trabajo: Trabajo) -> Eslabon:
         preparar()
         construir()
         escenarios = {PRINCIPAL: _sumar(con)}
-        partes, productos = _partes(con), _productos(con)
+        partes, productos, tablero = _partes(con), _productos(con), _tablero(con)
         if not consecutivos:
             return Eslabon(actual, escenarios, partes, productos)
 
@@ -198,7 +212,7 @@ def calcular(trabajo: Trabajo) -> Eslabon:
         preparar(f"VALUES {cortos}")
         construir(seis_digitos=True)
         escenarios["6 dígitos"] = _sumar(con)
-    return Eslabon(actual, escenarios, partes, productos)
+    return Eslabon(actual, escenarios, partes, productos, tablero)
 
 
 def calcular_todos(trabajos: list[Trabajo]) -> list[Eslabon]:
@@ -403,6 +417,21 @@ def productos(eslabones: list[Eslabon]) -> Filas:
                 s.cantidad, contribucion(s, parte), contribucion(s, total),
             ))  # fmt: skip
     return registros
+
+
+COLUMNAS_TABLERO = {
+    "anio": "INTEGER", "producto": "VARCHAR", "atipico": "BOOLEAN", "fob_anterior": "DOUBLE",
+    "fob_actual": "DOUBLE", "suma_laspeyres": "DOUBLE", "suma_paasche": "DOUBLE",
+}  # fmt: skip
+
+
+def tablero(eslabones: list[Eslabon]) -> Filas:
+    """Las cuatro sumas del Fisher por año y producto."""
+    return [
+        (e.actual, producto, atipico, s.v0, s.v1, s.v0_r, s.v1_r)
+        for e in eslabones
+        for producto, atipico, s in e.tablero
+    ]
 
 
 COLUMNAS_ROBUSTEZ = {

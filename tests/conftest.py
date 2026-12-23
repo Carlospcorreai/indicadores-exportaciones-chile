@@ -77,9 +77,10 @@ def conexion(tmp_path: Path, parametros: dict[str, Any]) -> Any:
             )
             con.executemany("INSERT INTO c VALUES (?, ?, ?, ?)", CORRELACION)
             con.table("c").write_parquet(str(referencias / "correlacion_arancel.parquet"))
-            con.execute("CREATE TABLE p (version INTEGER, codigo VARCHAR, nivel_2 VARCHAR)")
+            con.execute("CREATE TABLE p (version INTEGER, codigo VARCHAR, nivel_2 VARCHAR, "
+                "nivel_1 VARCHAR)")
             con.executemany(
-                "INSERT INTO p VALUES (?, ?, ?)",
+                "INSERT INTO p VALUES (?, ?, ?, 'Sector')",
                 [(v, c, n) for v in (2012, 2017, 2022) for c, n in CLASIFICADOR],
             )
             con.table("p").write_parquet(str(referencias / "dim_producto.parquet"))

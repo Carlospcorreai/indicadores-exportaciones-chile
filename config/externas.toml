@@ -1,5 +1,6 @@
 # Series externas, solo para contrastar los índices. No entran al cálculo
-# principal. Los datos quedan en data/ y no se publican.
+# principal. Los archivos quedan en data/. El tablero publica las series anuales
+# de [comparables], con la atribución que pide cada fuente.
 
 [banco_mundial]
 # Commodity Price Data. La página del Banco Mundial enlaza la licencia CC BY 4.0.
@@ -11,8 +12,8 @@ columna = "Copper"
 unidad = "($/mt)"
 
 [banco_central]
-# Índice de precios de exportaciones, trimestral, 2018 = 100. Revisar las
-# condiciones de uso antes de publicar cualquier cifra.
+# Índice de precios de exportaciones, trimestral, 2018 = 100. Sus condiciones
+# permiten publicar y adaptar los datos si se cita al Banco Central.
 pagina = "https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_BDP/MN_BDP42/BP6M_IND_EXPORT_CR2018_B"
 
 [banco_central.series]
@@ -20,3 +21,99 @@ pagina = "https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_BDP/MN_BDP42/BP6M_IN
 "F068.U23.INP.A2.0.C.Z.Z.Z.Z.Z.18.0.T" = "Cobre refinado"
 "F068.U23.INP.A3.0.C.Z.Z.Z.Z.Z.18.0.T" = "Concentrados de cobre"
 "F068.U23.INP.Z.0.C.Z.Z.Z.Z.Z.18.0.T" = "Total"
+
+# Productos del tablero que tienen una serie anual comparable. "productos" usa los
+# nombres del clasificador de Aduanas y "sector" incluye todo un sector.
+#
+# Solo se compara con el Banco Central si el valor nominal de ambas fuentes se
+# parece: el índice 2018 = 100 difiere en promedio hasta 10 puntos en 2013-2025.
+# Por eso quedan fuera oro (54), otro cobre (15) y óxidos de molibdeno (12). La
+# regla se fijó antes de comparar los precios. Tampoco está la plata: sus celdas
+# comparables cubren cerca de 1% del valor en algún año.
+[comparables.paginas]
+precio = "https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_BDP/MN_BDP42/BP6M_IND_EXPORT_A_CR2018_B"
+valor = "https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_BDP/MN_BDP42/BP6M_INV_EXPORT_A_CR2018_B"
+
+[comparables.series]
+precio = "F068.U23.INP.{}.0.C.Z.Z.Z.Z.Z.18.0.A"
+valor = "F068.U23.INV.{}.0.C.Z.Z.Z.Z.Z.18.0.T"
+
+[[comparables.productos]]
+nombre = "Total de bienes"
+productos = ["*"]
+central = "Z"
+
+[[comparables.productos]]
+nombre = "Cobre"
+sector = "Cobre"
+central = "A1"
+mundial = "Copper"
+unidad = "($/mt)"
+
+[[comparables.productos]]
+nombre = "Cobre refinado"
+productos = ["Cobre refinado"]
+central = "A2"
+mundial = "Copper"
+unidad = "($/mt)"
+
+[[comparables.productos]]
+nombre = "Concentrados de cobre"
+productos = ["Concentrados de cobre"]
+central = "A3"
+mundial = "Copper"
+unidad = "($/mt)"
+
+[[comparables.productos]]
+nombre = "Frutas"
+sector = "Frutas y frutos"
+central = "B1"
+
+[[comparables.productos]]
+nombre = "Uvas"
+productos = ["Uvas"]
+central = "B11"
+
+[[comparables.productos]]
+nombre = "Cerezas, duraznos y ciruelas"
+productos = ["Cerezas", "Ciruelas", "Duraznos y nectarinas"]
+central = "B711M"
+
+[[comparables.productos]]
+nombre = "Salmones y truchas"
+productos = ["Salmones y truchas"]
+central = "C1M34"
+
+[[comparables.productos]]
+nombre = "Vinos"
+productos = ["Vinos"]
+central = "C21"
+
+[[comparables.productos]]
+nombre = "Celulosa"
+productos = ["Celulosa"]
+central = "C41"
+
+[[comparables.productos]]
+nombre = "Papel y cartón"
+productos = ["Papel y cartón y sus manufacturas"]
+central = "C48A"
+
+[[comparables.productos]]
+nombre = "Hierro"
+productos = ["Minerales de hierro y sus concentrados"]
+central = "A4"
+mundial = "Iron ore, cfr spot"
+unidad = "($/dmtu)"
+
+[[comparables.productos]]
+nombre = "Oro"
+productos = ["Oro"]
+mundial = "Gold"
+unidad = "($/troy oz)"
+
+[[comparables.productos]]
+nombre = "Harinas de pescado"
+productos = ["Harinas de pescado"]
+mundial = "Fish meal"
+unidad = "($/mt)"

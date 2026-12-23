@@ -68,7 +68,25 @@ def test_enlace_del_banco_mundial_solo_en_su_servidor() -> None:
 def test_registra_una_version_solo_si_cambia(tmp_path: Path) -> None:
     manifiesto = tmp_path / "m.csv"
     estados = [
-        externas._registrar(c, "https://x", tmp_path, manifiesto) for c in (b"a", b"a", b"b")
+        externas._registrar(c, "banco_central", "precios.csv", "https://x", tmp_path, manifiesto) for c in (b"a", b"a", b"b")
     ]
     assert estados == ["nuevos", "sin_cambios", "modificados"]
     assert len(manifiesto.read_text().splitlines()) == 3
+
+
+def test_lee_el_cuadro_anual_y_rechaza_otra_frecuencia() -> None:
+    anual = CUADRO.replace("I.2013", "2013", 1).replace("II.2013", "2014").replace("I2013", "2013")
+    assert externas.leer_cuadro_anual(anual, {"A.1": "A1"}) == [("A1", 2013, 1117.1), ("A1", 2014, 98.5)]
+    with pytest.raises(ErrorExternas, match="no es anual"):
+        externas.leer_cuadro_anual(CUADRO, {"A.1": "A1"})
+    with pytest.raises(ErrorExternas, match="no es trimestral"):
+        externas.leer_cuadro(anual, {"A.1": "A1"})
+
+
+def test_el_anio_incompleto_usa_los_mismos_meses() -> None:
+    # 2019: 100 los primeros seis meses y 200 el resto. 2020: 150 en dos meses.
+    precio = [(2019, m, 100.0 if m <= 6 else 200.0) for m in range(1, 13)]
+    precio += [(2020, 1, 150.0), (2020, 2, 150.0)]
+    assert externas.promedio_anual(precio, 2019, 2020, 2) == [(2019, 150.0), (2020, 225.0)]
+    with pytest.raises(ErrorExternas, match="falta el precio"):
+        externas.promedio_anual(precio, 2019, 2020, 3)

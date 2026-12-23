@@ -10,7 +10,7 @@ from typing import Any
 
 import duckdb
 
-from expochile import descarga, graficos
+from expochile import descarga, graficos, tablero
 
 SUMAS = "SHA256SUMS"
 PRODUCTOS = 9
@@ -73,10 +73,25 @@ CONSULTAS = {
             round(fob_provisorio_usd, 2) AS fob_provisorio_usd
         FROM provisorios ORDER BY ALL
     """,
+    "tablero_fob": """
+        SELECT anio, meses, sector, producto, round(COLUMNS([
+            'fob_usd', 'fob_mismos_meses_anio_anterior_usd']), 2)
+        FROM tablero_fob ORDER BY ALL
+    """,
+    "tablero_sumas": """
+        SELECT anio, producto, atipico, round(COLUMNS([
+            'fob_anterior', 'fob_actual', 'suma_laspeyres', 'suma_paasche']), 2)
+        FROM tablero_sumas ORDER BY ALL
+    """,
+    "comparables": """
+        SELECT comparable, fuente, medida, anio, round(valor, 6) AS valor
+        FROM comparables ORDER BY ALL
+    """,
 }
 ORIGEN = {
-    "serie": ["resumen_anual", "provisorios"],
-    "indices": ["anual", "descomposicion", "robustez", "directa", "productos", "contrastes"],
+    "serie": ["resumen_anual", "provisorios", "tablero_fob"],
+    "indices": ["anual", "descomposicion", "robustez", "directa", "productos", "contrastes",
+                "tablero_sumas", "comparables"],  # fmt: skip
 }
 
 
@@ -178,6 +193,16 @@ class Lector:
                  if (f["anio"], f["semestre"], f["grupo"]) == (anio, semestre, "Cobre"))  # fmt: skip
         return f["fob_provisorio_usd"] / f["fob_usd"]
 
+    def concentrados(self, desde: int, hasta: int) -> tuple[float, float]:
+        """Precio de los concentrados entre dos años: este índice y el del Banco Central."""
+        nombre = "Concentrados de cobre"
+        propio = [self.indice(nombre, a)["ivu_encadenado"] for a in (desde, hasta)]
+        central = {
+            f["anio"]: f["valor"] for f in self.datos["comparables"]
+            if (f["comparable"], f["fuente"], f["medida"]) == (nombre, "Banco Central", "precio")
+        }  # fmt: skip
+        return propio[1] / propio[0], central[hasta] / central[desde]
+
     def categorias(self) -> list[dict[str, Any]]:
         """Categorías no cobre con mayor efecto, sumadas en el tramo de la respuesta."""
         sumas: dict[str, dict[str, Any]] = {}
@@ -206,6 +231,7 @@ def revisar_lectura(x: Lector) -> None:
     signos = all(f["efecto_valor_unitario"] > 0 and f["efecto_cantidad"] > 0
                  for f in x.variantes("Total", x.tramo))  # fmt: skip
     respuesta = x.respuesta
+    concentrados = x.concentrados(2013, 2016)
     afirmaciones = {
         "en cobre domina el valor unitario, en todas las variantes":
             cobre["valor_unitario"] > cobre["cantidad"] > 0 and robusta("Total cobre"),
@@ -223,6 +249,8 @@ def revisar_lectura(x: Lector) -> None:
         "Laspeyres y Paasche se alejan en todos los años de no cobre y en ninguno de cobre":
             all(f["marcado"] == (f["subindice"] == "No cobre") for f in x.datos["indices"]
                 if f["variante"] == "principal" and f["subindice"] in ("No cobre", "Total cobre")),
+        "en concentrados el valor unitario baja más que el índice del Banco Central en 2013-2016":
+            concentrados[0] < concentrados[1] < 1,
         "las tres categorías con mayor efecto cantidad son cerezas, litio y salmones":
             [c["categoria"] for c in sorted(x.categorias(), key=lambda c: -c["cantidad"])[:3]]
             == ["Cerezas", "Litio", "Salmones y truchas"],
@@ -295,6 +323,8 @@ def variables(x: Lector, parametros: dict[str, Any], corte: str) -> dict[str, st
     for fila in x.datos["contrastes"]:
         if fila["fuente"] == "Banco Mundial" and fila["variante"] == "principal":
             v["bm_correlacion"] = numero(fila["correlacion"], 2)
+    propio, central = x.concentrados(2013, 2016)
+    v["concentrados_baja"], v["concentrados_baja_bc"] = pct(1 - propio), pct(1 - central)
     coberturas = [
         min(f["cobertura_anterior"], f["cobertura_actual"])
         for f in x.datos["descomposicion"] if f["subindice"] == "No cobre"
@@ -384,7 +414,11 @@ def revisar_texto(texto: str, cifras: dict[str, str], incluidos: set[str]) -> No
 
 
 def preparar(
-    parametros: dict[str, Any], indicadores: Path, manifiesto: Path, carpeta: Path
+    parametros: dict[str, Any],
+    indicadores: Path,
+    manifiesto: Path,
+    carpeta: Path,
+    comparables: list[dict[str, Any]],
 ) -> list[str]:
     """Deja en informe/ todo lo que Quarto necesita. Devuelve las tablas que cambiaron."""
     datos, cambios = publicar_datos(indicadores, carpeta / "datos")
@@ -401,5 +435,7 @@ def preparar(
     (carpeta / "_cuadros").mkdir(exist_ok=True)
     for nombre, tabla in tablas.items():
         (carpeta / "_cuadros" / f"{nombre}.md").write_text(tabla, encoding="utf-8")
+    contenido = tablero.armar(datos, parametros, comparables, cifras["ultimo_mes"])
+    (carpeta / "_tablero.html").write_text(tablero.pagina(contenido), encoding="utf-8")
     graficos.dibujar(datos | {"categorias_acumuladas": x.categorias()}, carpeta / "graficos")
     return cambios

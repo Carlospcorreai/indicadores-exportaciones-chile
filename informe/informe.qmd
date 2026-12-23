@@ -10,6 +10,7 @@ format:
     toc-title: "Contenido"
     css: estilo.css
     title-block-banner: false
+    include-after-body: _tablero.html
 ---
 
 ::: respuesta
@@ -19,6 +20,16 @@ En cobre, el valor unitario explica {{< var cobre_vu_pct >}} del aumento. En no 
 :::
 
 "Precio" se aproxima aquí con el valor unitario: dólares por kilo u otra unidad, para el mismo producto, país de destino y mes. El valor unitario también cambia con la calidad, la ley del mineral y la mezcla de productos. El cálculo describe el aumento y no identifica sus causas.
+
+## Tablero de exportaciones reales
+
+El valor real es el valor nominal dividido por el índice de valor unitario (IVU) de los productos elegidos. Muestra cuánto cambió la cantidad exportada, medida en dólares de un mismo año.
+
+:::: {.column-page}
+```{=html}
+<div id="tablero"><p>El tablero necesita JavaScript. Los datos están en la carpeta informe/datos del repositorio.</p></div>
+```
+::::
 
 ## Exportaciones
 
@@ -147,7 +158,7 @@ Estas cifras pueden cambiar. Gran parte del cobre se vende con un precio que se 
 {{< include _cuadros/contraste.md >}}
 :::
 
-El total se acerca al índice del Banco Central cuando se excluyen los atípicos. En concentrados, la distancia es mayor y no está explicada; los precios provisorios son una causa posible.
+El total se acerca al índice del Banco Central cuando se excluyen los atípicos. En concentrados, la distancia es mayor: entre 2013 y 2016 este índice baja {{< var concentrados_baja >}} y el del Banco Central, {{< var concentrados_baja_bc >}}. La causa no está establecida. El [tablero](#tablero-de-exportaciones-reales) compara más productos.
 
 **Límites**
 
@@ -163,6 +174,7 @@ El total se acerca al índice del Banco Central cuando se excluyen los atípicos
 3. Los índices usan la fórmula de Fisher, ponderada por valor FOB y encadenada por año, según el manual de índices de precios de exportación del FMI.
 4. Los cambios del arancel de 2017, 2020 y 2022 se tratan con familias de códigos vinculados.
 5. Las celdas comparables cubren al menos {{< var cobertura_min >}} del valor de los bienes no cobre en cada par de años.
+6. El tablero divide el valor nominal de los productos elegidos por su índice de Fisher. Lo recalcula para cada selección, y aplica el mismo índice a la parte sin celda comparable.
 
 El detalle está en la [metodología](https://github.com/Carlospcorreai/indicadores-exportaciones-chile/blob/main/METODOLOGIA_IVU.md) y en los [resultados completos](https://github.com/Carlospcorreai/indicadores-exportaciones-chile/blob/main/docs/indices_2012_2026.md).
 
@@ -170,6 +182,6 @@ El detalle está en la [metodología](https://github.com/Carlospcorreai/indicado
 
 - **Servicio Nacional de Aduanas de Chile:** operaciones de salida 2012–2026, descargadas hasta el {{< var corte >}}. Aduanas puede reemplazar sus archivos; el proyecto registra la huella digital (SHA-256) de cada uno.
 - **Banco Mundial:** [Commodity Price Data (The Pink Sheet)](https://www.worldbank.org/en/research/commodity-markets), con licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-- **Banco Central de Chile:** [Base de Datos Estadísticos](https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_BDP/MN_BDP42/BP6M_IND_EXPORT_CR2018_B), [Boletín Estadístico del 7 de enero de 2026](https://si3.bcentral.cl/estadisticas/Principal1/enlaces/Informes/BOLETIN/pdf/BE20260107.pdf) y [Anuario de Balanza de Pagos 2025](https://si3.bcentral.cl/estadisticas/Principal1/Informes/AnuarioBDP/pdf/Anuario_BDP_2025.pdf), tabla 4. La información de origen es propiedad del Banco Central. Las variaciones y comparaciones calculadas con ella son responsabilidad exclusiva de este informe.
+- **Banco Central de Chile:** [Base de Datos Estadísticos](https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_BDP/MN_BDP42/BP6M_IND_EXPORT_CR2018_B), [Boletín Estadístico del 7 de enero de 2026](https://si3.bcentral.cl/estadisticas/Principal1/enlaces/Informes/BOLETIN/pdf/BE20260107.pdf) y [Anuario de Balanza de Pagos 2025](https://si3.bcentral.cl/estadisticas/Principal1/Informes/AnuarioBDP/pdf/Anuario_BDP_2025.pdf), tabla 4. La información de origen es propiedad del Banco Central. Las variaciones, los valores reales y las comparaciones calculadas con ella son responsabilidad exclusiva de este informe.
 
 Las [tablas agregadas](https://github.com/Carlospcorreai/indicadores-exportaciones-chile/tree/main/informe/datos) que sostienen las cifras propias y el [código](https://github.com/Carlospcorreai/indicadores-exportaciones-chile) están en GitHub.

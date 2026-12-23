@@ -132,6 +132,16 @@ def test_indicadores(conexion, filas, tmp_path):
         ("discontinuado", "74031100", "A"), ("discontinuado", "84749090", "A"),
         ("nuevo", "08061010", "B"), ("nuevo", "28369130", "A"), ("nuevo", "74031100", "B"),
     ]  # fmt: skip
+    assert leer("tablero_fob", "sector, producto, fob_usd FROM @ WHERE anio = 2024 ORDER BY ALL") == [
+        ("Cobre", "Cobre refinado", 800.0), ("Sector", "Litio", 30.0),
+        ("Sector", "Resto No minería", 0.0), ("Sector", "Uvas", 220.0),
+    ]  # fmt: skip
+    # Los mismos meses del año anterior suman lo exportado en ese año.
+    assert leer(
+        "tablero_fob",
+        "sum(fob_mismos_meses_anio_anterior_usd) FILTER (anio = 2024) = "
+        "sum(fob_usd) FILTER (anio = 2023) FROM @",
+    ) == [(True,)]
     assert (tmp_path / "valor_peso.csv").exists()
 
 

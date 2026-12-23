@@ -1,0 +1,403 @@
+comparable,fuente,medida,anio,valor
+Celulosa,Banco Central,precio,2013,79.1
+Celulosa,Banco Central,precio,2014,79.3
+Celulosa,Banco Central,precio,2015,76.4
+Celulosa,Banco Central,precio,2016,66.6
+Celulosa,Banco Central,precio,2017,77.2
+Celulosa,Banco Central,precio,2018,100.0
+Celulosa,Banco Central,precio,2019,74.4
+Celulosa,Banco Central,precio,2020,62.7
+Celulosa,Banco Central,precio,2021,88.0
+Celulosa,Banco Central,precio,2022,99.9
+Celulosa,Banco Central,precio,2023,80.9
+Celulosa,Banco Central,precio,2024,86.9
+Celulosa,Banco Central,precio,2025,76.0
+Celulosa,Banco Central,valor,2013,76.7
+Celulosa,Banco Central,valor,2014,78.9
+Celulosa,Banco Central,valor,2015,70.2
+Celulosa,Banco Central,valor,2016,66.0
+Celulosa,Banco Central,valor,2017,73.9
+Celulosa,Banco Central,valor,2018,100.0
+Celulosa,Banco Central,valor,2019,73.0
+Celulosa,Banco Central,valor,2020,57.5
+Celulosa,Banco Central,valor,2021,82.3
+Celulosa,Banco Central,valor,2022,88.3
+Celulosa,Banco Central,valor,2023,76.4
+Celulosa,Banco Central,valor,2024,96.8
+Celulosa,Banco Central,valor,2025,87.0
+"Cerezas, duraznos y ciruelas",Banco Central,precio,2013,107.5
+"Cerezas, duraznos y ciruelas",Banco Central,precio,2014,115.3
+"Cerezas, duraznos y ciruelas",Banco Central,precio,2015,89.6
+"Cerezas, duraznos y ciruelas",Banco Central,precio,2016,100.0
+"Cerezas, duraznos y ciruelas",Banco Central,precio,2017,99.6
+"Cerezas, duraznos y ciruelas",Banco Central,precio,2018,100.0
+"Cerezas, duraznos y ciruelas",Banco Central,precio,2019,114.2
+"Cerezas, duraznos y ciruelas",Banco Central,precio,2020,108.8
+"Cerezas, duraznos y ciruelas",Banco Central,precio,2021,89.7
+"Cerezas, duraznos y ciruelas",Banco Central,precio,2022,88.4
+"Cerezas, duraznos y ciruelas",Banco Central,precio,2023,107.1
+"Cerezas, duraznos y ciruelas",Banco Central,precio,2024,106.8
+"Cerezas, duraznos y ciruelas",Banco Central,precio,2025,78.9
+"Cerezas, duraznos y ciruelas",Banco Central,valor,2013,46.1
+"Cerezas, duraznos y ciruelas",Banco Central,valor,2014,55.3
+"Cerezas, duraznos y ciruelas",Banco Central,valor,2015,52.3
+"Cerezas, duraznos y ciruelas",Banco Central,valor,2016,78.1
+"Cerezas, duraznos y ciruelas",Banco Central,valor,2017,56.7
+"Cerezas, duraznos y ciruelas",Banco Central,valor,2018,100.0
+"Cerezas, duraznos y ciruelas",Banco Central,valor,2019,135.8
+"Cerezas, duraznos y ciruelas",Banco Central,valor,2020,132.2
+"Cerezas, duraznos y ciruelas",Banco Central,valor,2021,149.6
+"Cerezas, duraznos y ciruelas",Banco Central,valor,2022,177.0
+"Cerezas, duraznos y ciruelas",Banco Central,valor,2023,200.6
+"Cerezas, duraznos y ciruelas",Banco Central,valor,2024,276.0
+"Cerezas, duraznos y ciruelas",Banco Central,valor,2025,257.9
+Cobre,Banco Central,precio,2013,111.5
+Cobre,Banco Central,precio,2014,102.4
+Cobre,Banco Central,precio,2015,82.6
+Cobre,Banco Central,precio,2016,79.7
+Cobre,Banco Central,precio,2017,100.3
+Cobre,Banco Central,precio,2018,100.0
+Cobre,Banco Central,precio,2019,92.6
+Cobre,Banco Central,precio,2020,107.9
+Cobre,Banco Central,precio,2021,153.0
+Cobre,Banco Central,precio,2022,134.7
+Cobre,Banco Central,precio,2023,132.8
+Cobre,Banco Central,precio,2024,149.5
+Cobre,Banco Central,precio,2025,174.3
+Cobre,Banco Central,valor,2013,112.0
+Cobre,Banco Central,valor,2014,104.6
+Cobre,Banco Central,valor,2015,84.1
+Cobre,Banco Central,valor,2016,78.4
+Cobre,Banco Central,valor,2017,95.5
+Cobre,Banco Central,valor,2018,100.0
+Cobre,Banco Central,valor,2019,91.5
+Cobre,Banco Central,valor,2020,108.0
+Cobre,Banco Central,valor,2021,147.6
+Cobre,Banco Central,valor,2022,123.0
+Cobre,Banco Central,valor,2023,119.6
+Cobre,Banco Central,valor,2024,140.0
+Cobre,Banco Central,valor,2025,164.7
+Cobre,Banco Mundial,precio,2012,7962.25
+Cobre,Banco Mundial,precio,2013,7332.083333
+Cobre,Banco Mundial,precio,2014,6863.25
+Cobre,Banco Mundial,precio,2015,5510.5
+Cobre,Banco Mundial,precio,2016,4868.0
+Cobre,Banco Mundial,precio,2017,6170.166667
+Cobre,Banco Mundial,precio,2018,6529.916667
+Cobre,Banco Mundial,precio,2019,6009.916667
+Cobre,Banco Mundial,precio,2020,6173.833333
+Cobre,Banco Mundial,precio,2021,9317.083333
+Cobre,Banco Mundial,precio,2022,8822.25
+Cobre,Banco Mundial,precio,2023,8490.333333
+Cobre,Banco Mundial,precio,2024,9142.0
+Cobre,Banco Mundial,precio,2025,9947.416667
+Cobre,Banco Mundial,precio,2026,13730.401176
+Cobre refinado,Banco Central,precio,2013,112.2
+Cobre refinado,Banco Central,precio,2014,104.1
+Cobre refinado,Banco Central,precio,2015,83.8
+Cobre refinado,Banco Central,precio,2016,77.9
+Cobre refinado,Banco Central,precio,2017,98.1
+Cobre refinado,Banco Central,precio,2018,100.0
+Cobre refinado,Banco Central,precio,2019,93.3
+Cobre refinado,Banco Central,precio,2020,98.9
+Cobre refinado,Banco Central,precio,2021,148.1
+Cobre refinado,Banco Central,precio,2022,135.4
+Cobre refinado,Banco Central,precio,2023,131.5
+Cobre refinado,Banco Central,precio,2024,144.8
+Cobre refinado,Banco Central,precio,2025,164.0
+Cobre refinado,Banco Central,valor,2013,122.5
+Cobre refinado,Banco Central,valor,2014,115.5
+Cobre refinado,Banco Central,valor,2015,92.1
+Cobre refinado,Banco Central,valor,2016,83.6
+Cobre refinado,Banco Central,valor,2017,95.9
+Cobre refinado,Banco Central,valor,2018,100.0
+Cobre refinado,Banco Central,valor,2019,86.9
+Cobre refinado,Banco Central,valor,2020,94.7
+Cobre refinado,Banco Central,valor,2021,135.4
+Cobre refinado,Banco Central,valor,2022,119.1
+Cobre refinado,Banco Central,valor,2023,110.0
+Cobre refinado,Banco Central,valor,2024,112.0
+Cobre refinado,Banco Central,valor,2025,113.7
+Cobre refinado,Banco Mundial,precio,2012,7962.25
+Cobre refinado,Banco Mundial,precio,2013,7332.083333
+Cobre refinado,Banco Mundial,precio,2014,6863.25
+Cobre refinado,Banco Mundial,precio,2015,5510.5
+Cobre refinado,Banco Mundial,precio,2016,4868.0
+Cobre refinado,Banco Mundial,precio,2017,6170.166667
+Cobre refinado,Banco Mundial,precio,2018,6529.916667
+Cobre refinado,Banco Mundial,precio,2019,6009.916667
+Cobre refinado,Banco Mundial,precio,2020,6173.833333
+Cobre refinado,Banco Mundial,precio,2021,9317.083333
+Cobre refinado,Banco Mundial,precio,2022,8822.25
+Cobre refinado,Banco Mundial,precio,2023,8490.333333
+Cobre refinado,Banco Mundial,precio,2024,9142.0
+Cobre refinado,Banco Mundial,precio,2025,9947.416667
+Cobre refinado,Banco Mundial,precio,2026,13730.401176
+Concentrados de cobre,Banco Central,precio,2013,110.1
+Concentrados de cobre,Banco Central,precio,2014,99.8
+Concentrados de cobre,Banco Central,precio,2015,80.5
+Concentrados de cobre,Banco Central,precio,2016,80.8
+Concentrados de cobre,Banco Central,precio,2017,102.4
+Concentrados de cobre,Banco Central,precio,2018,100.0
+Concentrados de cobre,Banco Central,precio,2019,92.0
+Concentrados de cobre,Banco Central,precio,2020,115.7
+Concentrados de cobre,Banco Central,precio,2021,157.6
+Concentrados de cobre,Banco Central,precio,2022,134.4
+Concentrados de cobre,Banco Central,precio,2023,133.9
+Concentrados de cobre,Banco Central,precio,2024,153.1
+Concentrados de cobre,Banco Central,precio,2025,182.1
+Concentrados de cobre,Banco Central,valor,2013,92.3
+Concentrados de cobre,Banco Central,valor,2014,87.5
+Concentrados de cobre,Banco Central,valor,2015,72.0
+Concentrados de cobre,Banco Central,valor,2016,69.3
+Concentrados de cobre,Banco Central,valor,2017,91.8
+Concentrados de cobre,Banco Central,valor,2018,100.0
+Concentrados de cobre,Banco Central,valor,2019,97.7
+Concentrados de cobre,Banco Central,valor,2020,120.3
+Concentrados de cobre,Banco Central,valor,2021,161.0
+Concentrados de cobre,Banco Central,valor,2022,125.5
+Concentrados de cobre,Banco Central,valor,2023,130.3
+Concentrados de cobre,Banco Central,valor,2024,168.9
+Concentrados de cobre,Banco Central,valor,2025,215.2
+Concentrados de cobre,Banco Mundial,precio,2012,7962.25
+Concentrados de cobre,Banco Mundial,precio,2013,7332.083333
+Concentrados de cobre,Banco Mundial,precio,2014,6863.25
+Concentrados de cobre,Banco Mundial,precio,2015,5510.5
+Concentrados de cobre,Banco Mundial,precio,2016,4868.0
+Concentrados de cobre,Banco Mundial,precio,2017,6170.166667
+Concentrados de cobre,Banco Mundial,precio,2018,6529.916667
+Concentrados de cobre,Banco Mundial,precio,2019,6009.916667
+Concentrados de cobre,Banco Mundial,precio,2020,6173.833333
+Concentrados de cobre,Banco Mundial,precio,2021,9317.083333
+Concentrados de cobre,Banco Mundial,precio,2022,8822.25
+Concentrados de cobre,Banco Mundial,precio,2023,8490.333333
+Concentrados de cobre,Banco Mundial,precio,2024,9142.0
+Concentrados de cobre,Banco Mundial,precio,2025,9947.416667
+Concentrados de cobre,Banco Mundial,precio,2026,13730.401176
+Frutas,Banco Central,precio,2013,104.7
+Frutas,Banco Central,precio,2014,113.8
+Frutas,Banco Central,precio,2015,100.0
+Frutas,Banco Central,precio,2016,102.0
+Frutas,Banco Central,precio,2017,103.0
+Frutas,Banco Central,precio,2018,100.0
+Frutas,Banco Central,precio,2019,103.7
+Frutas,Banco Central,precio,2020,101.2
+Frutas,Banco Central,precio,2021,93.6
+Frutas,Banco Central,precio,2022,86.1
+Frutas,Banco Central,precio,2023,101.8
+Frutas,Banco Central,precio,2024,109.1
+Frutas,Banco Central,precio,2025,91.4
+Frutas,Banco Central,valor,2013,80.7
+Frutas,Banco Central,valor,2014,82.7
+Frutas,Banco Central,valor,2015,78.5
+Frutas,Banco Central,valor,2016,91.3
+Frutas,Banco Central,valor,2017,87.5
+Frutas,Banco Central,valor,2018,100.0
+Frutas,Banco Central,valor,2019,106.4
+Frutas,Banco Central,valor,2020,100.1
+Frutas,Banco Central,valor,2021,105.1
+Frutas,Banco Central,valor,2022,102.6
+Frutas,Banco Central,valor,2023,115.6
+Frutas,Banco Central,valor,2024,145.3
+Frutas,Banco Central,valor,2025,147.9
+Harinas de pescado,Banco Mundial,precio,2012,1527.75
+Harinas de pescado,Banco Mundial,precio,2013,1750.75
+Harinas de pescado,Banco Mundial,precio,2014,1680.5
+Harinas de pescado,Banco Mundial,precio,2015,1554.25
+Harinas de pescado,Banco Mundial,precio,2016,1490.666667
+Harinas de pescado,Banco Mundial,precio,2017,1367.083333
+Harinas de pescado,Banco Mundial,precio,2018,1525.0
+Harinas de pescado,Banco Mundial,precio,2019,1447.916667
+Harinas de pescado,Banco Mundial,precio,2020,1432.75
+Harinas de pescado,Banco Mundial,precio,2021,1480.833333
+Harinas de pescado,Banco Mundial,precio,2022,1595.5
+Harinas de pescado,Banco Mundial,precio,2023,1814.833333
+Harinas de pescado,Banco Mundial,precio,2024,1699.083333
+Harinas de pescado,Banco Mundial,precio,2025,1706.083333
+Harinas de pescado,Banco Mundial,precio,2026,2277.796909
+Hierro,Banco Central,precio,2013,169.8
+Hierro,Banco Central,precio,2014,119.9
+Hierro,Banco Central,precio,2015,68.2
+Hierro,Banco Central,precio,2016,79.6
+Hierro,Banco Central,precio,2017,96.6
+Hierro,Banco Central,precio,2018,100.0
+Hierro,Banco Central,precio,2019,124.3
+Hierro,Banco Central,precio,2020,160.0
+Hierro,Banco Central,precio,2021,204.9
+Hierro,Banco Central,precio,2022,154.5
+Hierro,Banco Central,precio,2023,155.0
+Hierro,Banco Central,precio,2024,135.3
+Hierro,Banco Central,precio,2025,134.4
+Hierro,Banco Central,valor,2013,142.5
+Hierro,Banco Central,valor,2014,113.7
+Hierro,Banco Central,valor,2015,68.9
+Hierro,Banco Central,valor,2016,88.0
+Hierro,Banco Central,valor,2017,103.5
+Hierro,Banco Central,valor,2018,100.0
+Hierro,Banco Central,valor,2019,66.4
+Hierro,Banco Central,valor,2020,175.6
+Hierro,Banco Central,valor,2021,232.0
+Hierro,Banco Central,valor,2022,165.3
+Hierro,Banco Central,valor,2023,177.9
+Hierro,Banco Central,valor,2024,147.4
+Hierro,Banco Central,valor,2025,133.5
+Hierro,Banco Mundial,precio,2012,128.508333
+Hierro,Banco Mundial,precio,2013,135.366667
+Hierro,Banco Mundial,precio,2014,96.958333
+Hierro,Banco Mundial,precio,2015,55.866667
+Hierro,Banco Mundial,precio,2016,58.425
+Hierro,Banco Mundial,precio,2017,71.758333
+Hierro,Banco Mundial,precio,2018,69.766667
+Hierro,Banco Mundial,precio,2019,93.858333
+Hierro,Banco Mundial,precio,2020,108.933333
+Hierro,Banco Mundial,precio,2021,161.7
+Hierro,Banco Mundial,precio,2022,121.3
+Hierro,Banco Mundial,precio,2023,120.591667
+Hierro,Banco Mundial,precio,2024,109.408333
+Hierro,Banco Mundial,precio,2025,100.183333
+Hierro,Banco Mundial,precio,2026,100.210716
+Oro,Banco Mundial,precio,2012,1669.583333
+Oro,Banco Mundial,precio,2013,1411.666667
+Oro,Banco Mundial,precio,2014,1265.583333
+Oro,Banco Mundial,precio,2015,1160.75
+Oro,Banco Mundial,precio,2016,1249.0
+Oro,Banco Mundial,precio,2017,1257.5
+Oro,Banco Mundial,precio,2018,1269.25
+Oro,Banco Mundial,precio,2019,1392.583333
+Oro,Banco Mundial,precio,2020,1770.25
+Oro,Banco Mundial,precio,2021,1799.583333
+Oro,Banco Mundial,precio,2022,1800.75
+Oro,Banco Mundial,precio,2023,1942.75
+Oro,Banco Mundial,precio,2024,2387.583333
+Oro,Banco Mundial,precio,2025,3441.5
+Oro,Banco Mundial,precio,2026,4549.155181
+Papel y cartón,Banco Central,precio,2013,109.4
+Papel y cartón,Banco Central,precio,2014,109.8
+Papel y cartón,Banco Central,precio,2015,103.9
+Papel y cartón,Banco Central,precio,2016,98.1
+Papel y cartón,Banco Central,precio,2017,97.4
+Papel y cartón,Banco Central,precio,2018,100.0
+Papel y cartón,Banco Central,precio,2019,97.7
+Papel y cartón,Banco Central,precio,2020,91.1
+Papel y cartón,Banco Central,precio,2021,99.8
+Papel y cartón,Banco Central,precio,2022,116.9
+Papel y cartón,Banco Central,precio,2023,127.1
+Papel y cartón,Banco Central,precio,2024,114.4
+Papel y cartón,Banco Central,precio,2025,113.9
+Papel y cartón,Banco Central,valor,2013,114.9
+Papel y cartón,Banco Central,valor,2014,108.6
+Papel y cartón,Banco Central,valor,2015,96.0
+Papel y cartón,Banco Central,valor,2016,87.0
+Papel y cartón,Banco Central,valor,2017,88.5
+Papel y cartón,Banco Central,valor,2018,100.0
+Papel y cartón,Banco Central,valor,2019,94.5
+Papel y cartón,Banco Central,valor,2020,97.3
+Papel y cartón,Banco Central,valor,2021,89.5
+Papel y cartón,Banco Central,valor,2022,111.7
+Papel y cartón,Banco Central,valor,2023,108.7
+Papel y cartón,Banco Central,valor,2024,105.3
+Papel y cartón,Banco Central,valor,2025,96.0
+Salmones y truchas,Banco Central,precio,2013,81.3
+Salmones y truchas,Banco Central,precio,2014,94.4
+Salmones y truchas,Banco Central,precio,2015,73.1
+Salmones y truchas,Banco Central,precio,2016,90.2
+Salmones y truchas,Banco Central,precio,2017,107.1
+Salmones y truchas,Banco Central,precio,2018,100.0
+Salmones y truchas,Banco Central,precio,2019,97.1
+Salmones y truchas,Banco Central,precio,2020,77.6
+Salmones y truchas,Banco Central,precio,2021,91.5
+Salmones y truchas,Banco Central,precio,2022,112.1
+Salmones y truchas,Banco Central,precio,2023,107.0
+Salmones y truchas,Banco Central,precio,2024,105.3
+Salmones y truchas,Banco Central,precio,2025,101.5
+Salmones y truchas,Banco Central,valor,2013,67.7
+Salmones y truchas,Banco Central,valor,2014,83.7
+Salmones y truchas,Banco Central,valor,2015,68.1
+Salmones y truchas,Banco Central,valor,2016,75.0
+Salmones y truchas,Banco Central,valor,2017,89.7
+Salmones y truchas,Banco Central,valor,2018,100.0
+Salmones y truchas,Banco Central,valor,2019,99.5
+Salmones y truchas,Banco Central,valor,2020,85.6
+Salmones y truchas,Banco Central,valor,2021,100.6
+Salmones y truchas,Banco Central,valor,2022,128.3
+Salmones y truchas,Banco Central,valor,2023,125.7
+Salmones y truchas,Banco Central,valor,2024,124.0
+Salmones y truchas,Banco Central,valor,2025,127.0
+Total de bienes,Banco Central,precio,2013,107.2
+Total de bienes,Banco Central,precio,2014,102.9
+Total de bienes,Banco Central,precio,2015,86.5
+Total de bienes,Banco Central,precio,2016,84.4
+Total de bienes,Banco Central,precio,2017,97.4
+Total de bienes,Banco Central,precio,2018,100.0
+Total de bienes,Banco Central,precio,2019,94.0
+Total de bienes,Banco Central,precio,2020,98.5
+Total de bienes,Banco Central,precio,2021,127.2
+Total de bienes,Banco Central,precio,2022,134.8
+Total de bienes,Banco Central,precio,2023,128.5
+Total de bienes,Banco Central,precio,2024,129.4
+Total de bienes,Banco Central,precio,2025,138.6
+Total de bienes,Banco Central,valor,2013,103.0
+Total de bienes,Banco Central,valor,2014,100.7
+Total de bienes,Banco Central,valor,2015,83.0
+Total de bienes,Banco Central,valor,2016,81.2
+Total de bienes,Banco Central,valor,2017,92.1
+Total de bienes,Banco Central,valor,2018,100.0
+Total de bienes,Banco Central,valor,2019,91.9
+Total de bienes,Banco Central,valor,2020,98.9
+Total de bienes,Banco Central,valor,2021,126.4
+Total de bienes,Banco Central,valor,2022,131.6
+Total de bienes,Banco Central,valor,2023,124.2
+Total de bienes,Banco Central,valor,2024,132.1
+Total de bienes,Banco Central,valor,2025,147.5
+Uvas,Banco Central,precio,2013,108.0
+Uvas,Banco Central,precio,2014,121.8
+Uvas,Banco Central,precio,2015,105.4
+Uvas,Banco Central,precio,2016,116.4
+Uvas,Banco Central,precio,2017,102.7
+Uvas,Banco Central,precio,2018,100.0
+Uvas,Banco Central,precio,2019,112.7
+Uvas,Banco Central,precio,2020,101.0
+Uvas,Banco Central,precio,2021,102.1
+Uvas,Banco Central,precio,2022,87.7
+Uvas,Banco Central,precio,2023,107.6
+Uvas,Banco Central,precio,2024,152.3
+Uvas,Banco Central,precio,2025,104.9
+Uvas,Banco Central,valor,2013,127.7
+Uvas,Banco Central,valor,2014,122.4
+Uvas,Banco Central,valor,2015,110.0
+Uvas,Banco Central,valor,2016,113.7
+Uvas,Banco Central,valor,2017,100.2
+Uvas,Banco Central,valor,2018,100.0
+Uvas,Banco Central,valor,2019,101.7
+Uvas,Banco Central,valor,2020,83.9
+Uvas,Banco Central,valor,2021,75.3
+Uvas,Banco Central,valor,2022,72.1
+Uvas,Banco Central,valor,2023,75.2
+Uvas,Banco Central,valor,2024,110.0
+Uvas,Banco Central,valor,2025,80.2
+Vinos,Banco Central,precio,2013,96.2
+Vinos,Banco Central,precio,2014,95.3
+Vinos,Banco Central,precio,2015,89.2
+Vinos,Banco Central,precio,2016,86.9
+Vinos,Banco Central,precio,2017,91.2
+Vinos,Banco Central,precio,2018,100.0
+Vinos,Banco Central,precio,2019,97.6
+Vinos,Banco Central,precio,2020,94.5
+Vinos,Banco Central,precio,2021,99.6
+Vinos,Banco Central,precio,2022,101.7
+Vinos,Banco Central,precio,2023,102.0
+Vinos,Banco Central,precio,2024,96.2
+Vinos,Banco Central,precio,2025,96.7
+Vinos,Banco Central,valor,2013,94.7
+Vinos,Banco Central,valor,2014,92.9
+Vinos,Banco Central,valor,2015,92.0
+Vinos,Banco Central,valor,2016,92.6
+Vinos,Banco Central,valor,2017,101.0
+Vinos,Banco Central,valor,2018,100.0
+Vinos,Banco Central,valor,2019,96.5
+Vinos,Banco Central,valor,2020,91.1
+Vinos,Banco Central,valor,2021,98.6
+Vinos,Banco Central,valor,2022,95.6
+Vinos,Banco Central,valor,2023,76.4
+Vinos,Banco Central,valor,2024,81.4
+Vinos,Banco Central,valor,2025,76.8

@@ -16,6 +16,7 @@ INDICADORES = [
     "concentracion",
     "nuevos_discontinuados",
     "provisorios",
+    "tablero_fob",
 ]
 
 

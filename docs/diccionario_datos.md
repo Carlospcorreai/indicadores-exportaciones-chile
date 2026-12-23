@@ -101,7 +101,7 @@ Montos en US$ corrientes. `SHA256SUMS` permite comprobar que una nueva corrida d
 
 ### `contrastes.csv`
 
-Resumen de la comparación con series externas. No reproduce las series.
+Resumen de la comparación con series externas, por mes o trimestre.
 
 | Columna | Descripción |
 |---|---|
@@ -118,3 +118,37 @@ Resumen de la comparación con series externas. No reproduce las series.
 | `anio`, `semestre`, `grupo` | Período y grupo |
 | `fob_usd` | Valor exportado |
 | `fob_provisorio_usd` | Parte con precio por definir y sin ajuste todavía |
+
+### `tablero_fob.csv`
+
+| Columna | Descripción |
+|---|---|
+| `anio`, `meses` | Año y meses incluidos |
+| `sector` | Sector del clasificador de Aduanas. El cobre va aparte |
+| `producto` | Categoría del clasificador. El cobre se divide en refinado, concentrados y otro |
+| `fob_usd` | Valor exportado |
+| `fob_mismos_meses_anio_anterior_usd` | Valor de los mismos meses del año anterior |
+
+### `tablero_sumas.csv`
+
+Sumas de las celdas comparables. Se pueden agregar entre productos: el Fisher de cualquier grupo es la raíz de (`suma_laspeyres` / `fob_anterior`) × (`fob_actual` / `suma_paasche`).
+
+| Columna | Descripción |
+|---|---|
+| `anio`, `producto` | Año que se compara con el anterior, y producto |
+| `atipico` | Verdadero para las celdas marcadas como atípicas |
+| `fob_anterior`, `fob_actual` | Valor en cada año, V(t−1) y V(t) |
+| `suma_laspeyres` | Suma de V(t−1) × r, con r como relativo de valor unitario |
+| `suma_paasche` | Suma de V(t) / r |
+
+### `comparables.csv`
+
+Series anuales externas que usa el tablero. Las del Banco Central son propiedad del Banco Central de Chile (Base de Datos Estadísticos). Las del Banco Mundial vienen de Commodity Price Data, con licencia CC BY 4.0.
+
+| Columna | Descripción |
+|---|---|
+| `comparable` | Producto del tablero con el que se compara |
+| `fuente` | Banco Central o Banco Mundial |
+| `medida` | `precio` o `valor` |
+| `anio` | Año |
+| `valor` | Banco Central: índice con 2018 = 100. Banco Mundial: promedio anual en la unidad de origen; el último año, si está incompleto, usa la variación entre los mismos meses |

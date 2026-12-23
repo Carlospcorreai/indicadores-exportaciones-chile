@@ -22,6 +22,7 @@ from expochile import (
     limpieza,
     referencias,
     resultados,
+    tablero,
     validacion,
 )
 from expochile.enlaces import ErrorEnlaces
@@ -209,6 +210,11 @@ def calcular_indices() -> None:
         "mensual": (indices.COLUMNAS_MENSUAL, mensual),
         "productos": (indices.COLUMNAS_PRODUCTOS, indices.productos(eslabones)),
         "robustez": (indices.COLUMNAS_ROBUSTEZ, indices.robustez(anual, parametros)),
+        "tablero_sumas": (indices.COLUMNAS_TABLERO, indices.tablero(eslabones)),
+        "comparables": (
+            externas.COLUMNAS_COMPARABLES,
+            externas.comparables(config, parametros["periodo"], CRUDOS, MANIFIESTO_EXTERNAS),
+        ),
         "directa": (
             indices.COLUMNAS_DIRECTA,
             indices.comparar_directa(anual, directa, parametros),
@@ -229,7 +235,9 @@ def calcular_indices() -> None:
 
 def preparar_informe() -> None:
     """Tablas publicables, cifras, cuadros y gráficos que usa Quarto."""
-    cambios = informe.preparar(configuracion.cargar(), INDICADORES, MANIFIESTO, INFORME)
+    comparables = tablero.cargar_comparables(EXTERNAS)
+    parametros = configuracion.cargar()
+    cambios = informe.preparar(parametros, INDICADORES, MANIFIESTO, INFORME, comparables)
     print(f"Tablas que cambiaron: {', '.join(cambios) if cambios else 'ninguna'}")
 
 
@@ -253,6 +261,7 @@ ERRORES = (
     referencias.ErrorReferencia,
     externas.ErrorExternas,
     informe.ErrorInforme,
+    tablero.ErrorTablero,
 )
 
 

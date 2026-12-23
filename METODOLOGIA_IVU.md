@@ -182,6 +182,14 @@ La comparación directa importa porque el precio del cobre sube y baja, y encade
 
 **Sensibilidades del índice**, de una en una: sin separar por país; año completo en vez de mes; peso bruto en todos los códigos; sin grupo B; sin atípicos; 6 dígitos; cobre con precio internacional. Se presenta el rango de resultados junto a la estimación principal.
 
+**Tablero de exportaciones reales.** El valor real de un grupo de productos es V(t) / [P(t) / P(base)], con P como índice de Fisher encadenado de ese grupo. Las cuatro sumas del Fisher se agregan entre productos, así que cada selección tiene su propio índice exacto.
+
+- El índice de las celdas comparables se aplica a todo el valor del grupo, incluida la parte sin celda comparable y los servicios.
+- Por defecto se excluyen los atípicos. El cambio real con atípicos aparece siempre al lado. **[criterio propio]**
+- El último año, si está incompleto, solo se compara con los mismos meses del anterior.
+- Los valores reales de los productos no suman el valor real del grupo, porque los índices encadenados no son aditivos.
+- Las series del Banco Central se usan solo si su valor nominal se parece al de Aduanas (`config/externas.toml`).
+
 ## 10. Pruebas numéricas con ejemplos del manual
 
 Repliqué estos ejemplos para usarlos como pruebas automáticas.
