@@ -95,11 +95,11 @@ indicadores-exportaciones-chile/
 ├── src/expochile/ configuracion.py  enlaces.py  descarga.py  esquemas.py  limpieza.py  referencias.py  indicadores.py  validacion.py  cli.py
 ├── sql/           un archivo por indicador
 ├── tests/         pruebas con datos sintéticos
-├── docs/          hallazgos_fase1.md  metodologia.md  diccionario_datos.md  validacion.md
-└── informe/       informe.qmd
+├── docs/          resultados por fase, diccionario_datos.md, validacion.md, conciliacion.md
+└── informe/       informe.qmd, datos/ (tablas agregadas con SHA-256), graficos/
 ```
 
-**Comandos:** `make descargar` y `make referencias` ya funcionan. `make all` ejecuta todo y `make actualizar` hace el ciclo mensual.
+**Comandos:** `make all` ejecuta todo y `make actualizar` hace el ciclo mensual. El README describe los demás.
 
 **Actualización sin duplicados**
 1. Leer los enlaces desde la página de Aduanas, sin suponer nombres.
@@ -173,10 +173,10 @@ Los IVU siguen el *Export and Import Price Index Manual* del FMI (2009). El deta
 | **2. Piloto 2024 (terminada)** | Limpieza, indicadores y validación. Se agregan los datos de 2023 para probar el IVU y fijar cantidad, umbrales y cobertura | Criterios del IVU fijados; diferencia de hasta US$ 1 por código y mes contra la tabla mensual oficial, o explicada |
 | **3. Serie 2012–2026 (terminada)** | Dos esquemas, familias arancelarias y conciliación anual | Todas las diferencias documentadas, incluido el −3,34% de 2020 |
 | **4. Valor unitario y cantidad (terminada)** | Fisher, LMDI y sensibilidad según `METODOLOGIA_IVU.md` | Las partes suman la variación total en cada año |
-| **5. Informe y documentos** | Informe Quarto, README y metodología | `make all` reproduce todo desde cero |
+| **5. Informe y documentos (terminada)** | Informe Quarto, README y metodología | `make all` reproduce todo desde cero |
 | **6. Publicación** | Revisión final y GitHub Pages | Tu autorización explícita antes de subir algo |
 
-El piloto está en `docs/piloto_2024.md`. La serie está en `docs/serie_2012_2026.md`. Los índices están en `docs/indices_2012_2026.md`. La fase 5 requiere tu aprobación.
+El piloto está en `docs/piloto_2024.md`. La serie está en `docs/serie_2012_2026.md`. Los índices están en `docs/indices_2012_2026.md`. El informe se compone con `make informe`. La fase 6 requiere tu aprobación.
 
 ## 9. Validación y reproducibilidad
 
@@ -190,7 +190,7 @@ El piloto está en `docs/piloto_2024.md`. La serie está en `docs/serie_2012_202
 **Contraste con cifras oficiales**
 - Monto y peso por código contra las tablas de Aduanas "Exportación por Código Arancelario": por mes desde 2014, y solo por año en 2012 y 2013.
 - Cobre y litio contra "Exportación por Productos".
-- Total y cobre contra el Banco Central, como referencia externa. La prensa atribuye al Banco Central US$ 107.004 MM en 2025, frente a US$ 108.073 MM aquí; falta tomar la cifra desde la fuente y explicar la diferencia de cobertura.
+- Total y cobre contra el Banco Central, como referencia externa. Para 2025 publicó US$ 107.004 MM (Boletín Estadístico del 7 de enero de 2026) y luego US$ 110.363 MM (Anuario de Balanza de Pagos 2025), frente a US$ 108.073 MM aquí. Atribuye la revisión a los informes de variación de valor y a sus estimaciones del precio del cobre.
 - IVU contra el índice de valor unitario de exportaciones del Banco Central, y cátodos contra el precio internacional del cobre.
 - Las diferencias se publican en `docs/validacion.md`. No se ajustan datos para que calcen.
 
@@ -225,9 +225,9 @@ El piloto está en `docs/piloto_2024.md`. La serie está en `docs/serie_2012_202
 
 ## 12. Decisiones pendientes
 
-Para la fase 5: preparar, revisar y aprobar su detalle.
+Para la fase 6: preparar, revisar y aprobar su detalle.
 
-Antes de publicar (fase 6): leer las condiciones de uso del cuadro del Banco Central.
+Antes de publicar: decidir si te registras en la Base de Datos Estadísticos del Banco Central. Sus condiciones permiten publicar y adaptar los datos citando la fuente, y piden estar registrado para utilizarlos.
 
 No bloquean el avance:
 - Si envías la consulta a OIRS sobre reutilización de los datos. Puedo redactarla.
@@ -244,6 +244,7 @@ No bloquean el avance:
 - **Fases 0, 1 y 2:** aprobadas y terminadas el 22 de diciembre de 2026.
 - **Fase 3:** aprobada y terminada el 23 de diciembre de 2026.
 - **Fase 4:** aprobada y terminada el 23 de diciembre de 2026. La respuesta principal cubre 2012–2025; 2025–2026 va aparte y es provisorio. Las series del Banco Mundial y del Banco Central se usan solo como contraste.
+- **Fase 5:** aprobada y terminada el 23 de diciembre de 2026. Los gráficos usan `matplotlib` y el contraste con el Banco Central va en el informe, con la atribución que exigen sus condiciones.
 - **Criterios del IVU:** fijados antes de calcular el índice (`METODOLOGIA_IVU.md`, sección 11).
 - **Ajustes tardíos:** el archivo es el cálculo principal y las cifras oficiales revisadas son la sensibilidad (por código y mes en 2018–2021, por código y año en 2022–2024). Si difieren más de 1 punto, se muestran ambas. Aprobado el 23 de diciembre de 2026.
 - **Frecuencia:** trimestres para no cobre en 2012–2013 y 2013–2014, con el cálculo mensual como sensibilidad. El cobre es mensual. Aprobado el 23 de diciembre de 2026.
@@ -251,21 +252,21 @@ No bloquean el avance:
 - **Registros inverosímiles:** la cifra oficial es la principal y al lado se muestra el total sin los registros marcados. Aprobado el 23 de diciembre de 2026.
 - **No cobre:** se muestra siempre con y sin atípicos, y con el litio como subíndice propio. Aprobado el 23 de diciembre de 2026.
 
-Las fases 5 y 6 son una propuesta sujeta a tu aprobación.
+La fase 6 es una propuesta sujeta a tu aprobación.
 
 ## 14. Preguntas pendientes
 
 **Para ti**
-1. ¿Preparo el detalle de la fase 5?
+1. ¿Preparo el detalle de la fase 6?
 2. ¿Quieres consultar a Aduanas (OIRS) sobre la reutilización de los datos?
 3. ¿Te sirve la licencia MIT para el código?
 4. ¿Qué nombre y visibilidad tendrá el repositorio en GitHub? Se puede decidir en la fase 6.
 
 **Por resolver con los datos**
-1. ¿Cuál es la cifra del Banco Central en su fuente original y qué explica la diferencia con Aduanas?
+1. ¿Cuánto cambia el efecto valor unitario de 2025 cuando Aduanas publique sus cifras revisadas?
 
 ## 15. Próximo paso
 
-Preparar el detalle de la fase 5: informe Quarto y documentos.
+Preparar el detalle de la fase 6: revisión final y publicación.
 
-Estado al 23 de diciembre de 2026: metodología de los IVU aprobada; fases 0 a 4 terminadas; fases 5 y 6 sin aprobar. Los datos de Aduanas están en `data/`, fuera de git.
+Estado al 23 de diciembre de 2026: metodología de los IVU aprobada; fases 0 a 5 terminadas; fase 6 sin aprobar. Los datos de Aduanas están en `data/`, fuera de git.

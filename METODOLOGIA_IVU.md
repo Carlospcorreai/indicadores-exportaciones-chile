@@ -178,7 +178,7 @@ La prueba se limitó a las familias n a n el 23 de diciembre de 2026, antes de c
 
 La comparación directa importa porque el precio del cobre sube y baja, y encadenar no es apropiado cuando los precios oscilan (§16.85). Si la distancia es grande, se publican ambas series y se explica.
 
-**Banco Central de Chile.** Publica IVU trimestrales de exportaciones, calculados con registros de Aduanas mediante un Laspeyres de base móvil empalmado ([Estudio Económico Estadístico N.° 59](https://www.bcentral.cl/contenido/-/details/estudio-economico-estadistico-n-59)). Según ese estudio, las exportaciones se calculan por ítem arancelario, y el cobre y la fruta quedan exentos de algunos filtros. Las diferencias de fórmula, celda y filtros impiden esperar una coincidencia exacta. Para acercar la comparación se calculará también un Laspeyres por código.
+**Banco Central de Chile.** Publica IVU trimestrales de exportaciones, calculados con registros de Aduanas mediante un Laspeyres de base móvil empalmado ([Estudio Económico Estadístico N.° 59](https://www.bcentral.cl/contenido/-/details/estudio-economico-estadistico-n-59)). Según ese estudio, las exportaciones se calculan por ítem arancelario, y el cobre y la fruta quedan exentos de algunos filtros. Las diferencias de fórmula, celda y filtros impiden esperar una coincidencia exacta. Para acercar la comparación se calcula también un Laspeyres por código, sin país ni atípicos.
 
 **Sensibilidades del índice**, de una en una: sin separar por país; año completo en vez de mes; peso bruto en todos los códigos; sin grupo B; sin atípicos; 6 dígitos; cobre con precio internacional. Se presenta el rango de resultados junto a la estimación principal.
 

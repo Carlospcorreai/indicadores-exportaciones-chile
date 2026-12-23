@@ -1,10 +1,12 @@
 """Cobertura de cada eslabón del IVU, sin calcular índices."""
 
-from typing import Any
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+from typing import Any, NamedTuple
 
 import duckdb
 
-from expochile import celdas
+from expochile import base, celdas
 
 COLUMNAS = {
     "escenario": "VARCHAR", "eslabon": "INTEGER", "grupo": "VARCHAR", "frecuencia": "VARCHAR",
@@ -76,6 +78,28 @@ COLUMNAS_FAMILIAS = {
     "codigos_nuevos": "VARCHAR", "fob_anterior": "DOUBLE", "fob_actual": "DOUBLE",
     "tratamiento": "VARCHAR",
 }  # fmt: skip
+
+
+class Trabajo(NamedTuple):
+    parametros: dict[str, Any]
+    capitulos_c: list[str]
+    salidas: Path
+    referencias: Path
+    eslabon: int
+
+
+def medir_eslabon(trabajo: Trabajo) -> tuple[list[tuple[Any, ...]], list[tuple[Any, ...]]]:
+    """Cobertura y familias de un eslabón. Se ejecuta en un proceso propio."""
+    parametros, eslabon = trabajo.parametros, trabajo.eslabon
+    rutas = [trabajo.salidas / f"{anio}.parquet" for anio in (eslabon - 1, eslabon)]
+    with base.conectar(parametros, rutas, trabajo.referencias, base.UN_HILO) as con:
+        celdas.preparar(con, parametros, trabajo.capitulos_c)
+        return medir(con, parametros, eslabon), medir_familias(con)
+
+
+def medir_todos(trabajos: list[Trabajo]) -> Any:
+    with ProcessPoolExecutor(max_workers=base.PROCESOS) as grupo:
+        return list(grupo.map(medir_eslabon, trabajos))
 
 
 def medir_familias(con: duckdb.DuckDBPyConnection) -> list[tuple[Any, ...]]:

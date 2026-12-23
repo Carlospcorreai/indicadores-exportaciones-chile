@@ -17,6 +17,7 @@ from expochile import (
     externas,
     indicadores,
     indices,
+    informe,
     informe_indices,
     limpieza,
     referencias,
@@ -35,12 +36,14 @@ EXTERNAS = RAIZ / "config" / "externas.toml"
 MANIFIESTO_EXTERNAS = RAIZ / "manifest" / "externas.csv"
 REFERENCIAS = RAIZ / "data" / "limpios" / "referencias"
 SALIDAS = RAIZ / "data" / "limpios" / "salidas"
+INDICADORES = RAIZ / "data" / "indicadores"
 PILOTO = RAIZ / "data" / "indicadores" / "piloto"
 INDICES = RAIZ / "data" / "indicadores" / "indices"
 SERIE = RAIZ / "data" / "indicadores" / "serie"
 VALIDACION = RAIZ / "docs" / "validacion.md"
 CONCILIACION = RAIZ / "docs" / "conciliacion.md"
 DETALLE_INDICES = RAIZ / "docs" / "indices_detalle.md"
+INFORME = RAIZ / "informe"
 
 
 def descargar() -> None:
@@ -136,15 +139,18 @@ def serie() -> None:
     tolerancia = parametros["validacion"]["tolerancia_usd"]
 
     def conectar(pedidos: list[int]) -> Any:
-        return base.conectar(parametros, [SALIDAS / f"{a}.parquet" for a in pedidos], REFERENCIAS)
+        # Con un solo hilo, las sumas dan los mismos decimales en cada corrida.
+        rutas = [SALIDAS / f"{a}.parquet" for a in pedidos]
+        return base.conectar(parametros, rutas, REFERENCIAS, {"threads": 1})
 
     cobertura_total: list[tuple[Any, ...]] = []
     familias_total: list[tuple[Any, ...]] = []
-    for eslabon in anios[1:]:
-        with conectar([eslabon - 1, eslabon]) as par:
-            celdas.preparar(par, parametros, capitulos)
-            cobertura_total += cobertura.medir(par, parametros, eslabon)
-            familias_total += cobertura.medir_familias(par)
+    trabajos = [
+        cobertura.Trabajo(parametros, capitulos, SALIDAS, REFERENCIAS, a) for a in anios[1:]
+    ]
+    for medida, familias in cobertura.medir_todos(trabajos):
+        cobertura_total += medida
+        familias_total += familias
     with conectar(anios) as con:
         for nombre, filas in indicadores.calcular(con, SERIE).items():
             print(f"{nombre}: {filas} filas")
@@ -221,6 +227,12 @@ def calcular_indices() -> None:
     informe_indices.escribir(tablas, parametros, DETALLE_INDICES)
 
 
+def preparar_informe() -> None:
+    """Tablas publicables, cifras, cuadros y gráficos que usa Quarto."""
+    cambios = informe.preparar(configuracion.cargar(), INDICADORES, MANIFIESTO, INFORME)
+    print(f"Tablas que cambiaron: {', '.join(cambios) if cambios else 'ninguna'}")
+
+
 COMANDOS = {
     "descargar": descargar,
     "esquemas": verificar_esquemas,
@@ -229,6 +241,7 @@ COMANDOS = {
     "serie": serie,
     "externas": descargar_externas,
     "indices": calcular_indices,
+    "informe": preparar_informe,
 }
 ERRORES = (
     configuracion.ErrorConfiguracion,
@@ -239,6 +252,7 @@ ERRORES = (
     celdas.ErrorCriterio,
     referencias.ErrorReferencia,
     externas.ErrorExternas,
+    informe.ErrorInforme,
 )
 
 

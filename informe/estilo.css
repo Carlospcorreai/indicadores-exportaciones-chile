@@ -1,0 +1,28 @@
+body { color: #191919; font-size: 1.02rem; }
+#quarto-content main.content { max-width: 50rem; }
+h1, h2, h3 { font-weight: 650; }
+h2 { border-bottom: 0; margin-top: 2.6rem; }
+.respuesta { border-left: 4px solid #191919; padding: .2rem 0 .2rem 1.1rem; font-size: 1.12rem; margin-bottom: 1.4rem; }
+.respuesta p { margin-bottom: .6rem; }
+.respuesta p:last-child { margin-bottom: 0; }
+.figura { margin: 1.8rem 0 2rem; }
+.figura p { margin: 0; }
+.fig-titulo { font-weight: 650; font-size: 1.05rem; }
+.fig-unidad { color: #666; font-size: .92rem; margin-bottom: .5rem !important; }
+.fig-fuente { color: #666; font-size: .82rem; margin-top: .5rem !important; }
+.figura img, .figura svg { width: 100%; height: auto; }
+.figura .ancha { display: block; }
+.figura .angosta { display: none; }
+.ancho-tabla { overflow-x: auto; }
+table { font-variant-numeric: tabular-nums; font-size: .92rem; }
+table td, table th { white-space: nowrap; }
+table td:first-child, table th:first-child { white-space: normal; min-width: 8.5rem; }
+details { margin: 1rem 0; }
+summary { cursor: pointer; font-weight: 600; }
+@media (max-width: 640px) {
+  .figura .ancha { display: none; }
+  .figura .angosta { display: block; }
+  table { font-size: .82rem; }
+  table td, table th { white-space: normal; padding: .4rem .3rem !important; }
+  table td:first-child, table th:first-child { min-width: 5.5rem; }
+}

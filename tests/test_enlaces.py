@@ -2,7 +2,7 @@ import pytest
 
 from expochile import cli, configuracion
 from expochile.descarga import cargar_fuentes
-from expochile.enlaces import ErrorEnlaces, leer_enlaces, seleccionar
+from expochile.enlaces import ErrorEnlaces, hay_anio_nuevo, leer_enlaces, seleccionar
 
 BASE = "https://www.aduana.cl/docs/"
 REGLA = {
@@ -55,3 +55,11 @@ def test_reglas_del_proyecto():
     assert len(cantidad) == len(reglas)
     assert cantidad["salidas"] == 15
     assert sum(cantidad.values()) == 82
+
+
+def test_detecta_un_anio_nuevo_en_las_salidas():
+    enlaces = {"p": leer_enlaces('<a href="a.xlsx">2021</a>', BASE + "pagina.html")}
+    salidas = REGLA | {"clave": "salidas"}
+    assert hay_anio_nuevo(enlaces, [salidas], 2020)
+    assert not hay_anio_nuevo(enlaces, [salidas], 2021)
+    assert not hay_anio_nuevo(enlaces, [REGLA], 2020)

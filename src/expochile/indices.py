@@ -17,9 +17,6 @@ import duckdb
 from expochile import base, celdas, familias, resultados
 from expochile.ivu import Celda, Sumas, acumular, contribucion, indice, terminos
 
-PROCESOS = 4
-# Un hilo por proceso: el orden de las sumas no cambia y el resultado se repite.
-AJUSTES = {"threads": 1, "memory_limit": "1GB"}
 
 
 class Clave(NamedTuple):
@@ -132,7 +129,7 @@ def calcular(trabajo: Trabajo) -> Eslabon:
     parametros, anterior, actual = trabajo.parametros, trabajo.anterior, trabajo.actual
     consecutivos = actual - anterior == 1
     rutas = [trabajo.salidas / f"{anio}.parquet" for anio in (anterior, actual)]
-    with base.conectar(parametros, rutas, trabajo.referencias, AJUSTES) as con:
+    with base.conectar(parametros, rutas, trabajo.referencias, base.UN_HILO) as con:
         # Cada variante relee las filas: tenerlas en una tabla evita rehacer la vista.
         con.execute("CREATE TABLE filas_exportacion AS SELECT * FROM exportaciones")
         con.execute("DROP VIEW exportaciones")
@@ -205,7 +202,7 @@ def calcular(trabajo: Trabajo) -> Eslabon:
 
 
 def calcular_todos(trabajos: list[Trabajo]) -> list[Eslabon]:
-    with ProcessPoolExecutor(max_workers=PROCESOS) as grupo:
+    with ProcessPoolExecutor(max_workers=base.PROCESOS) as grupo:
         return list(grupo.map(calcular, trabajos))
 
 

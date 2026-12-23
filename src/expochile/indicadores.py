@@ -15,6 +15,7 @@ INDICADORES = [
     "participacion",
     "concentracion",
     "nuevos_discontinuados",
+    "provisorios",
 ]
 
 

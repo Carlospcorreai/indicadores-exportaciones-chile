@@ -20,6 +20,8 @@ __pycache__/
 informe/_site/
 informe/*_files/
 informe/*.html
+informe/_variables.yml
+informe/_cuadros/
 
 # macOS
 .DS_Store

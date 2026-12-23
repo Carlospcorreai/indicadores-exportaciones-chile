@@ -65,6 +65,19 @@ def leer_enlaces(html: str, url_pagina: str) -> dict[str, str]:
     return {u: t for u, t in limpios.items() if any(c.isalnum() for c in t)}
 
 
+def hay_anio_nuevo(
+    enlaces: dict[str, dict[str, str]], reglas: list[dict[str, Any]], anio_final: int
+) -> bool:
+    """Indica si la página ya ofrece las salidas del año siguiente al último configurado."""
+    return any(
+        texto == str(anio_final + 1)
+        and re.search(regla["patron"], nombre_archivo(url), re.IGNORECASE)
+        for regla in reglas
+        if regla["clave"] == "salidas"
+        for url, texto in enlaces[regla["pagina"]].items()
+    )
+
+
 def seleccionar(
     enlaces: dict[str, dict[str, str]],
     reglas: list[dict[str, Any]],

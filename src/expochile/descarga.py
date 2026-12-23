@@ -18,7 +18,7 @@ from functools import cache
 from pathlib import Path
 from typing import Any
 
-from expochile.enlaces import Recurso, leer_enlaces, seleccionar
+from expochile.enlaces import Recurso, hay_anio_nuevo, leer_enlaces, seleccionar
 
 CAMPOS = [
     "clave", "grupo", "anio", "url", "nombre", "ruta", "fecha_descarga_utc",
@@ -187,6 +187,8 @@ def buscar_recursos(fuentes: dict[str, Any], anio_final: int) -> list[Recurso]:
         nombre: leer_enlaces(leer_pagina(url), url)
         for nombre, url in fuentes["paginas"].items()
     }
+    if hay_anio_nuevo(enlaces, fuentes["reglas"], anio_final):
+        print(f"AVISO: Aduanas ya publica {anio_final + 1}; la configuración llega a {anio_final}")
     return seleccionar(enlaces, fuentes["reglas"], anio_final, fuentes["host"])
 
 

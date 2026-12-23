@@ -15,6 +15,9 @@ from expochile import familias
 
 SQL = Path(__file__).resolve().parents[2] / "sql"
 MAXIMO_CSV = 1_000_000
+PROCESOS = 4
+# Un hilo por proceso: el orden de las sumas no cambia y el resultado se repite.
+UN_HILO = {"threads": 1, "memory_limit": "1GB"}
 
 
 @contextmanager

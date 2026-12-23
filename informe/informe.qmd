@@ -1,0 +1,174 @@
+---
+title: "Precio y cantidad en las exportaciones de Chile, 2012–2026"
+subtitle: "Cuánto del crecimiento se debe a cada uno, en cobre y en no cobre"
+engine: markdown
+format:
+  html:
+    embed-resources: true
+    toc: true
+    toc-title: "Contenido"
+    css: estilo.css
+    title-block-banner: false
+---
+
+::: respuesta
+Entre 2012 y 2025, las exportaciones de cobre crecieron sobre todo por precio y las demás, por cantidad.
+
+En cobre, el valor unitario explica {{< var cobre_vu_pct >}} del aumento. En no cobre, la cantidad explica {{< var nocobre_q_pct >}}. En el total, ambos pesan parecido.
+:::
+
+"Precio" se aproxima aquí con el valor unitario: dólares por kilo u otra unidad, para el mismo producto, país de destino y mes. El valor unitario también cambia con la calidad, la ley del mineral y la mezcla de productos. El cálculo describe el aumento y no identifica sus causas.
+
+## Exportaciones
+
+El total pasó de US$ {{< var total_fob_2012 >}} millones en 2012 a US$ {{< var total_fob_2025 >}} millones en 2025. Entre enero y {{< var ultimo_mes >}} de 2026 suma US$ {{< var total_fob_2026 >}} millones, {{< var total_alza_parcial >}} más que en los mismos meses de 2025.
+
+::: figura
+[Exportaciones de cobre y no cobre]{.fig-titulo}
+
+[Miles de millones de US$ corrientes, FOB. El último punto cubre enero a {{< var ultimo_mes >}} de 2026]{.fig-unidad}
+
+[![Dos líneas, 2012 a 2026. Cobre baja hasta 2016 y sube desde 2020. No cobre se mantiene estable hasta 2021 y da un salto en 2022.](graficos/exportaciones.svg)]{.ancha}[![Dos líneas, 2012 a 2026. Cobre baja hasta 2016 y sube desde 2020. No cobre se mantiene estable hasta 2021 y da un salto en 2022.](graficos/exportaciones_angosto.svg)]{.angosta}
+
+[Fuente: elaboración propia con datos del Servicio Nacional de Aduanas]{.fig-fuente}
+:::
+
+## Descomposición del crecimiento, 2012–2025
+
+::: ancho-tabla
+{{< include _cuadros/respuesta.md >}}
+:::
+
+- **Cobre.** El valor unitario domina en todas las variantes del cálculo: aporta entre US$ {{< var cobre_vu_min >}} y {{< var cobre_vu_max >}} millones, y la cantidad, entre {{< var cobre_q_min >}} y {{< var cobre_q_max >}}.
+- **No cobre.** La cantidad domina en todas las variantes: entre US$ {{< var nocobre_q_min >}} y {{< var nocobre_q_max >}} millones, frente a {{< var nocobre_vu_min >}} a {{< var nocobre_vu_max >}} del valor unitario.
+- **Total.** Los dos efectos son positivos en todas las variantes, pero cuál es mayor cambia en {{< var total_variantes_opuestas >}} de ellas. Los datos no permiten afirmar que uno domine.
+
+Las tres últimas filas del cuadro reúnen lo que no se puede separar en precio y cantidad: productos sin par en el mismo país y mes del año anterior, servicios, maquinaria y bienes únicos.
+
+::: figura
+[Variación anual de las exportaciones y sus componentes]{.fig-titulo}
+
+[Miles de millones de US$ corrientes. 2026 compara enero a {{< var ultimo_mes >}} de ambos años]{.fig-unidad}
+
+[![Barras apiladas por año, en dos paneles. En cobre, el valor unitario es la parte mayor en casi todos los años, con los aumentos más grandes en 2021 y 2026. En no cobre, el valor unitario del litio marca el alza de 2022 y la baja de los dos años siguientes.](graficos/descomposicion.svg)]{.ancha}[![Barras apiladas por año, en dos paneles. En cobre, el valor unitario es la parte mayor en casi todos los años, con los aumentos más grandes en 2021 y 2026. En no cobre, el valor unitario del litio marca el alza de 2022 y la baja de los dos años siguientes.](graficos/descomposicion_angosto.svg)]{.angosta}
+
+[Fuente: elaboración propia con datos del Servicio Nacional de Aduanas]{.fig-fuente}
+:::
+
+## Cobre: refinado y concentrados
+
+El valor unitario de ambos productos siguió un recorrido parecido. La cantidad se movió en direcciones opuestas: entre 2012 y 2025, la de refinado bajó {{< var refinado_baja >}} y la de concentrados subió {{< var concentrados_alza >}}.
+
+La cantidad de concentrados se mide en peso del mineral. El cobre contenido puede haber crecido a otro ritmo, porque los datos no informan la ley.
+
+::: figura
+[Índices del cobre refinado y de los concentrados]{.fig-titulo}
+
+[2012 = 100. Fisher encadenado; el último punto es provisorio]{.fig-unidad}
+
+[![Dos paneles con líneas de 2012 a 2026. El valor unitario de refinado y concentrados baja hasta 2016, sube con fuerza en 2021 y alcanza su máximo en 2026. La cantidad de concentrados casi se duplica y la de refinado cae.](graficos/cobre.svg)]{.ancha}[![Dos paneles con líneas de 2012 a 2026. El valor unitario de refinado y concentrados baja hasta 2016, sube con fuerza en 2021 y alcanza su máximo en 2026. La cantidad de concentrados casi se duplica y la de refinado cae.](graficos/cobre_angosto.svg)]{.angosta}
+
+[Fuente: elaboración propia con datos del Servicio Nacional de Aduanas]{.fig-fuente}
+:::
+
+## No cobre: cerezas, litio y salmones
+
+Las cerezas, el litio y los salmones encabezan el aumento de cantidad. En litio, el valor unitario subió con fuerza en 2022 y cayó en los tres años siguientes. Como la caída ocurrió sobre un valor exportado mucho mayor, el efecto acumulado es negativo: US$ {{< var litio_vu >}} millones.
+
+::: figura
+[Productos no cobre con mayor efecto, 2012–2025]{.fig-titulo}
+
+[Millones de US$, suma de los efectos anuales en celdas comparables. Excluye las categorías "Resto"]{.fig-unidad}
+
+[![Barras horizontales por producto, en dos paneles. En cantidad destacan cerezas, litio y salmones. En valor unitario suben salmones y molibdeno, y bajan cerezas y litio.](graficos/productos.svg)]{.ancha}[![Barras horizontales por producto, en dos paneles. En cantidad destacan cerezas, litio y salmones. En valor unitario suben salmones y molibdeno, y bajan cerezas y litio.](graficos/productos_angosto.svg)]{.angosta}
+
+[Fuente: elaboración propia con datos del Servicio Nacional de Aduanas]{.fig-fuente}
+:::
+
+El índice de no cobre necesita más cuidado que el de cobre. Unos pocos envíos pequeños traen cantidades mal registradas y lo distorsionan. En uno de 2 kilos, la cantidad anotada coincide con el código arancelario: 29.041.000. Por eso se muestran dos versiones.
+
+::: figura
+[Índices de no cobre, con y sin atípicos]{.fig-titulo}
+
+[2012 = 100. Fisher encadenado; el último punto es provisorio]{.fig-unidad}
+
+[![Dos paneles con líneas de 2012 a 2026. Con atípicos, el índice cae en 2020 y salta en 2021, y la cantidad hace el movimiento contrario. Sin atípicos, ambos índices cambian en forma gradual.](graficos/no_cobre.svg)]{.ancha}[![Dos paneles con líneas de 2012 a 2026. Con atípicos, el índice cae en 2020 y salta en 2021, y la cantidad hace el movimiento contrario. Sin atípicos, ambos índices cambian en forma gradual.](graficos/no_cobre_angosto.svg)]{.angosta}
+
+[Fuente: elaboración propia con datos del Servicio Nacional de Aduanas]{.fig-fuente}
+:::
+
+En 2025, el índice de valor unitario marca {{< var nocobre_ivu_con >}} con atípicos y {{< var nocobre_ivu_sin >}} sin ellos. La comparación directa entre 2012 y 2025 da {{< var nocobre_ivu_directo >}}. La descomposición en dólares pondera cada celda por su valor y casi no recibe el efecto de esos envíos.
+
+<details>
+<summary>Índices de valor unitario por año (2012 = 100)</summary>
+
+::: ancho-tabla
+{{< include _cuadros/indices_valor_unitario.md >}}
+:::
+
+</details>
+
+<details>
+<summary>Índices de cantidad por año (2012 = 100)</summary>
+
+::: ancho-tabla
+{{< include _cuadros/indices_cantidad.md >}}
+:::
+
+</details>
+
+## Enero a noviembre de 2026, cifras provisorias
+
+::: ancho-tabla
+{{< include _cuadros/parcial.md >}}
+:::
+
+El valor unitario explica {{< var total_vu_pct_parcial >}} del aumento respecto de los mismos meses de 2025. En cobre, el valor unitario sube {{< var cobre_ivu_parcial >}} y la cantidad comparable baja {{< var cobre_cantidad_parcial >}}.
+
+Estas cifras pueden cambiar. Gran parte del cobre se vende con un precio que se define después del embarque, y {{< var provisorio_final >}} del valor del cobre exportado desde julio de 2026 todavía no trae ese ajuste.
+
+## Confianza en los resultados
+
+**Variantes.** El cálculo se repitió cambiando un criterio a la vez. Las reglas para leer los resultados se fijaron antes de calcularlos.
+
+<details>
+<summary>Efectos 2012–2025 en cada variante, en millones de US$</summary>
+
+::: ancho-tabla
+{{< include _cuadros/variantes.md >}}
+:::
+
+</details>
+
+**Contraste externo.** El cuadro compara la variación en 12 meses de estos índices con dos fuentes públicas: el precio internacional del cobre que publica el Banco Mundial y los índices de precios de exportación del Banco Central.
+
+::: ancho-tabla
+{{< include _cuadros/contraste.md >}}
+:::
+
+El total se acerca al índice del Banco Central cuando se excluyen los atípicos. En concentrados, la distancia es mayor y no está explicada; los precios provisorios son una causa posible.
+
+**Límites**
+
+- **Precios provisorios en 2025.** En el segundo semestre, {{< var provisorio_respuesta >}} del valor del cobre no trae ajuste de precio. El Banco Central publicó US$ 107.004 millones de exportaciones de bienes para 2025 y después los revisó a US$ 110.363 millones, en línea con sus estimaciones del precio final del cobre. Los archivos de Aduanas usados aquí suman US$ {{< var total_fob_2025 >}} millones. Es probable que el efecto valor unitario de 2025 esté subestimado.
+- **Años sueltos de no cobre.** En {{< var nocobre_anios_inestables >}} de los {{< var eslabones >}} pares de años, alguna variante cambia el signo de un efecto o cuál es mayor. El acumulado es más confiable.
+- **Parte sin explicar.** En no cobre, {{< var nocobre_sin_explicar_pct >}} de la variación 2012–2025 queda sin celda comparable o no se puede descomponer.
+- **Atípicos no detectados.** Sin atípicos, los años {{< var marcados_anios >}} de no cobre siguen con una distancia alta entre las dos fórmulas que promedia el índice.
+
+## Método
+
+1. Se comparan celdas de código arancelario de 8 dígitos, país de destino y mes con el mismo mes del año anterior. Los cátodos de cobre se comparan sin separar por país.
+2. La variación en dólares de cada celda se reparte en valor unitario y cantidad con el método LMDI, que no deja residuo.
+3. Los índices usan la fórmula de Fisher, ponderada por valor FOB y encadenada por año, según el manual de índices de precios de exportación del FMI.
+4. Los cambios del arancel de 2017, 2020 y 2022 se tratan con familias de códigos vinculados.
+5. Las celdas comparables cubren al menos {{< var cobertura_min >}} del valor de los bienes no cobre en cada par de años.
+
+El detalle está en `METODOLOGIA_IVU.md` y los resultados completos, en `docs/indices_2012_2026.md`.
+
+## Datos y fuentes
+
+- **Servicio Nacional de Aduanas de Chile:** operaciones de salida 2012–2026, descargadas hasta el {{< var corte >}}. Aduanas puede reemplazar sus archivos; el proyecto registra la huella digital (SHA-256) de cada uno.
+- **Banco Mundial:** [Commodity Price Data (The Pink Sheet)](https://www.worldbank.org/en/research/commodity-markets), con licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Banco Central de Chile:** [Base de Datos Estadísticos](https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_BDP/MN_BDP42/BP6M_IND_EXPORT_CR2018_B), [Boletín Estadístico del 7 de enero de 2026](https://si3.bcentral.cl/estadisticas/Principal1/enlaces/Informes/BOLETIN/pdf/BE20260107.pdf) y [Anuario de Balanza de Pagos 2025](https://si3.bcentral.cl/estadisticas/Principal1/Informes/AnuarioBDP/pdf/Anuario_BDP_2025.pdf), tabla 4. La información de origen es propiedad del Banco Central. Las variaciones y comparaciones calculadas con ella son responsabilidad exclusiva de este informe.
+
+Las tablas agregadas que sostienen cada cifra están en `informe/datos/`.

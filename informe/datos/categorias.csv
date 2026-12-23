@@ -1,0 +1,982 @@
+anio,grupo,categoria,valor_unitario,cantidad
+2013,Cobre,Cobre,-2325678904.56,-547186157.06
+2013,Cobre,Minerales de cobre y sus concentrados,-1080618102.05,1301723942.88
+2013,No cobre,Abonos,-101614356.6,-20260110.17
+2013,No cobre,Aceites de oliva,6795527.54,1452162.44
+2013,No cobre,Alambres de cobre,-243258167.07,-52443029.37
+2013,No cobre,Algas,33384344.91,12299510.06
+2013,No cobre,Arándanos,-24044315.49,68237589.3
+2013,No cobre,Avellanas,-2186596.45,9907743.74
+2013,No cobre,Bacalaos,-3564603.15,10225453.6
+2013,No cobre,Carnes de ave,6206465.14,-5526448.29
+2013,No cobre,Carnes de bovino,-553257.51,-3469197.03
+2013,No cobre,Carnes de otras especies,-3670322.07,-930273.72
+2013,No cobre,Carnes de porcino,13932837.46,-43550468.54
+2013,No cobre,Cecinas y embutidos,-184660.45,-1636168.38
+2013,No cobre,Celulosa,131653243.21,117737560.08
+2013,No cobre,Cerezas,65223293.18,-38147967.0
+2013,No cobre,Ciruelas,18383301.08,-3168270.8
+2013,No cobre,Conservas y preparaciones de pescados y mariscos,16501580.66,-2107693.5
+2013,No cobre,Duraznos y nectarinas,6337335.47,-10606140.23
+2013,No cobre,Erizos,5543141.46,1254826.9
+2013,No cobre,Ferroaleaciones,-52071498.65,-47342022.38
+2013,No cobre,Frambuesas y moras,28647223.33,-7556912.52
+2013,No cobre,Frutillas,178611.97,177781.15
+2013,No cobre,Granos de avena,63620.68,-655960.51
+2013,No cobre,Grasas y aceites de pescado,6301482.95,-890576.73
+2013,No cobre,Harinas de pescado,67875295.83,-79819443.09
+2013,No cobre,Hortalizas y tubérculos,13425019.31,-14466802.11
+2013,No cobre,"Jugos de frutas, frutos y hortalizas",-20060798.97,7588934.6
+2013,No cobre,Jureles,-12275821.21,20705804.22
+2013,No cobre,Kiwis,39154074.16,1518930.6
+2013,No cobre,Leche y otros productos lácteos,6912727.32,29380605.81
+2013,No cobre,Limones,18255404.43,-6044292.44
+2013,No cobre,Litio,21567844.67,-39080848.17
+2013,No cobre,Madera y sus manufacturas,-18134256.71,152145156.34
+2013,No cobre,Mandarinas y clementinas,6473422.59,11159798.31
+2013,No cobre,Manzanas,21357068.25,80623023.46
+2013,No cobre,Maquis,2461468.68,-8171277.91
+2013,No cobre,Medicamentos,29069861.64,-17859381.14
+2013,No cobre,Metanol,9187361.6,-68630134.62
+2013,No cobre,Miel,1852879.76,-57421.85
+2013,No cobre,Minerales de cinc y sus concentrados,-11298723.51,-392760.73
+2013,No cobre,Minerales de hierro y sus concentrados,-31076303.11,-10892865.43
+2013,No cobre,Minerales de molibdeno y sus concentrados,-211685225.02,-141973408.19
+2013,No cobre,Minerales de oro y sus concentrados,-10691697.83,-2534786.77
+2013,No cobre,Minerales de plomo y sus concentrados,-289376.7,2531745.62
+2013,No cobre,Moluscos,429601.47,-11568271.8
+2013,No cobre,Mostos de uva,-45436365.97,85428476.37
+2013,No cobre,Naranjas,2925942.09,895266.04
+2013,No cobre,Neumáticos,-27865485.66,68682029.41
+2013,No cobre,Nitratos de potasio,7321396.91,-48578881.76
+2013,No cobre,Nueces de nogal,-4184338.13,39866211.63
+2013,No cobre,Oro,-627245997.84,529225590.77
+2013,No cobre,Paltas,13806211.31,2249000.14
+2013,No cobre,Papel y cartón y sus manufacturas,1307617.28,-38387210.11
+2013,No cobre,Peras,14676135.92,7956084.23
+2013,No cobre,Plata,27978325.17,-267644644.2
+2013,No cobre,Resto Forestales y sus derivados,-140369.37,6913624.97
+2013,No cobre,Resto Frutas y frutos,15645667.85,-669324.75
+2013,No cobre,Resto Minería,-29597799.47,12061574.9
+2013,No cobre,Resto No minería,-13573844.06,148875155.08
+2013,No cobre,Resto Otros alimentos,36765958.09,-14535712.46
+2013,No cobre,Resto Productos del mar,-7321745.32,-12385014.66
+2013,No cobre,"Sal gema, sal de salinas y sal marina",-379089.35,6953590.34
+2013,No cobre,Salmones y truchas,415298353.79,195548911.0
+2013,No cobre,Semillas para siembra,24870136.21,-7137498.59
+2013,No cobre,Tomates preprarados o conservados,5771495.15,-2458445.69
+2013,No cobre,Uvas,77817152.37,78444912.93
+2013,No cobre,Vinos,28938243.71,-9149533.86
+2013,No cobre,Vinos espumosos,365910.47,-1775642.82
+2013,No cobre,Yodo,-108641349.08,25962500.48
+2013,No cobre,Óxidos e hidróxidos de molibdeno,-13134541.71,-21936919.6
+2014,Cobre,Cobre,-1108947190.05,-1664414443.47
+2014,Cobre,Minerales de cobre y sus concentrados,-1893275839.3,736587038.83
+2014,No cobre,Abonos,-114762858.65,41373695.47
+2014,No cobre,Aceites de oliva,-1753725.29,-739151.99
+2014,No cobre,Alambres de cobre,-25449662.25,76853998.63
+2014,No cobre,Algas,9982374.14,-8874872.1
+2014,No cobre,Arándanos,64514695.99,52171665.8
+2014,No cobre,Avellanas,-153670.08,6398561.5
+2014,No cobre,Bacalaos,3336060.93,-8705816.21
+2014,No cobre,Carnes de ave,13148628.34,16605650.57
+2014,No cobre,Carnes de bovino,-656729.89,1310325.97
+2014,No cobre,Carnes de otras especies,3448225.69,866533.93
+2014,No cobre,Carnes de porcino,51885153.32,-12793.83
+2014,No cobre,Cecinas y embutidos,9759005.73,-17929396.94
+2014,No cobre,Celulosa,8047258.99,70457501.03
+2014,No cobre,Cerezas,-33789718.38,236980721.84
+2014,No cobre,Ciruelas,140466489.54,-103890366.57
+2014,No cobre,Conservas y preparaciones de pescados y mariscos,12196619.41,-1087106.01
+2014,No cobre,Duraznos y nectarinas,45776394.81,-61698542.3
+2014,No cobre,Erizos,2728448.81,4625275.51
+2014,No cobre,Ferroaleaciones,23367230.98,29599735.64
+2014,No cobre,Frambuesas y moras,14905635.35,-7068021.47
+2014,No cobre,Frutillas,-909348.99,1958451.94
+2014,No cobre,Granos de avena,291661.56,1803137.64
+2014,No cobre,Grasas y aceites de pescado,-11830930.63,-2250486.81
+2014,No cobre,Harinas de pescado,-19906178.86,29171846.4
+2014,No cobre,Hortalizas y tubérculos,-11063332.38,6528085.76
+2014,No cobre,"Jugos de frutas, frutos y hortalizas",-5615590.37,15368650.24
+2014,No cobre,Jureles,-1305938.11,11521157.26
+2014,No cobre,Kiwis,93241143.88,-152534565.38
+2014,No cobre,Leche y otros productos lácteos,-707328.81,4537859.31
+2014,No cobre,Limones,7834045.99,14546377.34
+2014,No cobre,Litio,-2021405.2,12472437.55
+2014,No cobre,Madera y sus manufacturas,99079687.46,148294621.62
+2014,No cobre,Mandarinas y clementinas,9340412.64,-9123377.33
+2014,No cobre,Manzanas,-51191544.1,-8818363.54
+2014,No cobre,Maquis,855532.22,8711723.16
+2014,No cobre,Medicamentos,36268390.7,-3897752.0
+2014,No cobre,Metanol,6776729.9,7149848.37
+2014,No cobre,Miel,4010295.51,-948689.04
+2014,No cobre,Minerales de cinc y sus concentrados,6091160.95,4670133.36
+2014,No cobre,Minerales de hierro y sus concentrados,-431398284.18,235460294.47
+2014,No cobre,Minerales de molibdeno y sus concentrados,69516314.47,175896232.03
+2014,No cobre,Minerales de oro y sus concentrados,31944.37,-10421912.71
+2014,No cobre,Minerales de plomo y sus concentrados,605385.66,1666978.19
+2014,No cobre,Moluscos,2338437.0,32279503.71
+2014,No cobre,Mostos de uva,-42602865.61,-40460753.78
+2014,No cobre,Naranjas,4779654.37,-9002728.36
+2014,No cobre,Neumáticos,-22777746.62,67460530.2
+2014,No cobre,Nitratos de potasio,-40760906.61,39731746.86
+2014,No cobre,Nueces de nogal,34418499.79,36572654.27
+2014,No cobre,Oro,-869183087.19,982813774.79
+2014,No cobre,Paltas,16593201.24,24779465.93
+2014,No cobre,Papel y cartón y sus manufacturas,-1059429.2,-12061839.34
+2014,No cobre,Peras,-14736124.6,-24943574.18
+2014,No cobre,Plata,58798492.07,-545594630.6
+2014,No cobre,Resto Forestales y sus derivados,-186952.66,-3012635.59
+2014,No cobre,Resto Frutas y frutos,13557283.52,-24155081.36
+2014,No cobre,Resto Minería,23727025.04,23419816.74
+2014,No cobre,Resto No minería,19453805.84,7657148.89
+2014,No cobre,Resto Otros alimentos,10766838.69,-12562560.62
+2014,No cobre,Resto Productos del mar,14656542.74,-7943744.89
+2014,No cobre,"Sal gema, sal de salinas y sal marina",4453703.57,17475625.09
+2014,No cobre,Salmones y truchas,566198484.44,331750246.23
+2014,No cobre,Semillas para siembra,9961313.57,-55748210.3
+2014,No cobre,Tomates preprarados o conservados,10862096.98,-5133564.36
+2014,No cobre,Uvas,159955387.29,-226110021.82
+2014,No cobre,Vinos,1265756.44,48370774.59
+2014,No cobre,Vinos espumosos,282803.52,2313381.62
+2014,No cobre,Yodo,-195734968.93,37136824.32
+2014,No cobre,Óxidos e hidróxidos de molibdeno,7830812.4,35902212.66
+2015,Cobre,Cobre,-3757504751.07,509540898.79
+2015,Cobre,Minerales de cobre y sus concentrados,-3747985985.86,292272519.88
+2015,No cobre,Abonos,-16468335.45,-26274388.44
+2015,No cobre,Aceites de oliva,1523355.57,6127715.12
+2015,No cobre,Alambres de cobre,-69814960.04,-73176165.45
+2015,No cobre,Algas,-28858907.62,-898642.49
+2015,No cobre,Arándanos,2059144.72,17781296.36
+2015,No cobre,Avellanas,17946691.08,-14982699.52
+2015,No cobre,Bacalaos,5126493.57,4378862.94
+2015,No cobre,Carnes de ave,18148093.68,82971362.59
+2015,No cobre,Carnes de bovino,-1120474.46,4954625.5
+2015,No cobre,Carnes de otras especies,629003.37,-3302016.93
+2015,No cobre,Carnes de porcino,-84694688.09,33034325.85
+2015,No cobre,Cecinas y embutidos,-10494096.57,-3540594.46
+2015,No cobre,Celulosa,-115987120.39,-140116335.29
+2015,No cobre,Cerezas,-78736941.1,442988.88
+2015,No cobre,Ciruelas,-87767992.06,89828321.62
+2015,No cobre,Conservas y preparaciones de pescados y mariscos,-8551923.47,5245652.68
+2015,No cobre,Duraznos y nectarinas,-51003076.47,51830564.28
+2015,No cobre,Erizos,-7532301.45,-4811232.13
+2015,No cobre,Ferroaleaciones,-44249351.55,-83435317.09
+2015,No cobre,Frambuesas y moras,-4170006.86,7761979.05
+2015,No cobre,Frutillas,1235290.56,2616673.95
+2015,No cobre,Granos de avena,4391.75,4822.11
+2015,No cobre,Grasas y aceites de pescado,946786.57,-3437955.47
+2015,No cobre,Harinas de pescado,29811060.92,-89755842.69
+2015,No cobre,Hortalizas y tubérculos,10263445.49,2684683.74
+2015,No cobre,"Jugos de frutas, frutos y hortalizas",-21974630.8,-17231317.4
+2015,No cobre,Jureles,-3506535.05,-19386685.92
+2015,No cobre,Kiwis,-83483714.73,100038337.07
+2015,No cobre,Leche y otros productos lácteos,-13063208.35,-25540357.06
+2015,No cobre,Limones,-17117800.07,27577657.02
+2015,No cobre,Litio,28947669.15,-1070642.08
+2015,No cobre,Madera y sus manufacturas,-108056171.34,-158329519.96
+2015,No cobre,Mandarinas y clementinas,-13577223.58,29778666.91
+2015,No cobre,Manzanas,-32258385.41,-152165107.75
+2015,No cobre,Maquis,-818935.72,-165222.98
+2015,No cobre,Medicamentos,-2138115.79,-90021.95
+2015,No cobre,Metanol,-19774529.12,-2398310.84
+2015,No cobre,Miel,630298.74,10156613.14
+2015,No cobre,Minerales de cinc y sus concentrados,-10631581.58,5210522.6
+2015,No cobre,Minerales de hierro y sus concentrados,-412849328.03,-61406597.58
+2015,No cobre,Minerales de molibdeno y sus concentrados,-418825600.05,-38948533.14
+2015,No cobre,Minerales de oro y sus concentrados,-953296.51,-797926.76
+2015,No cobre,Minerales de plomo y sus concentrados,-325189.5,-993094.52
+2015,No cobre,Moluscos,-21062316.52,-17015482.72
+2015,No cobre,Mostos de uva,-45619609.82,37236288.2
+2015,No cobre,Naranjas,-400511.91,10173284.03
+2015,No cobre,Neumáticos,-45544925.23,-7282220.8
+2015,No cobre,Nitratos de potasio,8000204.5,-37585944.28
+2015,No cobre,Nueces de nogal,-52263525.36,79460264.4
+2015,No cobre,Oro,-73123953.72,-188533859.43
+2015,No cobre,Paltas,12659770.27,-43459959.22
+2015,No cobre,Papel y cartón y sus manufacturas,-29294441.77,-31535843.83
+2015,No cobre,Peras,-15517100.96,27280065.13
+2015,No cobre,Plata,-79934.83,-28131.4
+2015,No cobre,Resto Forestales y sus derivados,-553667.88,-2039438.75
+2015,No cobre,Resto Frutas y frutos,1786455.68,26475389.89
+2015,No cobre,Resto Minería,-39231969.18,-9694373.86
+2015,No cobre,Resto No minería,-134414130.34,-283712001.39
+2015,No cobre,Resto Otros alimentos,-56571067.53,-93588797.77
+2015,No cobre,Resto Productos del mar,2091898.54,14105675.34
+2015,No cobre,"Sal gema, sal de salinas y sal marina",5373495.47,30475536.42
+2015,No cobre,Salmones y truchas,-915326819.19,49746083.51
+2015,No cobre,Semillas para siembra,-6406081.89,-6691448.71
+2015,No cobre,Tomates preprarados o conservados,-9464986.64,8474124.45
+2015,No cobre,Uvas,-221550707.44,30915789.96
+2015,No cobre,Vinos,-78112530.22,84318544.61
+2015,No cobre,Vinos espumosos,-519855.78,1860535.39
+2015,No cobre,Yodo,-172032619.76,-52967260.77
+2015,No cobre,Óxidos e hidróxidos de molibdeno,-36933759.65,-11863392.83
+2016,Cobre,Cobre,-1671353164.54,469674564.38
+2016,Cobre,Minerales de cobre y sus concentrados,-1001734292.46,941054754.68
+2016,No cobre,Abonos,-81344661.65,45839654.5
+2016,No cobre,Aceites de oliva,636571.9,-3574270.63
+2016,No cobre,Alambres de cobre,1264586873.32,-46350030.66
+2016,No cobre,Algas,1516573.89,6781431.72
+2016,No cobre,Arándanos,-49088783.7,195767786.62
+2016,No cobre,Avellanas,-8953384.62,-12050762.23
+2016,No cobre,Bacalaos,7100450.52,10915631.48
+2016,No cobre,Carnes de ave,-54353330.96,44673150.18
+2016,No cobre,Carnes de bovino,-791739.91,578732.45
+2016,No cobre,Carnes de otras especies,-2065714.09,191845.56
+2016,No cobre,Carnes de porcino,2422311.23,-20082771.91
+2016,No cobre,Cecinas y embutidos,-3504337.59,-2212047.73
+2016,No cobre,Celulosa,-304254285.47,219037994.62
+2016,No cobre,Cerezas,89948892.75,242393118.68
+2016,No cobre,Ciruelas,-56943758.23,27854181.65
+2016,No cobre,Conservas y preparaciones de pescados y mariscos,-17047521.4,-18609601.03
+2016,No cobre,Duraznos y nectarinas,8447581.08,12532154.86
+2016,No cobre,Erizos,-1405626.13,2352314.14
+2016,No cobre,Ferroaleaciones,-3717967.66,8647321.93
+2016,No cobre,Frambuesas y moras,-11487886.26,-3343032.56
+2016,No cobre,Frutillas,-1472457.68,2413696.67
+2016,No cobre,Granos de avena,-3519.89,-5421.99
+2016,No cobre,Grasas y aceites de pescado,-3976483.64,-16342246.86
+2016,No cobre,Harinas de pescado,-20314687.51,-5097415.97
+2016,No cobre,Hortalizas y tubérculos,-4621355.11,-1653327.59
+2016,No cobre,"Jugos de frutas, frutos y hortalizas",-19253418.56,457522.12
+2016,No cobre,Jureles,-14844765.42,693856.28
+2016,No cobre,Kiwis,-29905589.06,441839.99
+2016,No cobre,Leche y otros productos lácteos,-11932867.33,3471083.44
+2016,No cobre,Limones,1217922.54,17163002.89
+2016,No cobre,Litio,174723074.23,121002359.73
+2016,No cobre,Madera y sus manufacturas,-121178197.26,284847407.33
+2016,No cobre,Mandarinas y clementinas,-542476.17,28239571.5
+2016,No cobre,Manzanas,24789856.45,115563036.42
+2016,No cobre,Maquis,-907222.44,2006259.11
+2016,No cobre,Medicamentos,-3128494.51,-12594523.75
+2016,No cobre,Metanol,-3013327.25,11273543.65
+2016,No cobre,Miel,-7504424.32,-8598691.18
+2016,No cobre,Minerales de cinc y sus concentrados,5407688.71,14726936.72
+2016,No cobre,Minerales de hierro y sus concentrados,119929248.79,4151727.33
+2016,No cobre,Minerales de molibdeno y sus concentrados,-11317991.25,70841991.95
+2016,No cobre,Minerales de oro y sus concentrados,-1595923.14,-862990.52
+2016,No cobre,Minerales de plomo y sus concentrados,399114.32,183144.05
+2016,No cobre,Moluscos,22205401.59,20922360.13
+2016,No cobre,Mostos de uva,-2100020.71,4018872.48
+2016,No cobre,Naranjas,-4849048.72,4856332.8
+2016,No cobre,Neumáticos,-13482849.28,-29068339.08
+2016,No cobre,Nitratos de potasio,-11873558.92,6341411.98
+2016,No cobre,Nueces de nogal,-103450801.37,-5971381.69
+2016,No cobre,Oro,207973446.1,-179480716.37
+2016,No cobre,Paltas,29511658.94,124180496.3
+2016,No cobre,Papel y cartón y sus manufacturas,-22094800.83,-23827589.1
+2016,No cobre,Peras,3988889.31,-12243148.17
+2016,No cobre,Plata,-115517.92,-53002.9
+2016,No cobre,Resto Forestales y sus derivados,-3236548.0,2486002.6
+2016,No cobre,Resto Frutas y frutos,-20896795.17,-11833171.7
+2016,No cobre,Resto Minería,-9390309.78,-15379104.19
+2016,No cobre,Resto No minería,-182733900.34,90572407.58
+2016,No cobre,Resto Otros alimentos,-44195308.75,14282627.97
+2016,No cobre,Resto Productos del mar,476191.66,-6276246.81
+2016,No cobre,"Sal gema, sal de salinas y sal marina",21126963.72,-43673892.25
+2016,No cobre,Salmones y truchas,749856473.17,-452788257.48
+2016,No cobre,Semillas para siembra,-6114591.96,23029234.81
+2016,No cobre,Tomates preprarados o conservados,-13929428.41,11669160.94
+2016,No cobre,Uvas,131153218.8,-84483008.23
+2016,No cobre,Vinos,-28134009.52,19121189.68
+2016,No cobre,Vinos espumosos,-523832.73,4198245.63
+2016,No cobre,Yodo,-79373939.64,3908528.78
+2016,No cobre,Óxidos e hidróxidos de molibdeno,2200366.69,25618862.65
+2017,Cobre,Cobre,3390279885.2,-1571002382.06
+2017,Cobre,Minerales de cobre y sus concentrados,2716371207.7,448208318.29
+2017,No cobre,Abonos,-4156564.85,-45237049.33
+2017,No cobre,Aceites de oliva,2699134.16,15141883.62
+2017,No cobre,Alambres de cobre,-1251334359.2,60759826.14
+2017,No cobre,Algas,16289183.82,6038151.39
+2017,No cobre,Arándanos,-54327919.6,-116008855.02
+2017,No cobre,Avellanas,-17271532.2,5717311.69
+2017,No cobre,Bacalaos,3119459.53,-25824770.43
+2017,No cobre,Carnes de ave,-4982272.63,-65472592.23
+2017,No cobre,Carnes de bovino,1869128.81,-2852982.81
+2017,No cobre,Carnes de otras especies,2487495.19,4452045.31
+2017,No cobre,Carnes de porcino,10104255.19,8237992.25
+2017,No cobre,Cecinas y embutidos,1757845.8,1825699.25
+2017,No cobre,Celulosa,348728234.07,19715355.1
+2017,No cobre,Cerezas,-414286.88,-275510546.31
+2017,No cobre,Ciruelas,15011513.46,-6622345.52
+2017,No cobre,Conservas y preparaciones de pescados y mariscos,2969386.02,28737164.85
+2017,No cobre,Duraznos y nectarinas,-8071106.11,-13263817.27
+2017,No cobre,Erizos,7792542.37,8524686.91
+2017,No cobre,Ferroaleaciones,13124025.79,2620884.34
+2017,No cobre,Frambuesas y moras,-30538035.97,-17653703.52
+2017,No cobre,Frutillas,-723111.22,5097135.65
+2017,No cobre,Granos de avena,-10150.57,1024674.71
+2017,No cobre,Grasas y aceites de pescado,3293507.54,7087969.83
+2017,No cobre,Harinas de pescado,-21633710.58,35349056.09
+2017,No cobre,Hortalizas y tubérculos,-4303554.41,-10121280.87
+2017,No cobre,"Jugos de frutas, frutos y hortalizas",1155875.55,1586805.57
+2017,No cobre,Jureles,-1419603.35,10580367.34
+2017,No cobre,Kiwis,42271392.88,-6265315.61
+2017,No cobre,Leche y otros productos lácteos,15132516.85,565481.12
+2017,No cobre,Limones,-369321.79,2538023.83
+2017,No cobre,Litio,215927670.09,18608185.65
+2017,No cobre,Madera y sus manufacturas,45935705.15,-113590734.67
+2017,No cobre,Mandarinas y clementinas,7649657.25,34591832.57
+2017,No cobre,Manzanas,3040833.23,-37416268.86
+2017,No cobre,Maquis,-1639356.42,847094.13
+2017,No cobre,Medicamentos,-430537.99,-10271336.3
+2017,No cobre,Metanol,34837628.99,3531627.09
+2017,No cobre,Miel,742197.61,-4681742.71
+2017,No cobre,Minerales de cinc y sus concentrados,13557523.8,-24455775.32
+2017,No cobre,Minerales de hierro y sus concentrados,119697687.13,-38124272.52
+2017,No cobre,Minerales de molibdeno y sus concentrados,211887296.48,52417195.52
+2017,No cobre,Minerales de oro y sus concentrados,-1129363.91,3000312.32
+2017,No cobre,Moluscos,50840204.75,-21280642.37
+2017,No cobre,Mostos de uva,1491370.05,1229180.05
+2017,No cobre,Naranjas,17834303.95,1385871.99
+2017,No cobre,Neumáticos,-16148126.07,-3231819.01
+2017,No cobre,Nitratos de potasio,-8422021.34,28111655.76
+2017,No cobre,Nueces de nogal,69271543.6,128127698.44
+2017,No cobre,Oro,-272354800.01,580994179.81
+2017,No cobre,Paltas,39000936.92,86739962.19
+2017,No cobre,Papel y cartón y sus manufacturas,-5145211.3,-3297551.24
+2017,No cobre,Peras,-2629866.57,18468560.65
+2017,No cobre,Plata,-3078054.63,-3193438.85
+2017,No cobre,Resto Forestales y sus derivados,-223214.09,-5143953.83
+2017,No cobre,Resto Frutas y frutos,1859293.69,-6405268.97
+2017,No cobre,Resto Minería,3977412.72,-39643448.02
+2017,No cobre,Resto No minería,46584691.47,52862166.34
+2017,No cobre,Resto Otros alimentos,22862909.85,-29257544.88
+2017,No cobre,Resto Productos del mar,7648789.76,-4996093.0
+2017,No cobre,"Sal gema, sal de salinas y sal marina",-9961554.24,4852736.56
+2017,No cobre,Salmones y truchas,593172670.01,97945297.8
+2017,No cobre,Semillas para siembra,6660883.08,2452058.67
+2017,No cobre,Tomates preprarados o conservados,-5019253.01,-3514266.43
+2017,No cobre,Uvas,-167803650.75,-3235494.98
+2017,No cobre,Vinos,9682922.89,80654461.49
+2017,No cobre,Vinos espumosos,-179364.09,1459562.57
+2017,No cobre,Yodo,-38301217.51,4918253.03
+2017,No cobre,Óxidos e hidróxidos de molibdeno,19486266.77,9062460.03
+2018,Cobre,Cobre,779692143.77,66590522.63
+2018,Cobre,Minerales de cobre y sus concentrados,131891666.57,2204782527.13
+2018,No cobre,Abonos,18090393.34,-38400835.32
+2018,No cobre,Aceites de oliva,257186.99,9418701.74
+2018,No cobre,Alambres de cobre,298831122.94,-27984893.73
+2018,No cobre,Algas,3664941.91,-33048435.75
+2018,No cobre,Arándanos,-6312685.43,161547916.42
+2018,No cobre,Avellanas,-8632275.7,6353916.0
+2018,No cobre,Bacalaos,-751660.09,5099499.2
+2018,No cobre,Carnes de ave,1056036.54,50678930.08
+2018,No cobre,Carnes de bovino,1432811.89,8943289.09
+2018,No cobre,Carnes de otras especies,2720356.63,1427208.49
+2018,No cobre,Carnes de porcino,-7003045.08,61920228.61
+2018,No cobre,Cecinas y embutidos,626770.71,24529678.94
+2018,No cobre,Celulosa,768308071.34,95508444.63
+2018,No cobre,Cerezas,-224940224.15,676586017.95
+2018,No cobre,Ciruelas,-4720325.91,29302224.63
+2018,No cobre,Conservas y preparaciones de pescados y mariscos,10242113.31,17186809.23
+2018,No cobre,Duraznos y nectarinas,8309951.09,17805090.85
+2018,No cobre,Erizos,3616020.69,-9598400.67
+2018,No cobre,Ferroaleaciones,38935797.94,78115561.56
+2018,No cobre,Frambuesas y moras,4240346.39,6671846.09
+2018,No cobre,Frutillas,1494812.53,12212207.89
+2018,No cobre,Granos de avena,-7906805.41,21821272.45
+2018,No cobre,Grasas y aceites de pescado,4234488.46,27048149.7
+2018,No cobre,Harinas de pescado,21817545.65,11320268.88
+2018,No cobre,Hortalizas y tubérculos,-9018950.6,12346775.88
+2018,No cobre,"Jugos de frutas, frutos y hortalizas",15641676.4,9426339.63
+2018,No cobre,Jureles,11592892.95,12777285.73
+2018,No cobre,Kiwis,-9173361.79,8441325.35
+2018,No cobre,Leche y otros productos lácteos,1504861.13,4475522.14
+2018,No cobre,Limones,16574092.67,6534001.35
+2018,No cobre,Litio,158851905.86,108545359.02
+2018,No cobre,Madera y sus manufacturas,-32220869.35,393536268.07
+2018,No cobre,Mandarinas y clementinas,-24299458.38,64920751.67
+2018,No cobre,Manzanas,14613446.58,49021613.08
+2018,No cobre,Maquis,-13955.0,28793.0
+2018,No cobre,Medicamentos,14184279.49,1452159.27
+2018,No cobre,Metanol,20136459.12,-7173259.0
+2018,No cobre,Miel,1620578.28,9237886.81
+2018,No cobre,Minerales de cinc y sus concentrados,1103914.53,-2000170.9
+2018,No cobre,Minerales de hierro y sus concentrados,23580381.49,-67056364.92
+2018,No cobre,Minerales de molibdeno y sus concentrados,400591089.08,6788442.99
+2018,No cobre,Minerales de oro y sus concentrados,-693128.37,-5477265.39
+2018,No cobre,Moluscos,74990496.88,-7207642.33
+2018,No cobre,Mostos de uva,29648282.64,1699287.85
+2018,No cobre,Naranjas,-16252077.49,20349969.94
+2018,No cobre,Neumáticos,23281489.99,-36253336.18
+2018,No cobre,Nitratos de potasio,6086108.3,-33618115.65
+2018,No cobre,Nueces de nogal,-42522911.4,6362919.26
+2018,No cobre,Oro,-259000074.73,540763897.61
+2018,No cobre,Paltas,-78813455.01,-99259227.16
+2018,No cobre,Papel y cartón y sus manufacturas,21112852.08,50170235.62
+2018,No cobre,Peras,8412268.69,-15438085.05
+2018,No cobre,Plata,-13355769.79,45339977.41
+2018,No cobre,Resto Forestales y sus derivados,4744733.09,1814116.74
+2018,No cobre,Resto Frutas y frutos,1671180.28,23209356.29
+2018,No cobre,Resto Minería,12142508.2,-24332636.45
+2018,No cobre,Resto No minería,126367954.75,41950762.37
+2018,No cobre,Resto Otros alimentos,26749618.23,-66856838.62
+2018,No cobre,Resto Productos del mar,17961932.28,15925802.71
+2018,No cobre,"Sal gema, sal de salinas y sal marina",-1832383.08,49712638.08
+2018,No cobre,Salmones y truchas,-320242990.05,793867394.82
+2018,No cobre,Semillas para siembra,4395480.81,43566503.23
+2018,No cobre,Tomates preprarados o conservados,-2010474.28,-7251128.72
+2018,No cobre,Uvas,-54753996.36,75700754.34
+2018,No cobre,Vinos,48750156.38,-48405094.46
+2018,No cobre,Vinos espumosos,62052.37,-2886733.23
+2018,No cobre,Yodo,79868859.73,13216403.86
+2018,No cobre,Óxidos e hidróxidos de molibdeno,46487489.1,18941522.27
+2019,Cobre,Cobre,-1321626799.74,-1382584028.96
+2019,Cobre,Minerales de cobre y sus concentrados,-1176403612.73,1111102203.33
+2019,No cobre,Abonos,-1378681.14,-18119563.68
+2019,No cobre,Aceites de oliva,-1940584.2,-15501645.72
+2019,No cobre,Alambres de cobre,-287445805.68,-81557422.82
+2019,No cobre,Algas,-15657500.34,-1813341.29
+2019,No cobre,Arándanos,-71339793.58,-2716051.33
+2019,No cobre,Avellanas,-5649983.16,21486164.93
+2019,No cobre,Bacalaos,-7071841.27,-4663729.42
+2019,No cobre,Carnes de ave,-7939416.26,48202377.31
+2019,No cobre,Carnes de bovino,2499162.78,38515888.51
+2019,No cobre,Carnes de otras especies,1203478.94,-2431048.73
+2019,No cobre,Carnes de porcino,38888742.04,36346747.59
+2019,No cobre,Cecinas y embutidos,-1257816.24,-4574428.47
+2019,No cobre,Celulosa,-844599446.31,95216932.55
+2019,No cobre,Cerezas,255841147.93,184545459.99
+2019,No cobre,Ciruelas,-19034339.92,42969611.41
+2019,No cobre,Conservas y preparaciones de pescados y mariscos,5327045.78,-19972763.05
+2019,No cobre,Duraznos y nectarinas,467828.72,6352818.9
+2019,No cobre,Erizos,9608138.97,12099984.52
+2019,No cobre,Ferroaleaciones,-4087508.82,-37084237.6
+2019,No cobre,Frambuesas y moras,-1957642.45,-5820946.16
+2019,No cobre,Frutillas,-1573874.51,31266890.82
+2019,No cobre,Granos de avena,787968.81,9572513.22
+2019,No cobre,Grasas y aceites de pescado,-8164957.68,8637203.67
+2019,No cobre,Harinas de pescado,-21468599.61,-39995229.41
+2019,No cobre,Hortalizas y tubérculos,-3044216.06,1563991.43
+2019,No cobre,"Jugos de frutas, frutos y hortalizas",-4547651.13,-16369086.01
+2019,No cobre,Jureles,-9004137.21,35196956.85
+2019,No cobre,Kiwis,16836524.62,-30707987.13
+2019,No cobre,Leche y otros productos lácteos,-1851039.41,1715793.4
+2019,No cobre,Limones,-32933730.61,4277861.96
+2019,No cobre,Litio,-185324041.09,-75545582.0
+2019,No cobre,Madera y sus manufacturas,-155776514.07,-104793539.66
+2019,No cobre,Mandarinas y clementinas,-7502761.3,-29717197.46
+2019,No cobre,Manzanas,-30654199.88,-75714291.92
+2019,No cobre,Maquis,-11312.04,-13048.96
+2019,No cobre,Medicamentos,-4802632.46,13921754.38
+2019,No cobre,Metanol,-47322882.5,68372380.96
+2019,No cobre,Miel,-2287271.77,-8910844.04
+2019,No cobre,Minerales de cinc y sus concentrados,-3939785.14,-2742660.01
+2019,No cobre,Minerales de hierro y sus concentrados,175568370.46,-154547632.58
+2019,No cobre,Minerales de molibdeno y sus concentrados,-19248379.1,-108476249.74
+2019,No cobre,Minerales de oro y sus concentrados,-179218.48,162007.72
+2019,No cobre,Moluscos,-15361013.67,-71429716.54
+2019,No cobre,Mostos de uva,-28603974.47,31233814.97
+2019,No cobre,Naranjas,-7593101.06,-424135.73
+2019,No cobre,Neumáticos,-12642321.23,34833658.56
+2019,No cobre,Nitratos de potasio,-19320427.93,-3063909.26
+2019,No cobre,Nueces de nogal,-77909141.16,56837226.13
+2019,No cobre,Oro,246434055.09,-518080508.91
+2019,No cobre,Paltas,8722181.55,29102931.93
+2019,No cobre,Papel y cartón y sus manufacturas,-4040164.13,-25391058.94
+2019,No cobre,Peras,-4398285.07,2495252.17
+2019,No cobre,Plata,-4321015.44,-46351724.72
+2019,No cobre,Resto Forestales y sus derivados,-433767.48,-4553481.96
+2019,No cobre,Resto Frutas y frutos,13425639.98,19813519.94
+2019,No cobre,Resto Minería,-7053970.99,-4016948.38
+2019,No cobre,Resto No minería,723230496.11,60694741.66
+2019,No cobre,Resto Otros alimentos,-5874634.67,-76250404.92
+2019,No cobre,Resto Productos del mar,-2259610.82,-21025165.73
+2019,No cobre,"Sal gema, sal de salinas y sal marina",-33265281.97,-14281331.43
+2019,No cobre,Salmones y truchas,-167261659.04,128089589.24
+2019,No cobre,Semillas para siembra,245610467.11,-59165411.38
+2019,No cobre,Tomates preprarados o conservados,-2803642.06,24685671.59
+2019,No cobre,Uvas,126125540.66,-105235656.53
+2019,No cobre,Vinos,-24578412.3,-49756805.55
+2019,No cobre,Vinos espumosos,-273144.7,447854.57
+2019,No cobre,Yodo,60925735.09,29833762.15
+2019,No cobre,Óxidos e hidróxidos de molibdeno,-5178537.03,21210709.94
+2020,Cobre,Cobre,444222286.08,271138197.85
+2020,Cobre,Minerales de cobre y sus concentrados,378711647.52,330636301.95
+2020,No cobre,Abonos,-12057729.55,-43782760.32
+2020,No cobre,Aceites de oliva,-8205300.16,8189910.62
+2020,No cobre,Alambres de cobre,2063975.97,30759362.32
+2020,No cobre,Algas,-5889196.92,8588743.16
+2020,No cobre,Arándanos,-11885765.63,-15151845.48
+2020,No cobre,Avellanas,17606714.5,22690147.31
+2020,No cobre,Bacalaos,-5889718.52,-16955057.17
+2020,No cobre,Carnes de ave,-35891342.22,47893905.18
+2020,No cobre,Carnes de bovino,-1644530.31,18224640.57
+2020,No cobre,Carnes de otras especies,-1606968.87,3669344.85
+2020,No cobre,Carnes de porcino,84801489.45,149443480.5
+2020,No cobre,Cecinas y embutidos,7330458.86,2291503.93
+2020,No cobre,Celulosa,-410149119.64,-151999221.0
+2020,No cobre,Cerezas,-93608534.66,79874805.57
+2020,No cobre,Ciruelas,36076531.12,-39659545.86
+2020,No cobre,Conservas y preparaciones de pescados y mariscos,10733905.8,39009233.1
+2020,No cobre,Duraznos y nectarinas,-12864849.4,6772715.44
+2020,No cobre,Erizos,616853.23,10441259.0
+2020,No cobre,Ferroaleaciones,-29466674.93,-550616.01
+2020,No cobre,Frambuesas y moras,7809793.53,-6375994.64
+2020,No cobre,Frutillas,549814.48,23129889.19
+2020,No cobre,Granos de avena,21662065.05,17497093.68
+2020,No cobre,Grasas y aceites de pescado,6347082.48,19816003.12
+2020,No cobre,Harinas de pescado,-3858894.88,122551050.95
+2020,No cobre,Hortalizas y tubérculos,4589095.79,1915439.44
+2020,No cobre,"Jugos de frutas, frutos y hortalizas",-13641668.16,2067545.4
+2020,No cobre,Jureles,-8175075.72,-3346521.27
+2020,No cobre,Kiwis,23867257.2,-2607182.03
+2020,No cobre,Leche y otros productos lácteos,1557698.7,958077.35
+2020,No cobre,Limones,1444962.18,-2340698.68
+2020,No cobre,Litio,-224631846.99,35150930.34
+2020,No cobre,Madera y sus manufacturas,137347264.61,-203629035.53
+2020,No cobre,Mandarinas y clementinas,4307670.81,44038238.5
+2020,No cobre,Manzanas,-18804102.17,-21876922.95
+2020,No cobre,Medicamentos,-7357652.66,-10430968.7
+2020,No cobre,Metanol,-41027453.7,5085266.28
+2020,No cobre,Miel,69084.55,-4356454.84
+2020,No cobre,Minerales de cinc y sus concentrados,10016.25,-351603.48
+2020,No cobre,Minerales de hierro y sus concentrados,133905376.45,520336766.8
+2020,No cobre,Minerales de molibdeno y sus concentrados,-335776785.04,126836616.61
+2020,No cobre,Moluscos,-6568394.64,-1900871.33
+2020,No cobre,Mostos de uva,-27527509.29,-11118302.81
+2020,No cobre,Naranjas,26845151.68,-7901686.67
+2020,No cobre,Neumáticos,4399266.82,-33036308.0
+2020,No cobre,Nitratos de potasio,-2338708.07,-29905787.81
+2020,No cobre,Nueces de nogal,-7752144.76,-15322574.57
+2020,No cobre,Oro,311504580.2,-453316134.09
+2020,No cobre,Paltas,23724543.14,-114576518.01
+2020,No cobre,Papel y cartón y sus manufacturas,-22762699.98,50560800.41
+2020,No cobre,Peras,9428106.95,-16745573.5
+2020,No cobre,Plata,36514088.07,23395224.01
+2020,No cobre,Resto Forestales y sus derivados,-962531.05,9564239.22
+2020,No cobre,Resto Frutas y frutos,-28057812.37,2257182.14
+2020,No cobre,Resto Minería,-3885937.76,7182719.73
+2020,No cobre,Resto No minería,-879344690.43,18989069.99
+2020,No cobre,Resto Otros alimentos,-33899602.12,-10127763.95
+2020,No cobre,Resto Productos del mar,-11830846.23,-10789629.42
+2020,No cobre,"Sal gema, sal de salinas y sal marina",13664662.55,-19395951.19
+2020,No cobre,Salmones y truchas,-1011067087.4,295138065.14
+2020,No cobre,Semillas para siembra,-175883225.72,-61546370.08
+2020,No cobre,Tomates preprarados o conservados,8031134.53,9758063.4
+2020,No cobre,Uvas,-160903138.63,-77969605.1
+2020,No cobre,Vinos,-19243759.63,-9214720.56
+2020,No cobre,Vinos espumosos,875875.19,-4020600.54
+2020,No cobre,Yodo,120109597.36,-3529593.04
+2020,No cobre,Óxidos e hidróxidos de molibdeno,-37404821.34,-309237.84
+2021,Cobre,Cobre,7645263478.62,-229222611.58
+2021,Cobre,Minerales de cobre y sus concentrados,9196472950.93,668140696.33
+2021,No cobre,Abonos,83799857.51,55424403.59
+2021,No cobre,Aceites de oliva,6757034.15,-7334285.06
+2021,No cobre,Alambres de cobre,60143824.89,35998797.18
+2021,No cobre,Algas,19555773.01,71503.62
+2021,No cobre,Arándanos,-3879002.76,49148495.46
+2021,No cobre,Avellanas,1977236.49,-48465519.73
+2021,No cobre,Bacalaos,1012431.21,9732065.35
+2021,No cobre,Carnes de ave,119090490.35,28601714.58
+2021,No cobre,Carnes de bovino,12081642.35,-27259314.72
+2021,No cobre,Carnes de otras especies,3519959.18,-2352802.3
+2021,No cobre,Carnes de porcino,-24791584.89,-50593948.26
+2021,No cobre,Cecinas y embutidos,4626894.59,4261792.86
+2021,No cobre,Celulosa,547600788.69,-193350011.52
+2021,No cobre,Cerezas,-351229212.77,476008660.81
+2021,No cobre,Ciruelas,77376849.94,-46484724.14
+2021,No cobre,Conservas y preparaciones de pescados y mariscos,-2194018.17,17956830.74
+2021,No cobre,Duraznos y nectarinas,10918663.12,-8596279.48
+2021,No cobre,Erizos,11648925.34,-32316611.53
+2021,No cobre,Ferroaleaciones,97735496.54,86361081.02
+2021,No cobre,Frambuesas y moras,30447718.81,-12788064.7
+2021,No cobre,Frutillas,6693189.43,19390285.15
+2021,No cobre,Granos de avena,4948109.59,-15004777.71
+2021,No cobre,Grasas y aceites de pescado,10440287.4,-24810761.66
+2021,No cobre,Harinas de pescado,12848759.97,-98919398.31
+2021,No cobre,Hortalizas y tubérculos,3627132.59,3579960.07
+2021,No cobre,"Jugos de frutas, frutos y hortalizas",10982182.76,52662789.92
+2021,No cobre,Jureles,45870993.07,48396410.55
+2021,No cobre,Kiwis,34596057.36,4472108.5
+2021,No cobre,Leche y otros productos lácteos,7153124.51,-10171001.84
+2021,No cobre,Limones,-10129755.46,8503048.83
+2021,No cobre,Litio,25031054.79,224135989.41
+2021,No cobre,Madera y sus manufacturas,-10314213.87,428550318.76
+2021,No cobre,Mandarinas y clementinas,-39539164.6,7663411.63
+2021,No cobre,Manzanas,30907548.42,-502874.98
+2021,No cobre,Medicamentos,22642835.63,-19647133.11
+2021,No cobre,Metanol,101366559.42,-28647006.0
+2021,No cobre,Miel,2326217.81,2989092.42
+2021,No cobre,Minerales de cinc y sus concentrados,6549225.29,23108168.82
+2021,No cobre,Minerales de hierro y sus concentrados,869267255.94,10051960.38
+2021,No cobre,Minerales de molibdeno y sus concentrados,749884621.29,-293582248.16
+2021,No cobre,Minerales de oro y sus concentrados,-880.29,-734.71
+2021,No cobre,Moluscos,-14644428.34,2429515.65
+2021,No cobre,Mostos de uva,8876316.57,8284744.55
+2021,No cobre,Naranjas,-22724375.66,13509296.07
+2021,No cobre,Neumáticos,301626.09,34422574.81
+2021,No cobre,Nitratos de potasio,15174318.16,26171783.05
+2021,No cobre,Nueces de nogal,18391279.71,57120580.39
+2021,No cobre,Oro,248596603.67,-211659803.24
+2021,No cobre,Paltas,2135977.02,-8586763.48
+2021,No cobre,Papel y cartón y sus manufacturas,27415406.88,-38882269.1
+2021,No cobre,Peras,-3856035.67,9186087.26
+2021,No cobre,Plata,66312092.22,-1347627.22
+2021,No cobre,Resto Forestales y sus derivados,9011370.36,-2804354.44
+2021,No cobre,Resto Frutas y frutos,691349.2,6469952.65
+2021,No cobre,Resto Minería,16227980.68,2408318.36
+2021,No cobre,Resto No minería,341804167.62,-38902651.78
+2021,No cobre,Resto Otros alimentos,21657185.72,-50443995.54
+2021,No cobre,Resto Productos del mar,28590735.36,-2300859.97
+2021,No cobre,"Sal gema, sal de salinas y sal marina",345410.26,23261297.46
+2021,No cobre,Salmones y truchas,982796287.39,-155614552.68
+2021,No cobre,Semillas para siembra,-3804546.68,-11116798.66
+2021,No cobre,Tomates preprarados o conservados,11484517.59,-16855747.03
+2021,No cobre,Uvas,57539781.98,-153017380.4
+2021,No cobre,Vinos,90884267.99,18926029.4
+2021,No cobre,Vinos espumosos,-359205.52,-96208.7
+2021,No cobre,Yodo,-3333561.65,-33087465.98
+2021,No cobre,Óxidos e hidróxidos de molibdeno,104224308.95,10904927.13
+2022,Cobre,Cobre,-1294435614.89,-1476301203.2
+2022,Cobre,Minerales de cobre y sus concentrados,-2967186130.3,-1651782939.96
+2022,No cobre,Abonos,348575774.47,10050321.55
+2022,No cobre,Aceites de oliva,4606087.73,6929005.64
+2022,No cobre,Alambres de cobre,4993628.17,14037032.16
+2022,No cobre,Algas,60032708.87,4623481.41
+2022,No cobre,Arándanos,13718257.31,-21195714.91
+2022,No cobre,Avellanas,-28824574.17,-13066014.73
+2022,No cobre,Bacalaos,18381516.07,11626310.08
+2022,No cobre,Carnes de ave,178204882.99,82543923.35
+2022,No cobre,Carnes de bovino,16664972.02,33979867.39
+2022,No cobre,Carnes de otras especies,1852372.13,774270.92
+2022,No cobre,Carnes de porcino,35089163.57,-70319103.08
+2022,No cobre,Cecinas y embutidos,-9330745.29,-2931651.97
+2022,No cobre,Celulosa,267666992.39,181620755.46
+2022,No cobre,Cerezas,227164471.52,316328166.6
+2022,No cobre,Ciruelas,-18006031.53,97302176.44
+2022,No cobre,Conservas y preparaciones de pescados y mariscos,13460261.71,-5883279.01
+2022,No cobre,Duraznos y nectarinas,-23909470.68,9443900.83
+2022,No cobre,Erizos,25396290.23,9259838.47
+2022,No cobre,Ferroaleaciones,45251717.4,-80752575.34
+2022,No cobre,Frambuesas y moras,36577258.24,-3785871.24
+2022,No cobre,Frutillas,1161724.31,-18242098.18
+2022,No cobre,Granos de avena,-6209765.27,17661192.78
+2022,No cobre,Grasas y aceites de pescado,38908136.44,-1388186.79
+2022,No cobre,Harinas de pescado,28735257.54,8284459.77
+2022,No cobre,Hortalizas y tubérculos,-2532377.0,1333671.91
+2022,No cobre,"Jugos de frutas, frutos y hortalizas",26465401.13,-35866914.81
+2022,No cobre,Jureles,-24643096.37,76693679.84
+2022,No cobre,Kiwis,-37063543.7,-28804877.58
+2022,No cobre,Leche y otros productos lácteos,10420035.44,22908160.66
+2022,No cobre,Limones,-8410830.7,-35445495.37
+2022,No cobre,Litio,5750799137.26,1768476544.25
+2022,No cobre,Madera y sus manufacturas,853386252.24,-361981756.87
+2022,No cobre,Mandarinas y clementinas,-7362978.35,-60157164.72
+2022,No cobre,Manzanas,-54367050.04,-27459070.13
+2022,No cobre,Maquis,16536.05,5035.2
+2022,No cobre,Medicamentos,24155.5,-719751.18
+2022,No cobre,Metanol,21653675.59,53859606.48
+2022,No cobre,Miel,-164498.74,4387673.84
+2022,No cobre,Minerales de cinc y sus concentrados,4174024.31,-1879679.12
+2022,No cobre,Minerales de hierro y sus concentrados,-783551876.64,-353775095.61
+2022,No cobre,Minerales de molibdeno y sus concentrados,250564522.12,-42013330.57
+2022,No cobre,Minerales de oro y sus concentrados,-2404172.06,5192773.44
+2022,No cobre,Moluscos,19222010.86,33584740.19
+2022,No cobre,Mostos de uva,10101698.36,-20947146.94
+2022,No cobre,Naranjas,594099.21,-17998941.21
+2022,No cobre,Neumáticos,47380935.8,8043080.47
+2022,No cobre,Nitratos de potasio,99925921.65,166423127.89
+2022,No cobre,Nueces de nogal,-16955058.03,28211809.45
+2022,No cobre,Oro,47208877.87,-120597288.87
+2022,No cobre,Paltas,-50253056.24,27663798.79
+2022,No cobre,Papel y cartón y sus manufacturas,71203438.96,14048093.5
+2022,No cobre,Peras,5097553.33,-10153081.24
+2022,No cobre,Plata,-40772969.83,-22493226.39
+2022,No cobre,Resto Forestales y sus derivados,-1936746.03,3165038.5
+2022,No cobre,Resto Frutas y frutos,3133630.12,-3309177.97
+2022,No cobre,Resto Minería,10416938.19,-3104471.74
+2022,No cobre,Resto No minería,396158852.87,201015155.75
+2022,No cobre,Resto Otros alimentos,59811069.06,36244278.1
+2022,No cobre,Resto Productos del mar,21196764.13,2145843.63
+2022,No cobre,"Sal gema, sal de salinas y sal marina",8069369.19,21722204.38
+2022,No cobre,Salmones y truchas,1065921689.92,222736417.44
+2022,No cobre,Semillas para siembra,41758201.69,11564877.28
+2022,No cobre,Tomates preprarados o conservados,48779683.02,11480093.49
+2022,No cobre,Uvas,-168791852.24,110931367.75
+2022,No cobre,Vinos,-14854847.29,-39554549.63
+2022,No cobre,Vinos espumosos,277506.53,272910.52
+2022,No cobre,Yodo,778202115.02,167014097.48
+2022,No cobre,Óxidos e hidróxidos de molibdeno,22835706.97,46978447.33
+2023,Cobre,Cobre,-609507723.14,51734414.13
+2023,Cobre,Minerales de cobre y sus concentrados,1307322285.34,655929639.89
+2023,No cobre,Abonos,-165275287.43,15858948.22
+2023,No cobre,Aceites de oliva,17894419.84,-1340181.75
+2023,No cobre,Alambres de cobre,-25802021.93,37520010.28
+2023,No cobre,Algas,-15772435.24,-9411400.51
+2023,No cobre,Arándanos,-53370710.31,-116180285.51
+2023,No cobre,Avellanas,13563022.85,76835545.62
+2023,No cobre,Bacalaos,-514158.04,-2245021.81
+2023,No cobre,Carnes de ave,-177407748.97,-98382632.88
+2023,No cobre,Carnes de bovino,-21852380.67,-6615520.64
+2023,No cobre,Carnes de otras especies,-3679508.71,1291749.61
+2023,No cobre,Carnes de porcino,-143815731.64,91664312.22
+2023,No cobre,Cecinas y embutidos,11000326.73,5677417.62
+2023,No cobre,Celulosa,-339848461.01,126179569.65
+2023,No cobre,Cerezas,270536064.61,-89009158.79
+2023,No cobre,Ciruelas,73102933.72,14699732.91
+2023,No cobre,Conservas y preparaciones de pescados y mariscos,20660696.37,2068311.37
+2023,No cobre,Duraznos y nectarinas,34735382.45,6587396.36
+2023,No cobre,Erizos,-19893263.03,-4849699.87
+2023,No cobre,Ferroaleaciones,61845271.08,-37845023.18
+2023,No cobre,Frambuesas y moras,-28493892.39,-22814276.3
+2023,No cobre,Frutillas,-2200503.87,-32501721.5
+2023,No cobre,Granos de avena,92760848.2,9732823.61
+2023,No cobre,Grasas y aceites de pescado,51370668.81,5627651.21
+2023,No cobre,Harinas de pescado,36957945.81,45576149.63
+2023,No cobre,Hortalizas y tubérculos,4040623.87,1997801.96
+2023,No cobre,"Jugos de frutas, frutos y hortalizas",11512495.3,6595754.29
+2023,No cobre,Jureles,-12679650.43,34390230.87
+2023,No cobre,Kiwis,68748682.25,-7430142.82
+2023,No cobre,Leche y otros productos lácteos,3087294.0,-22776971.41
+2023,No cobre,Limones,10635242.36,7082936.26
+2023,No cobre,Litio,-2286752672.0,104768689.08
+2023,No cobre,Madera y sus manufacturas,-134438193.99,-744944251.13
+2023,No cobre,Mandarinas y clementinas,17276129.06,107060174.56
+2023,No cobre,Manzanas,109028365.19,-114216034.52
+2023,No cobre,Maquis,24779.8,-160412.21
+2023,No cobre,Medicamentos,7557831.43,-15002588.42
+2023,No cobre,Metanol,-40969416.49,-8501410.59
+2023,No cobre,Miel,-2036481.04,-2739334.13
+2023,No cobre,Minerales de cinc y sus concentrados,-6981630.43,21647304.84
+2023,No cobre,Minerales de hierro y sus concentrados,22381773.38,114466212.21
+2023,No cobre,Minerales de molibdeno y sus concentrados,549906102.97,-91476447.15
+2023,No cobre,Minerales de oro y sus concentrados,-79169.44,9494150.35
+2023,No cobre,Moluscos,-14690305.26,16692613.08
+2023,No cobre,Mostos de uva,-11274803.59,-50223223.47
+2023,No cobre,Naranjas,10576286.06,12839870.51
+2023,No cobre,Neumáticos,28558254.82,46624194.0
+2023,No cobre,Nitratos de potasio,-72800773.36,-80691763.73
+2023,No cobre,Nueces de nogal,-69947678.96,41205654.05
+2023,No cobre,Oro,-146070013.59,234144808.84
+2023,No cobre,Paltas,60080186.88,-22875110.76
+2023,No cobre,Papel y cartón y sus manufacturas,20844184.53,-49733544.61
+2023,No cobre,Peras,3928761.27,-11425248.28
+2023,No cobre,Plata,16714672.49,21586763.58
+2023,No cobre,Resto Forestales y sus derivados,4005433.19,-6621994.11
+2023,No cobre,Resto Frutas y frutos,430312.74,8272077.07
+2023,No cobre,Resto Minería,-9959972.74,9278186.38
+2023,No cobre,Resto No minería,-147328502.43,333072652.6
+2023,No cobre,Resto Otros alimentos,72093294.23,-21906889.65
+2023,No cobre,Resto Productos del mar,-17384740.99,7634797.53
+2023,No cobre,"Sal gema, sal de salinas y sal marina",9896740.31,-13918452.27
+2023,No cobre,Salmones y truchas,-288137355.78,76298421.67
+2023,No cobre,Semillas para siembra,16176487.59,22017595.34
+2023,No cobre,Tomates preprarados o conservados,42481481.31,15732762.55
+2023,No cobre,Uvas,163840454.28,-120126046.48
+2023,No cobre,Vinos,20322661.26,-327510215.86
+2023,No cobre,Vinos espumosos,310851.47,-1255302.37
+2023,No cobre,Yodo,-144909960.51,-121301907.38
+2023,No cobre,Óxidos e hidróxidos de molibdeno,70321775.29,104551965.86
+2024,Cobre,Cobre,1704493783.73,-1932847509.09
+2024,Cobre,Minerales de cobre y sus concentrados,1501612243.63,4564439275.56
+2024,No cobre,Abonos,-50857631.69,-31862185.27
+2024,No cobre,Aceites de oliva,35165015.64,-1059818.17
+2024,No cobre,Alambres de cobre,201384977.83,-85088713.56
+2024,No cobre,Algas,-39827320.73,12388110.1
+2024,No cobre,Arándanos,48067836.61,61258375.86
+2024,No cobre,Avellanas,62989002.31,-68145864.96
+2024,No cobre,Bacalaos,-1044116.66,14224605.03
+2024,No cobre,Carnes de ave,15432622.09,-823956.75
+2024,No cobre,Carnes de bovino,-12938799.14,-517358.54
+2024,No cobre,Carnes de otras especies,-1752572.83,-2547738.45
+2024,No cobre,Carnes de porcino,7998494.93,6829642.62
+2024,No cobre,Cecinas y embutidos,-253999.29,8966796.72
+2024,No cobre,Celulosa,222079351.6,298538864.33
+2024,No cobre,Cerezas,235045659.29,1023834382.21
+2024,No cobre,Ciruelas,-96138983.33,98652463.5
+2024,No cobre,Conservas y preparaciones de pescados y mariscos,-15866344.54,26530157.09
+2024,No cobre,Duraznos y nectarinas,-6711298.71,14126806.87
+2024,No cobre,Erizos,-18971888.52,-11838747.59
+2024,No cobre,Ferroaleaciones,-20475002.76,-41709368.23
+2024,No cobre,Frambuesas y moras,-14270406.92,23871530.85
+2024,No cobre,Frutillas,6995638.98,10723231.98
+2024,No cobre,Granos de avena,-82626435.47,85944.55
+2024,No cobre,Grasas y aceites de pescado,-6082412.27,-7176724.27
+2024,No cobre,Harinas de pescado,4650169.39,19224256.68
+2024,No cobre,Hortalizas y tubérculos,8288528.41,21464917.14
+2024,No cobre,"Jugos de frutas, frutos y hortalizas",3844265.4,-36930037.73
+2024,No cobre,Jureles,21248010.78,-3778312.15
+2024,No cobre,Kiwis,3102327.04,52981310.64
+2024,No cobre,Leche y otros productos lácteos,-5506128.21,30505584.99
+2024,No cobre,Limones,-6553124.81,25527507.4
+2024,No cobre,Litio,-3970832224.97,505010403.58
+2024,No cobre,Madera y sus manufacturas,-322916686.02,414314433.88
+2024,No cobre,Mandarinas y clementinas,6567051.53,-53295122.19
+2024,No cobre,Manzanas,9891968.33,78300473.3
+2024,No cobre,Maquis,-61.75,-117572.22
+2024,No cobre,Medicamentos,14372218.11,-36834854.2
+2024,No cobre,Metanol,24203345.01,-38327575.82
+2024,No cobre,Miel,-2014674.61,3172726.3
+2024,No cobre,Minerales de cinc y sus concentrados,6382111.07,16054041.33
+2024,No cobre,Minerales de hierro y sus concentrados,-94992112.23,-55109065.17
+2024,No cobre,Minerales de molibdeno y sus concentrados,-274766240.48,-143306802.36
+2024,No cobre,Minerales de oro y sus concentrados,-3095529.19,12134959.25
+2024,No cobre,Moluscos,30475257.65,34789060.91
+2024,No cobre,Mostos de uva,-27142048.87,19885152.14
+2024,No cobre,Naranjas,1942500.81,11250588.07
+2024,No cobre,Neumáticos,409966.79,-74420144.19
+2024,No cobre,Nitratos de potasio,-19184029.65,31117878.71
+2024,No cobre,Nueces de nogal,59347213.4,-72265542.87
+2024,No cobre,Oro,343871236.8,-94916644.79
+2024,No cobre,Paltas,18971880.82,20115276.89
+2024,No cobre,Papel y cartón y sus manufacturas,-34261726.99,46987990.04
+2024,No cobre,Peras,-3263148.59,5944685.57
+2024,No cobre,Plata,35367581.29,-50666853.26
+2024,No cobre,Resto Forestales y sus derivados,197942.65,4724419.1
+2024,No cobre,Resto Frutas y frutos,3484924.31,-5687603.99
+2024,No cobre,Resto Minería,3799133.21,21520140.73
+2024,No cobre,Resto No minería,-579987515.68,-527226720.59
+2024,No cobre,Resto Otros alimentos,1712303.74,-26831701.47
+2024,No cobre,Resto Productos del mar,-4725826.91,24607239.95
+2024,No cobre,"Sal gema, sal de salinas y sal marina",-8831931.21,-23158946.32
+2024,No cobre,Salmones y truchas,-107073205.26,2761080.0
+2024,No cobre,Semillas para siembra,8005247.89,-18978095.98
+2024,No cobre,Tomates preprarados o conservados,-43121790.41,18069957.22
+2024,No cobre,Uvas,359720567.89,78218747.32
+2024,No cobre,Vinos,-16998056.75,108722805.13
+2024,No cobre,Vinos espumosos,-155472.61,1628959.48
+2024,No cobre,Yodo,-35359155.14,189574154.57
+2024,No cobre,Óxidos e hidróxidos de molibdeno,-33188430.22,-52874896.35
+2025,Cobre,Cobre,1475368749.1,-1990564684.86
+2025,Cobre,Minerales de cobre y sus concentrados,4243850099.22,408461206.66
+2025,No cobre,Abonos,3812441.25,-11816826.87
+2025,No cobre,Aceites de oliva,-35230562.57,1854086.14
+2025,No cobre,Alambres de cobre,-186792014.7,120577063.61
+2025,No cobre,Algas,3099184.64,-3418653.21
+2025,No cobre,Arándanos,-29585279.77,135085069.43
+2025,No cobre,Avellanas,-7589117.73,183502893.29
+2025,No cobre,Bacalaos,2895622.84,-3128411.7
+2025,No cobre,Carnes de ave,11393050.81,39831128.1
+2025,No cobre,Carnes de bovino,14634912.38,-7021110.32
+2025,No cobre,Carnes de otras especies,1988670.37,-1805076.42
+2025,No cobre,Carnes de porcino,-20450747.83,-33394521.3
+2025,No cobre,Cecinas y embutidos,2110033.95,4203203.06
+2025,No cobre,Celulosa,-350250707.38,150134824.56
+2025,No cobre,Cerezas,-1476204974.33,938555519.07
+2025,No cobre,Ciruelas,32771665.94,-15039815.08
+2025,No cobre,Conservas y preparaciones de pescados y mariscos,25654011.75,-10681197.36
+2025,No cobre,Duraznos y nectarinas,-29923726.79,38668676.38
+2025,No cobre,Erizos,4456327.3,4782707.73
+2025,No cobre,Ferroaleaciones,5189684.37,-55307383.38
+2025,No cobre,Frambuesas y moras,6680894.22,15495860.6
+2025,No cobre,Frutillas,173844.33,2332081.77
+2025,No cobre,Granos de avena,-16864390.46,-3280859.35
+2025,No cobre,Grasas y aceites de pescado,-75096354.85,75827581.39
+2025,No cobre,Harinas de pescado,-58197540.51,59924892.88
+2025,No cobre,Hortalizas y tubérculos,-17449377.7,3979874.81
+2025,No cobre,"Jugos de frutas, frutos y hortalizas",15226635.02,41989492.14
+2025,No cobre,Jureles,-15284016.33,74332477.08
+2025,No cobre,Kiwis,28428731.31,5199764.15
+2025,No cobre,Leche y otros productos lácteos,2554982.29,62583498.46
+2025,No cobre,Limones,4596335.36,7480462.78
+2025,No cobre,Litio,-494561188.06,-14578646.4
+2025,No cobre,Madera y sus manufacturas,103507768.22,-286590473.39
+2025,No cobre,Mandarinas y clementinas,-33739962.16,77622770.0
+2025,No cobre,Manzanas,3875513.21,23042805.91
+2025,No cobre,Maquis,469.2,-174590.16
+2025,No cobre,Medicamentos,-2678199.98,9745986.99
+2025,No cobre,Metanol,-784119.96,-5067615.75
+2025,No cobre,Miel,882390.64,4011002.06
+2025,No cobre,Minerales de cinc y sus concentrados,8364556.38,-11554475.62
+2025,No cobre,Minerales de hierro y sus concentrados,-62955080.62,-105902212.49
+2025,No cobre,Minerales de molibdeno y sus concentrados,124755148.5,399353226.97
+2025,No cobre,Minerales de oro y sus concentrados,146647.91,-10565090.63
+2025,No cobre,Moluscos,104042360.14,-31459687.68
+2025,No cobre,Mostos de uva,3533610.94,-37424803.63
+2025,No cobre,Naranjas,-4360304.1,14157256.43
+2025,No cobre,Neumáticos,26031527.86,-36323592.88
+2025,No cobre,Nitratos de potasio,-713295.2,-2930592.81
+2025,No cobre,Nueces de nogal,86448870.44,115814378.35
+2025,No cobre,Oro,1081263238.51,-268844708.86
+2025,No cobre,Paltas,-36967658.07,134931098.12
+2025,No cobre,Papel y cartón y sus manufacturas,-3875050.91,-17614833.81
+2025,No cobre,Peras,-1727951.4,-1465728.81
+2025,No cobre,Plata,62763093.43,-71385097.17
+2025,No cobre,Resto Forestales y sus derivados,-1746644.42,1992024.97
+2025,No cobre,Resto Frutas y frutos,6040283.01,25056505.32
+2025,No cobre,Resto Minería,12524987.69,43921507.48
+2025,No cobre,Resto No minería,83336693.46,-104728938.31
+2025,No cobre,Resto Otros alimentos,-1089131.64,43560434.08
+2025,No cobre,Resto Productos del mar,12709846.72,-3729869.69
+2025,No cobre,"Sal gema, sal de salinas y sal marina",-5882939.0,27942652.29
+2025,No cobre,Salmones y truchas,-187435485.68,355516695.21
+2025,No cobre,Semillas para siembra,13216860.12,-38039421.99
+2025,No cobre,Tomates preprarados o conservados,-50205003.95,36448263.51
+2025,No cobre,Uvas,-392371387.85,59066492.88
+2025,No cobre,Vinos,-12689649.23,-39502152.15
+2025,No cobre,Vinos espumosos,-160507.44,326761.85
+2025,No cobre,Yodo,86058866.72,68857676.4
+2025,No cobre,Óxidos e hidróxidos de molibdeno,7360924.64,19432462.37
+2026,Cobre,Cobre,6051920733.59,-1470126685.74
+2026,Cobre,Minerales de cobre y sus concentrados,10377024019.48,-1476679330.45
+2026,No cobre,Abonos,21699924.27,651934.62
+2026,No cobre,Aceites de oliva,-4329097.57,-6515851.57
+2026,No cobre,Alambres de cobre,97368388.39,-54918317.84
+2026,No cobre,Algas,46462985.56,-12750109.29
+2026,No cobre,Arándanos,54940345.94,-60516519.59
+2026,No cobre,Avellanas,228190453.11,56786005.6
+2026,No cobre,Bacalaos,11476355.5,24821563.99
+2026,No cobre,Carnes de ave,-33640512.51,-31821506.74
+2026,No cobre,Carnes de bovino,19145360.39,18507310.78
+2026,No cobre,Carnes de otras especies,4185038.21,-1799762.0
+2026,No cobre,Carnes de porcino,-22094671.68,-7228345.21
+2026,No cobre,Cecinas y embutidos,772356.9,7288050.38
+2026,No cobre,Celulosa,-113834921.02,19025078.68
+2026,No cobre,Cerezas,-61585591.27,-451288464.52
+2026,No cobre,Ciruelas,-2542487.7,17438368.2
+2026,No cobre,Conservas y preparaciones de pescados y mariscos,56497292.03,21591263.64
+2026,No cobre,Duraznos y nectarinas,-11446563.72,-4125523.09
+2026,No cobre,Erizos,6239685.68,4293451.05
+2026,No cobre,Ferroaleaciones,40057335.52,23425195.03
+2026,No cobre,Frambuesas y moras,21782473.47,3117855.97
+2026,No cobre,Frutillas,2975761.59,-3907460.17
+2026,No cobre,Granos de avena,4180640.91,931392.97
+2026,No cobre,Grasas y aceites de pescado,83928325.19,6555534.27
+2026,No cobre,Harinas de pescado,157608886.63,-85225703.62
+2026,No cobre,Hortalizas y tubérculos,-4868209.78,-1214508.31
+2026,No cobre,"Jugos de frutas, frutos y hortalizas",-5493270.47,-11601628.15
+2026,No cobre,Jureles,158361564.09,-29162060.07
+2026,No cobre,Kiwis,-11270407.78,85372427.23
+2026,No cobre,Leche y otros productos lácteos,4572218.8,22284025.55
+2026,No cobre,Limones,-12130091.45,-12370078.1
+2026,No cobre,Litio,2043682373.22,648838575.79
+2026,No cobre,Madera y sus manufacturas,-124702574.08,-8601282.8
+2026,No cobre,Mandarinas y clementinas,-1480792.19,-1734766.06
+2026,No cobre,Manzanas,24289761.62,-7074163.88
+2026,No cobre,Maquis,35141.53,-457635.57
+2026,No cobre,Medicamentos,-9320654.71,31697947.29
+2026,No cobre,Metanol,56555084.44,61135443.91
+2026,No cobre,Miel,1973532.11,-8821111.46
+2026,No cobre,Minerales de cinc y sus concentrados,17577971.86,-54811798.61
+2026,No cobre,Minerales de hierro y sus concentrados,-48665088.6,223685864.96
+2026,No cobre,Minerales de molibdeno y sus concentrados,640695202.52,-360843955.73
+2026,No cobre,Minerales de oro y sus concentrados,11184418.6,20857369.78
+2026,No cobre,Moluscos,-124106005.93,41500467.23
+2026,No cobre,Mostos de uva,11412097.03,-14849870.59
+2026,No cobre,Naranjas,-6355116.38,16602746.29
+2026,No cobre,Neumáticos,-348850835.05,319273658.54
+2026,No cobre,Nitratos de potasio,11395136.09,843269.3
+2026,No cobre,Nueces de nogal,-113661859.94,1420865.31
+2026,No cobre,Oro,291106260.03,1143884278.37
+2026,No cobre,Paltas,9694335.25,44231955.08
+2026,No cobre,Papel y cartón y sus manufacturas,-32818126.17,-4070366.95
+2026,No cobre,Peras,4951339.69,-798187.8
+2026,No cobre,Plata,183362484.12,-83758410.16
+2026,No cobre,Resto Forestales y sus derivados,-61049.24,-3815431.68
+2026,No cobre,Resto Frutas y frutos,7916881.37,-6154629.68
+2026,No cobre,Resto Minería,46334214.27,-12694262.55
+2026,No cobre,Resto No minería,946772798.43,397402284.87
+2026,No cobre,Resto Otros alimentos,-15350492.41,28596897.69
+2026,No cobre,Resto Productos del mar,12114124.34,-3051704.05
+2026,No cobre,"Sal gema, sal de salinas y sal marina",430430.41,11819162.13
+2026,No cobre,Salmones y truchas,29203305.18,461718568.37
+2026,No cobre,Semillas para siembra,-3139629.19,63663354.66
+2026,No cobre,Tomates preprarados o conservados,-23641732.78,-9722296.69
+2026,No cobre,Uvas,105752158.29,-115217066.74
+2026,No cobre,Vinos,-3269064.35,-66653128.88
+2026,No cobre,Vinos espumosos,12121.06,-1839202.83
+2026,No cobre,Yodo,54829874.54,144017556.58
+2026,No cobre,Óxidos e hidróxidos de molibdeno,89626614.15,9562133.52

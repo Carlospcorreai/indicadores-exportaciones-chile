@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.13,<3.14"
 dependencies = [
     "duckdb>=2.0",
+    "matplotlib>=3.10",
     "openpyxl>=3.1.5",
 ]
 

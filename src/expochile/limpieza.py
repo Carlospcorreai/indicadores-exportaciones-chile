@@ -108,6 +108,12 @@ def _revisar(con: duckdb.DuckDBPyConnection, anio: int, meses: int, nombre: str)
     """Detiene el proceso ante un error y cuenta los casos que se conservan."""
     encontrados = con.execute("SELECT DISTINCT anio, mes FROM salidas ORDER BY ALL").fetchall()
     if encontrados != [(anio, mes) for mes in range(1, meses + 1)]:
+        nuevo = len(encontrados)
+        if nuevo > meses and encontrados == [(anio, mes) for mes in range(1, nuevo + 1)]:
+            raise ErrorLimpieza(
+                f"Aduanas ya publica el mes {nuevo} de {anio}: cambia ultimo_mes_anio_final "
+                f"de {meses} a {nuevo} en config/parametros.toml y repite"
+            )
         raise ErrorLimpieza(f"{nombre}: años o meses inesperados: {encontrados}")
     vacias = f"coalesce({', '.join(MEDIDAS)}) IS NULL"
     nulos = f"(fob IS NULL OR fob_original IS NULL) AND NOT ({vacias})"
@@ -139,6 +145,6 @@ def _revisar(con: duckdb.DuckDBPyConnection, anio: int, meses: int, nombre: str)
         "sin_peso": "coalesce(peso_bruto, 0) <= 0",
     }
     return {
-        caso: _uno(con, f"SELECT count(*), coalesce(sum(fob), 0) FROM salidas WHERE {condicion}")
+        caso: _uno(con, f"SELECT count(*), coalesce(fsum(fob), 0) FROM salidas WHERE {condicion}")
         for caso, condicion in casos.items()
     }

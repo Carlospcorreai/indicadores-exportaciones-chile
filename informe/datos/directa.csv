@@ -1,0 +1,9 @@
+subindice,publicar_ambos,ivu_encadenado,ivu_directo,distancia,cobertura_anterior,cobertura_actual
+Cobre refinado,false,1.2547,1.257346,-0.002105,0.998568,0.999161
+Concentrados de cobre,false,1.170923,1.219606,-0.039917,0.938338,0.976244
+Litio,true,1.685053,1.299359,0.296834,0.814842,0.936546
+No cobre,true,1.46712,1.215803,0.206709,0.638008,0.718129
+No cobre sin litio,true,1.47092,1.21236,0.21327,0.636492,0.708241
+Otro cobre,true,1.180529,1.247071,-0.053359,0.491515,0.765771
+Total,true,1.46221,1.212892,0.205557,0.796051,0.850593
+Total cobre,false,1.223318,1.228635,-0.004327,0.932152,0.973258

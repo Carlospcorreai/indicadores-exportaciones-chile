@@ -95,3 +95,9 @@ def test_informa_pocas_filas_sin_fob_y_repetidas_sin_codigo(tmp_path):
     assert informe["total"][0] == 1003
     assert informe["sin_fob"] == (1, 0)
     assert informe["codigo_vacio"][0] == 2
+
+
+def test_avisa_si_hay_un_mes_nuevo(tmp_path):
+    ruta = escribir(tmp_path, "con_fob_us_ivv", [{}, {"MES": "2"}])
+    with pytest.raises(ErrorLimpieza, match="ya publica el mes 2 de 2024"):
+        limpiar(ruta, 2024, 1, CONFIG, "abc", tmp_path / "s.parquet")

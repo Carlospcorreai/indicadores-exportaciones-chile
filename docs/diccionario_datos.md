@@ -1,0 +1,120 @@
+# Diccionario de datos
+
+Dos grupos de tablas: la base limpia, que se construye en tu equipo y no se publica, y las tablas agregadas del informe, que están en `informe/datos/`.
+
+## 1. Base limpia: `data/limpios/salidas/{año}.parquet`
+
+Una fila por combinación de las 15 primeras columnas. No representa un documento ni un exportador: Aduanas entrega los datos ya agregados. Los códigos se guardan como texto para conservar los ceros iniciales, y los vacíos quedan como nulos.
+
+| Columna | Campo de Aduanas | Descripción |
+|---|---|---|
+| `anio` | `PERIODO` | Año |
+| `mes` | `MES` | Mes, de 1 a 12 |
+| `aduana` | `COD_ADUANA_TRAMITACION` | Aduana de tramitación |
+| `tipo_operacion` | `COD_TIPO_OPERACION` | Tipo de operación. Trece códigos cuentan como exportación (`config/parametros.toml`) |
+| `region` | `COD_REGION_ORIGEN` | Región de origen |
+| `via_transporte` | `COD_VIA_TRANSPORTE` | Vía de transporte |
+| `puerto_embarque` | `COD_PUERTO_EMBARQUE` | Puerto de embarque |
+| `puerto_desembarque` | `COD_PUERTO_DESEMBARQUE` | Puerto de desembarque |
+| `pais` | `COD_PAIS_DESTINO` | País de destino |
+| `modalidad_venta` | `COD_MODALIDAD_VENTA` | Modalidad de venta. Las modalidades 2, 3 y 4 tienen precio por definir |
+| `tipo_carga` | `COD_TIPO_CARGA` | Tipo de carga |
+| `codigo` | `ITEM_SA` | Código arancelario de 8 dígitos, en la versión vigente ese año |
+| `unidad` | `COD_UNIDAD_MEDIDA` | Unidad de `cantidad`. La 6 es kilo neto |
+| `moneda` | `MONEDA` | Moneda |
+| `clausula_venta` | `CLAUSULA_VENTA` | Cláusula de venta |
+| `fob_original` | `FOB_US_DUSLEG` | Valor FOB declarado al exportar, en US$ |
+| `fob` | `FOBUS_AJUSTADO_IVV` o `FOB_US_IVV` | Valor FOB con el ajuste posterior de precio, en US$. Es el que se usa |
+| `peso_bruto` | `PESO_BRUTO_KG` | Peso bruto, en kilos |
+| `cantidad` | `CANTIDAD_MERCANCIA` | Cantidad en la unidad indicada |
+| `sha256_origen` | | Huella del archivo descargado |
+
+Las descripciones de los códigos están en `data/limpios/referencias/`, tomadas de las tablas de Aduanas.
+
+## 2. Tablas del informe: `informe/datos/`
+
+Montos en US$ corrientes. `SHA256SUMS` permite comprobar que una nueva corrida da los mismos archivos.
+
+### `exportaciones.csv`
+
+| Columna | Descripción |
+|---|---|
+| `anio` | Año |
+| `meses` | Meses incluidos: 12, salvo el último año |
+| `grupo` | Cobre, No cobre o Total |
+| `fob_usd` | Valor exportado |
+| `fob_mismos_meses_anio_anterior_usd` | Valor de los mismos meses del año anterior |
+
+### `descomposicion.csv`
+
+| Columna | Descripción |
+|---|---|
+| `subindice` | Grupo de productos |
+| `anio` | Año que se compara con el anterior |
+| `fob_anterior`, `fob_actual` | Valor en cada año, en los mismos meses |
+| `variacion` | Diferencia entre ambos. Es la suma de las cinco columnas siguientes |
+| `valor_unitario` | Efecto valor unitario |
+| `cantidad` | Efecto cantidad |
+| `nuevos_discontinuados` | Códigos exportados en uno solo de los dos años |
+| `sin_celda_comparable` | Código presente en ambos años, sin par en el mismo país y mes |
+| `no_descomponible` | Servicios, bienes únicos y registros sin cantidad válida |
+| `cobertura_anterior`, `cobertura_actual` | Parte del valor de bienes en celdas comparables |
+
+### `indices.csv`
+
+| Columna | Descripción |
+|---|---|
+| `variante` | `principal` o `sin atípicos` |
+| `subindice`, `anio` | Grupo de productos y año |
+| `parcial` | Verdadero si el año está incompleto |
+| `marcado` | Verdadero si Laspeyres y Paasche difieren más de 5% |
+| `laspeyres`, `paasche`, `fisher` | Índices de valor unitario respecto del año anterior |
+| `indice_cantidad` | Índice de cantidad respecto del año anterior |
+| `ivu_encadenado`, `cantidad_encadenada` | Índices con 2012 = 100 |
+
+### `variantes.csv`
+
+| Columna | Descripción |
+|---|---|
+| `subindice`, `tramo` | Grupo de productos y años comparados |
+| `variante` | Criterio que cambia respecto del cálculo principal |
+| `efecto_valor_unitario`, `efecto_cantidad` | Efectos en US$ |
+| `misma_lectura` | Verdadero si se mantienen el signo de cada efecto y cuál es mayor. Vacío si falta algún año |
+
+### `directa.csv`
+
+| Columna | Descripción |
+|---|---|
+| `subindice` | Grupo de productos |
+| `ivu_encadenado`, `ivu_directo` | Índice de 2025 (2012 = 1) por cada camino |
+| `distancia` | Encadenado respecto del directo, menos 1 |
+| `publicar_ambos` | Verdadero si la distancia pasa de 5% |
+| `cobertura_anterior`, `cobertura_actual` | Cobertura de la comparación directa |
+
+### `categorias.csv`
+
+| Columna | Descripción |
+|---|---|
+| `anio`, `grupo` | Año y grupo |
+| `categoria` | Categoría del clasificador de Aduanas |
+| `valor_unitario`, `cantidad` | Efectos en US$, en celdas comparables |
+
+### `contrastes.csv`
+
+Resumen de la comparación con series externas. No reproduce las series.
+
+| Columna | Descripción |
+|---|---|
+| `fuente` | Banco Mundial o Banco Central |
+| `subindice`, `variante` | Índice propio que se compara |
+| `periodos` | Meses o trimestres comparados |
+| `correlacion` | Correlación entre ambas variaciones en 12 meses |
+| `distancia_media_absoluta` | Diferencia media, en puntos porcentuales |
+
+### `provisorios.csv`
+
+| Columna | Descripción |
+|---|---|
+| `anio`, `semestre`, `grupo` | Período y grupo |
+| `fob_usd` | Valor exportado |
+| `fob_provisorio_usd` | Parte con precio por definir y sin ajuste todavía |
