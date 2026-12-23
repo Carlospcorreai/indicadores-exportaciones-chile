@@ -158,10 +158,12 @@ Reglas aplicadas en la fase 3:
 
 - La familia incluye todos los códigos vinculados entre sí, en cualquier dirección, y se usa solo en su eslabón.
 - Los códigos que solo cambian de número se enlazan sin otra prueba.
-- Las demás familias deben cumplir el grupo A y tener la misma unidad principal en todos sus códigos.
+- Las familias que solo dividen un código (1 a n) o solo unen varios (n a 1) se tratan como un código más: entran al índice y se clasifican en A o B.
+- Las que mezclan varios códigos antiguos con varios nuevos (n a n) deben cumplir el grupo A. Si no, pasan a "no descomponible".
+- En todos los casos, los códigos de la familia deben tener la misma unidad principal.
 - Ambos años de un eslabón usan la clasificación de productos del año más reciente.
 
-En 2016–2017 y 2021–2022 esa prueba deja la cobertura de no cobre bajo 80%. `docs/serie_2012_2026.md`, sección 6, propone un ajuste que está pendiente de aprobación.
+La prueba se limitó a las familias n a n el 23 de diciembre de 2026, antes de calcular índices con familias. Exigirla a todas dejaba la cobertura de no cobre bajo 80% en 2016–2017 y 2021–2022 (`docs/serie_2012_2026.md`, sección 6).
 
 ## 9. Control de calidad
 
@@ -210,7 +212,20 @@ Se fijaron con los datos de 2023 y 2024 antes de calcular cualquier índice y es
 
 El grupo B es grande en no cobre. Incluye cerezas, carbonato de litio y vino embotellado, cuyos valores unitarios varían mucho dentro de una misma celda. El resultado sin grupo B debe leerse junto al principal.
 
+## 12. Reglas de lectura de la serie
+
+Fijadas el 23 de diciembre de 2026, antes de calcular la serie de índices. Son **[criterio propio]**.
+
+- **Respuesta principal:** 2012–2025, que son años completos. El tramo 2025–2026 compara enero a noviembre, se muestra aparte y es provisorio.
+- **Conclusión robusta:** el signo de cada efecto y cuál de los dos es mayor se mantienen en todas las variantes. Si no, se informa qué variante la cambia.
+- **Variantes:** sin grupo B; sin atípicos; sin registros inverosímiles; cifras oficiales revisadas; sin separar por país; año completo; meses en 2012–2014; peso bruto; 6 dígitos; precio internacional en los cátodos.
+- **Laspeyres/Paasche fuera de 0,95–1,05:** el año se marca y se lee junto al resultado sin atípicos.
+- **Encadenado y directo a más de 5% de distancia:** se publican ambos.
+- **FOB original en ambos años:** es un control de los precios provisorios y no cuenta como variante, porque el piloto mostró que no reemplaza al valor ajustado.
+- **Índices mensuales y de año móvil:** usan siempre celdas mensuales, también en 2012–2014.
+
 ## Referencias
 
 - FMI, OIT, OCDE, Eurostat, CEPE y Banco Mundial (2009). *Export and Import Price Index Manual: Theory and Practice*. Capítulos usados: 2, 4, 5, 6, 10, 11, 12, 16, 17 y 23. [Ficha del FMI](https://www.imf.org/en/publications/manuals-guides/issues/2016/12/31/export-and-import-price-index-manual-theory-and-practice-19587).
 - Méndez, M. I. *Metodología de Cálculo de Índices de Valor Unitario de Exportaciones e Importaciones de Bienes*. Estudio Económico Estadístico N.° 59, Banco Central de Chile. Conviene confirmar en el PDF los detalles sobre filtros antes de citarlos.
+- Ang, B. W. (2005). "The LMDI approach to decomposition analysis: a practical guide". *Energy Policy* 33(7), 867–871. [doi:10.1016/j.enpol.2003.10.010](https://doi.org/10.1016/j.enpol.2003.10.010).

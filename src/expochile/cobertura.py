@@ -45,7 +45,7 @@ FROM base GROUP BY ROLLUP (parte) ORDER BY 2
 
 
 VIGENTE = "regla vigente"
-ALTERNATIVA = "prueba solo en familias n a n"
+ALTERNATIVA = "prueba en todas las familias"
 
 
 def medir(
@@ -53,8 +53,8 @@ def medir(
 ) -> list[tuple[Any, ...]]:
     """Cobertura con la regla vigente; deja construidas las celdas del eslabón.
 
-    En los cambios de arancel agrega una alternativa que acepta las familias
-    que solo dividen o solo unen códigos, aunque no cumplan el grupo A.
+    En los cambios de arancel agrega una alternativa más estricta, que exige el
+    grupo A también a las familias que solo dividen o solo unen códigos.
     """
 
     def filas(escenario: str) -> list[tuple[Any, ...]]:
@@ -64,7 +64,7 @@ def medir(
 
     alternativa = []
     if con.execute("SELECT count(*) FROM familias WHERE eslabon = $1", [eslabon]).fetchall()[0][0]:
-        celdas.fijar_familias_con_prueba(con, ["n a n"])
+        celdas.fijar_familias_con_prueba(con, ["1 a n", "n a 1", "n a n"])
         alternativa = filas(ALTERNATIVA)
         criterios = parametros["ivu"]["criterios"]
         celdas.fijar_familias_con_prueba(con, criterios["familias_con_prueba"])

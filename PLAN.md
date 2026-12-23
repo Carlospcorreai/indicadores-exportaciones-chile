@@ -225,8 +225,7 @@ El piloto está en `docs/piloto_2024.md`. La serie está en `docs/serie_2012_202
 
 ## 12. Decisiones pendientes
 
-Para la fase 4:
-- Familias que solo dividen o unen códigos. La regla vigente las excluye si no cumplen el grupo A, y deja 2016–2017 (75,3%) y 2021–2022 (79,6%) bajo el mínimo de 80% en no cobre. Propongo aplicar esa prueba solo a las familias n a n.
+Para la fase 4: revisar y aprobar su detalle.
 
 No bloquean el avance:
 - Si envías la consulta a OIRS sobre reutilización de los datos. Puedo redactarla.
@@ -245,6 +244,7 @@ No bloquean el avance:
 - **Criterios del IVU:** fijados antes de calcular el índice (`METODOLOGIA_IVU.md`, sección 11).
 - **Ajustes tardíos:** el archivo es el cálculo principal y las cifras oficiales revisadas son la sensibilidad (por código y mes en 2018–2021, por código y año en 2022–2024). Si difieren más de 1 punto, se muestran ambas. Aprobado el 23 de diciembre de 2026.
 - **Frecuencia:** trimestres para no cobre en 2012–2013 y 2013–2014, con el cálculo mensual como sensibilidad. El cobre es mensual. Aprobado el 23 de diciembre de 2026.
+- **Familias arancelarias:** la prueba del grupo A se aplica solo a las familias que mezclan varios códigos antiguos con varios nuevos. Aprobado el 23 de diciembre de 2026.
 - **Registros inverosímiles:** la cifra oficial es la principal y al lado se muestra el total sin los registros marcados. Aprobado el 23 de diciembre de 2026.
 - **No cobre:** se muestra siempre con y sin atípicos, y con el litio como subíndice propio. Aprobado el 23 de diciembre de 2026.
 
@@ -253,7 +253,7 @@ Las fases 4 a 6 son una propuesta sujeta a tu aprobación.
 ## 14. Preguntas pendientes
 
 **Para ti**
-1. ¿Apruebas el cambio propuesto para las familias arancelarias (sección 12)? Se necesita en la fase 4.
+1. ¿Apruebas el detalle de la fase 4?
 2. ¿Quieres consultar a Aduanas (OIRS) sobre la reutilización de los datos?
 3. ¿Te sirve la licencia MIT para el código?
 4. ¿Qué nombre y visibilidad tendrá el repositorio en GitHub? Se puede decidir en la fase 6.
@@ -263,6 +263,6 @@ Las fases 4 a 6 son una propuesta sujeta a tu aprobación.
 
 ## 15. Próximo paso
 
-Decidir el tratamiento de las familias arancelarias y revisar el detalle de la fase 4: índices, descomposición y sensibilidad de la serie.
+Revisar y aprobar el detalle de la fase 4: índices, descomposición y sensibilidad de la serie.
 
 Estado al 23 de diciembre de 2026: metodología de los IVU aprobada; fases 0 a 3 terminadas; fases 4 a 6 sin aprobar. Los datos de Aduanas están en `data/`, fuera de git.

@@ -25,7 +25,7 @@ oficial AS (
 unidas AS (
     SELECT anio, codigo, a.categoria, a.grupo,
         coalesce(a.fob, 0) AS archivo, coalesce(o.fob, 0) AS oficial,
-        coalesce(a.fob, 0) - coalesce(o.fob, 0) AS diferencia,
+        round(coalesce(a.fob, 0) - coalesce(o.fob, 0), 2) AS diferencia,
         coalesce(a.peso, 0) AS peso_archivo, coalesce(o.peso, 0) AS peso_oficial,
         a.por_definir / nullif(a.fob, 0) AS parte_por_definir
     FROM archivo AS a FULL JOIN oficial AS o USING (anio, codigo)

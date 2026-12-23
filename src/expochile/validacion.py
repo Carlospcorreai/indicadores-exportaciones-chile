@@ -28,7 +28,8 @@ SELECT
     anio, mes, codigo, medida,
     coalesce(a.valor, 0) AS archivo,
     coalesce(o.valor, 0) AS oficial,
-    coalesce(a.valor, 0) - coalesce(o.valor, 0) AS diferencia
+    -- Al centavo: el orden de la suma cambia los últimos decimales.
+    round(coalesce(a.valor, 0) - coalesce(o.valor, 0), 2) AS diferencia
 FROM archivo AS a
 FULL JOIN oficial AS o USING (anio, mes, codigo, medida)
 WHERE anio IN (SELECT anio FROM oficial)
@@ -94,11 +95,13 @@ def documentar(
                 AND anio IN (SELECT DISTINCT anio FROM salidas) GROUP BY ALL
         )
         SELECT anio, codigo, coalesce(a.v, 0), coalesce(o.v, 0),
-            coalesce(a.v, 0) - coalesce(o.v, 0) AS d
+            round(coalesce(a.v, 0) - coalesce(o.v, 0), 2) AS d
         FROM a FULL JOIN o USING (anio, codigo)
+        WHERE abs(d) > $1
         QUALIFY row_number() OVER (PARTITION BY anio ORDER BY abs(d) DESC, codigo) <= 5
         ORDER BY anio, abs(d) DESC
-        """
+        """,
+        [tolerancia],
     ).fetchall()
     partes = [
         "# Validación contra las tablas oficiales de Aduanas\n",

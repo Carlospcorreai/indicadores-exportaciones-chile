@@ -56,16 +56,28 @@ def test_las_familias_solo_se_usan_en_su_eslabon(conexion):
     assert {"22042100", "22042168", "22042169"} <= set(leer(con))
 
 
-def test_familia_heterogenea_queda_fuera(conexion):
+TODOS_LOS_TIPOS = ["1 a n", "n a 1", "n a n"]
+
+
+def test_familia_que_solo_se_divide_entra_como_un_codigo(conexion):
     con = conexion(cambio(precio=30))
+    celdas.construir(con, 2022, TODAS)
+    assert leer(con)["22042168"][0] == "pareada"
+    grupos = dict(con.execute("SELECT codigo, homogeneidad FROM celdas_clasificadas").fetchall())
+    assert grupos["22042168"] == "B"
+    # Si se exige el grupo A a todos los tipos, queda fuera.
+    celdas.fijar_familias_con_prueba(con, TODOS_LOS_TIPOS)
     celdas.construir(con, 2022, TODAS)
     assert leer(con)["22042168"][:2] == ("no descomponible", "familia heterogénea")
     # Un código renumerado se enlaza sin esa prueba.
     assert leer(con)["28369130"][0] == "pareada"
-    # Si solo se prueban las familias n a n, la que se divide vuelve a entrar.
-    celdas.fijar_familias_con_prueba(con, ["n a n"])
+
+
+def test_familia_n_a_n_heterogenea_queda_fuera(conexion):
+    con = conexion(cambio(precio=30))
+    con.execute("UPDATE familias SET tipo = 'n a n' WHERE familia = '22042168'")
     celdas.construir(con, 2022, TODAS)
-    assert leer(con)["22042168"][0] == "pareada"
+    assert leer(con)["22042168"][:2] == ("no descomponible", "familia heterogénea")
 
 
 def test_familia_con_unidades_distintas_queda_fuera(conexion):
@@ -87,12 +99,14 @@ def test_cobertura_no_pierde_valor(conexion, parametros):
     con = conexion(cambio(precio=30))
     celdas.preparar(con, parametros, [])
     medidas = {(f[0], f[2]): f for f in cobertura.medir(con, parametros, 2022)}
-    assert medidas[cobertura.VIGENTE, "Total"][4:6] == (3340, 3440)
+    for escenario in (cobertura.VIGENTE, cobertura.ALTERNATIVA):
+        assert medidas[escenario, "Total"][4:6] == (3340, 3440)
     # Vino: 3.100 en cada año. Litio: 100 y 160.
-    assert medidas[cobertura.VIGENTE, "No cobre"][6:8] == pytest.approx((100 / 3200, 160 / 3260))
-    assert medidas[cobertura.ALTERNATIVA, "No cobre"][6:8] == pytest.approx((1, 1))
+    esperado = pytest.approx((100 / 3200, 160 / 3260))
+    assert medidas[cobertura.ALTERNATIVA, "No cobre"][6:8] == esperado
+    assert medidas[cobertura.VIGENTE, "No cobre"][6:8] == pytest.approx((1, 1))
     tratamiento = {f[1]: (f[3], f[4], f[7]) for f in cobertura.medir_familias(con)}
-    assert tratamiento["22042168"] == ("22042100", "22042168 22042169", "familia heterogénea")
+    assert tratamiento["22042168"] == ("22042100", "22042168 22042169", "comparable")
     assert tratamiento["28369130"] == ("28369120", "28369130", "comparable")
 
 

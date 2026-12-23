@@ -48,8 +48,9 @@ frecuencia_celda = "mes"
 # Eslabones que no llegan a la cobertura mínima con meses: no cobre usa
 # trimestres. El año es el más reciente del eslabón.
 eslabones_trimestrales = [2013, 2014]
-# Familias arancelarias que deben cumplir el grupo A para entrar al índice.
-familias_con_prueba = ["1 a n", "n a 1", "n a n"]
+# Tipos de familia arancelaria que deben cumplir el grupo A para entrar al
+# índice. Las que solo dividen o unen códigos se tratan como un código más.
+familias_con_prueba = ["n a n"]
 # Se pasa a trimestre si las celdas pareadas cubren menos de esta parte del
 # valor de bienes no cobre.
 cobertura_minima = 0.80
