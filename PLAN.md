@@ -154,9 +154,9 @@ Los IVU siguen el *Export and Import Price Index Manual* del FMI (2009). El deta
 2. **Partes de la variación total:** valor unitario, cantidad, productos nuevos o discontinuados, celdas sin par comparable y **no descomponible** (servicios, bienes únicos o muy diferenciados, y registros sin cantidad válida o con valor neto no positivo). Deben sumar exactamente la variación observada.
 3. **Cambios de arancel (2016–2017, 2019–2020 y 2021–2022):** se agrupan los códigos vinculados en familias comparables, con tablas de correspondencia oficiales. Lo que no se pueda vincular se informa como tal.
 4. **Homogeneidad:** los productos se clasifican en utilizables, con reserva y no utilizables según la dispersión de sus valores unitarios. Los criterios se fijaron en el piloto.
-5. **Sensibilidad:** repetir con 6 dígitos, sin separar por país, con año completo, con peso bruto, sin el grupo B (productos con reserva), sin atípicos y con precio internacional del cobre.
-6. **Valores unitarios extremos:** se detectan sobre las variaciones, con mediana y cuartiles. Se marcan, no se eliminan automáticamente, y se muestra el resultado con y sin ellos.
-7. **Control:** cobertura, distancia entre Laspeyres y Paasche, y comparación del índice encadenado con el directo.
+5. **Sensibilidad:** 17 variantes que cambian un criterio a la vez, entre ellas 6 dígitos, sin separar por país, año completo, peso bruto, sin el grupo B (productos con reserva), otras reglas de atípicos, precio internacional del cobre y otra fórmula.
+6. **Registros atípicos:** los registros con un valor unitario, un peso o un ajuste fuera de límites fijos salen del cálculo principal. Su monto queda en una parte propia de la descomposición y el resultado con todos los registros se muestra al lado. Las celdas con variaciones extremas entre años son una prueba aparte.
+7. **Control:** cobertura, distancia entre Laspeyres y Paasche, comparación del índice encadenado con el directo, otras fórmulas e influencia de cada producto y año.
 
 **Limitaciones que irán en el informe**
 - El valor unitario mezcla precio y composición. El manual del FMI prefiere las encuestas de precios a empresas, que aquí no están disponibles.
@@ -221,7 +221,7 @@ El piloto está en `docs/piloto_2024.md`. La serie está en `docs/serie_2012_202
 | El cambio de arancel genera efectos falsos | Familias comparables y prueba a 6 dígitos |
 | El valor unitario refleja mezcla y no precio | Celdas por país y mes, prueba de homogeneidad y lenguaje prudente |
 | El cruce por país y mes deja muchas celdas sin par | El piloto supera el mínimo de 80%, así que se mantiene el mes. El piloto se detiene si no lo cumple; `make serie` avisa qué eslabones quedan bajo el mínimo |
-| Pocos registros con valores inverosímiles distorsionan el índice de no cobre | Mostrar el resultado con y sin atípicos, y listar esos registros sin corregirlos |
+| Pocos registros con valores inverosímiles distorsionan el índice de no cobre | Excluirlos del cálculo de precio y cantidad con una regla fija, mostrar su monto y publicar también el resultado con todos |
 
 ## 12. Decisiones pendientes
 
@@ -243,10 +243,11 @@ No bloquean el avance:
 - **Fase 5:** aprobada y terminada el 23 de diciembre de 2026. Los gráficos usan `matplotlib` y el contraste con el Banco Central va en el informe, con la atribución que exigen sus condiciones.
 - **Publicación:** repositorio público, código con licencia MIT y Carlos Correa Iñiguez como autor. Aprobada y realizada el 23 de diciembre de 2026.
 - **Tablero:** pedido el 23 de diciembre de 2026. Muestra el valor nominal deflactado por el IVU, con filtro por producto y comparación con el Banco Central y el Banco Mundial.
-- **Precio internacional del cobre:** pedido el 23 de diciembre de 2026. El tablero compara el valor unitario mensual con el precio del Banco Mundial y explica los meses con mayor diferencia. El registro anómalo de septiembre de 2013 se mantiene en el cálculo.
+- **Precio internacional del cobre:** pedido el 23 de diciembre de 2026. El tablero compara el valor unitario mensual con el precio del Banco Mundial y explica los meses con mayor diferencia. El registro anómalo de septiembre de 2013 se mantuvo hasta la regla de registros atípicos, que lo excluye.
+- **Registros atípicos y auditoría:** pedidos el 23 de diciembre de 2026, con la serie ya publicada. La regla se fijó y se guardó en el historial antes de calcular su efecto (`METODOLOGIA_IVU.md`, sección 7.4). La auditoría está en `docs/auditoria.md`.
 - **Criterios del IVU:** fijados antes de calcular el índice (`METODOLOGIA_IVU.md`, sección 11).
 - **Ajustes tardíos:** el archivo es el cálculo principal y las cifras oficiales revisadas son la sensibilidad (por código y mes en 2018–2021, por código y año en 2022–2024). Si difieren más de 1 punto, se muestran ambas. Aprobado el 23 de diciembre de 2026.
-- **Frecuencia:** trimestres para no cobre en 2012–2013 y 2013–2014, con el cálculo mensual como sensibilidad. El cobre es mensual. Aprobado el 23 de diciembre de 2026.
+- **Frecuencia:** trimestres para no cobre en 2012–2013 y 2013–2014, con el cálculo mensual como sensibilidad. El cobre es mensual. Aprobado el 23 de diciembre de 2026. Con la regla de registros atípicos, el mismo criterio de cobertura lleva los trimestres hasta 2016–2017.
 - **Familias arancelarias:** la prueba del grupo A se aplica solo a las familias que mezclan varios códigos antiguos con varios nuevos. Aprobado el 23 de diciembre de 2026.
 - **Registros inverosímiles:** la cifra oficial es la principal y al lado se muestra el total sin los registros marcados. Aprobado el 23 de diciembre de 2026.
 - **No cobre:** se muestra siempre con y sin atípicos, y con el litio como subíndice propio. Aprobado el 23 de diciembre de 2026.
@@ -255,6 +256,12 @@ No bloquean el avance:
 
 **Por resolver con los datos**
 1. ¿Cuánto cambia el efecto valor unitario de 2025 cuando Aduanas publique sus cifras revisadas?
+
+2. ¿Por qué el índice de precios de los concentrados del Banco Central sube más que el valor unitario de Aduanas entre 2013 y 2025 (65% frente a 26%)?
+
+**Por decidir antes de enviar a una revista**
+
+Están en `docs/auditoria.md`, sección 5.
 
 ## 15. Próximo paso
 

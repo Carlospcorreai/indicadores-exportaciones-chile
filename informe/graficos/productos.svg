@@ -65,13 +65,13 @@ z
     <g id="ytick_5">
      <g id="line2d_5"/>
      <g id="text_5">
-      <text style="font-size: 10px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: end; fill: #191919" x="102.23125" y="143.988398" transform="rotate(-0 102.23125 143.988398)">Molibdeno</text>
+      <text style="font-size: 10px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: end; fill: #191919" x="102.23125" y="143.988008" transform="rotate(-0 102.23125 143.988008)">Oro</text>
      </g>
     </g>
     <g id="ytick_6">
      <g id="line2d_6"/>
      <g id="text_6">
-      <text style="font-size: 10px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: end; fill: #191919" x="102.23125" y="169.849813" transform="rotate(-0 102.23125 169.849813)">Oro</text>
+      <text style="font-size: 10px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: end; fill: #191919" x="102.23125" y="169.850204" transform="rotate(-0 102.23125 169.850204)">Molibdeno</text>
      </g>
     </g>
     <g id="ytick_7">
@@ -94,108 +94,108 @@ z
     </g>
    </g>
    <g id="patch_3">
-    <path d="M 167.70796 28.724798 
+    <path d="M 167.408035 28.724798 
 L 274.93342 28.724798 
 L 274.93342 44.759117 
-L 167.70796 44.759117 
+L 167.408035 44.759117 
 z
 " clip-path="url(#pead81f3baf)" style="fill: #f2a600"/>
    </g>
    <g id="patch_4">
-    <path d="M 167.70796 54.586603 
-L 246.37165 54.586603 
-L 246.37165 70.620923 
-L 167.70796 70.620923 
+    <path d="M 167.408035 54.586603 
+L 244.859208 54.586603 
+L 244.859208 70.620923 
+L 167.408035 70.620923 
 z
 " clip-path="url(#pead81f3baf)" style="fill: #f2a600"/>
    </g>
    <g id="patch_5">
-    <path d="M 167.70796 80.448409 
-L 222.871126 80.448409 
-L 222.871126 96.482728 
-L 167.70796 96.482728 
+    <path d="M 167.408035 80.448409 
+L 224.193833 80.448409 
+L 224.193833 96.482728 
+L 167.408035 96.482728 
 z
 " clip-path="url(#pead81f3baf)" style="fill: #f2a600"/>
    </g>
    <g id="patch_6">
-    <path d="M 167.70796 106.310214 
-L 141.605961 106.310214 
-L 141.605961 122.344534 
-L 167.70796 122.344534 
+    <path d="M 167.408035 106.310214 
+L 141.336044 106.310214 
+L 141.336044 122.344534 
+L 167.408035 122.344534 
 z
 " clip-path="url(#pead81f3baf)" style="fill: #f2a600"/>
    </g>
    <g id="patch_7">
-    <path d="M 167.70796 132.17202 
-L 166.922336 132.17202 
-L 166.922336 148.206339 
-L 167.70796 148.206339 
+    <path d="M 167.408035 132.17202 
+L 192.059072 132.17202 
+L 192.059072 148.206339 
+L 167.408035 148.206339 
 z
 " clip-path="url(#pead81f3baf)" style="fill: #f2a600"/>
    </g>
    <g id="patch_8">
-    <path d="M 167.70796 158.033826 
-L 191.368001 158.033826 
-L 191.368001 174.068145 
-L 167.70796 174.068145 
+    <path d="M 167.408035 158.033826 
+L 167.596669 158.033826 
+L 167.596669 174.068145 
+L 167.408035 174.068145 
 z
 " clip-path="url(#pead81f3baf)" style="fill: #f2a600"/>
    </g>
    <g id="patch_9">
-    <path d="M 167.70796 183.895631 
-L 192.964344 183.895631 
-L 192.964344 199.929951 
-L 167.70796 199.929951 
+    <path d="M 167.408035 183.895631 
+L 189.19586 183.895631 
+L 189.19586 199.929951 
+L 167.408035 199.929951 
 z
 " clip-path="url(#pead81f3baf)" style="fill: #f2a600"/>
    </g>
    <g id="patch_10">
-    <path d="M 167.70796 209.757437 
-L 177.073386 209.757437 
-L 177.073386 225.791756 
-L 167.70796 225.791756 
+    <path d="M 167.408035 209.757437 
+L 179.61874 209.757437 
+L 179.61874 225.791756 
+L 167.408035 225.791756 
 z
 " clip-path="url(#pead81f3baf)" style="fill: #f2a600"/>
    </g>
    <g id="patch_11">
-    <path d="M 167.70796 235.619242 
-L 181.058144 235.619242 
-L 181.058144 251.653562 
-L 167.70796 251.653562 
+    <path d="M 167.408035 235.619242 
+L 180.583086 235.619242 
+L 180.583086 251.653562 
+L 167.408035 251.653562 
 z
 " clip-path="url(#pead81f3baf)" style="fill: #f2a600"/>
    </g>
    <g id="line2d_10">
-    <path d="M 167.70796 262.8 
-L 167.70796 17.578359 
+    <path d="M 167.408035 262.8 
+L 167.408035 17.578359 
 " clip-path="url(#pead81f3baf)" style="fill: none; stroke: #666666; stroke-width: 0.9; stroke-linecap: round"/>
    </g>
    <g id="text_10">
-    <text style="font-size: 9px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: start; fill: #191919" x="278.93342" y="39.079848" transform="rotate(-0 278.93342 39.079848)">3.773</text>
+    <text style="font-size: 9px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: start; fill: #191919" x="278.93342" y="39.079848" transform="rotate(-0 278.93342 39.079848)">3.753</text>
    </g>
    <g id="text_11">
-    <text style="font-size: 9px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: start; fill: #191919" x="250.37165" y="64.941654" transform="rotate(-0 250.37165 64.941654)">2.768</text>
+    <text style="font-size: 9px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: start; fill: #191919" x="248.859208" y="64.941654" transform="rotate(-0 248.859208 64.941654)">2.703</text>
    </g>
    <g id="text_12">
-    <text style="font-size: 9px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: start; fill: #191919" x="226.871126" y="90.803459" transform="rotate(-0 226.871126 90.803459)">1.941</text>
+    <text style="font-size: 9px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: start; fill: #191919" x="228.193833" y="90.803459" transform="rotate(-0 228.193833 90.803459)">1.982</text>
    </g>
    <g id="text_13">
-    <text style="font-size: 9px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: end; fill: #191919" x="137.605961" y="116.665265" transform="rotate(-0 137.605961 116.665265)">−918</text>
+    <text style="font-size: 9px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: end; fill: #191919" x="137.336044" y="116.665265" transform="rotate(-0 137.336044 116.665265)">−910</text>
    </g>
    <g id="text_14">
-    <text style="font-size: 9px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: end; fill: #191919" x="162.922336" y="142.52707" transform="rotate(-0 162.922336 142.52707)">−28</text>
+    <text style="font-size: 9px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: start; fill: #191919" x="196.059072" y="142.52707" transform="rotate(-0 196.059072 142.52707)">860</text>
    </g>
    <g id="text_15">
-    <text style="font-size: 9px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: start; fill: #191919" x="195.368001" y="168.388876" transform="rotate(-0 195.368001 168.388876)">833</text>
+    <text style="font-size: 9px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: start; fill: #191919" x="171.596669" y="168.388876" transform="rotate(-0 171.596669 168.388876)">7</text>
    </g>
    <g id="text_16">
-    <text style="font-size: 9px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: start; fill: #191919" x="196.964344" y="194.250681" transform="rotate(-0 196.964344 194.250681)">889</text>
+    <text style="font-size: 9px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: start; fill: #191919" x="193.19586" y="194.250681" transform="rotate(-0 193.19586 194.250681)">761</text>
    </g>
    <g id="text_17">
-    <text style="font-size: 9px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: start; fill: #191919" x="181.073386" y="220.112487" transform="rotate(-0 181.073386 220.112487)">330</text>
+    <text style="font-size: 9px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: start; fill: #191919" x="183.61874" y="220.112487" transform="rotate(-0 183.61874 220.112487)">426</text>
    </g>
    <g id="text_18">
-    <text style="font-size: 9px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: start; fill: #191919" x="185.058144" y="245.974293" transform="rotate(-0 185.058144 245.974293)">470</text>
+    <text style="font-size: 9px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: start; fill: #191919" x="184.583086" y="245.974293" transform="rotate(-0 184.583086 245.974293)">460</text>
    </g>
    <g id="text_19">
     <text style="font-weight: 700; font-size: 10.5px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: start; fill: #191919" x="108.23125" y="11.578359" transform="rotate(-0 108.23125 11.578359)">Cantidad</text>
@@ -241,108 +241,108 @@ z
     </g>
    </g>
    <g id="patch_13">
-    <path d="M 394.190845 28.724798 
+    <path d="M 393.890919 28.724798 
 L 362.49783 28.724798 
 L 362.49783 44.759117 
-L 394.190845 44.759117 
+L 393.890919 44.759117 
 z
 " clip-path="url(#pd0f0fa00a9)" style="fill: #257de0"/>
    </g>
    <g id="patch_14">
-    <path d="M 394.190845 54.586603 
-L 371.788038 54.586603 
-L 371.788038 70.620923 
-L 394.190845 70.620923 
+    <path d="M 393.890919 54.586603 
+L 374.664839 54.586603 
+L 374.664839 70.620923 
+L 393.890919 70.620923 
 z
 " clip-path="url(#pd0f0fa00a9)" style="fill: #257de0"/>
    </g>
    <g id="patch_15">
-    <path d="M 394.190845 80.448409 
-L 433.316695 80.448409 
-L 433.316695 96.482728 
-L 394.190845 96.482728 
+    <path d="M 393.890919 80.448409 
+L 433.635622 80.448409 
+L 433.635622 96.482728 
+L 393.890919 96.482728 
 z
 " clip-path="url(#pd0f0fa00a9)" style="fill: #257de0"/>
    </g>
    <g id="patch_16">
-    <path d="M 394.190845 106.310214 
-L 401.089101 106.310214 
-L 401.089101 122.344534 
-L 394.190845 122.344534 
+    <path d="M 393.890919 106.310214 
+L 400.821137 106.310214 
+L 400.821137 122.344534 
+L 393.890919 122.344534 
 z
 " clip-path="url(#pd0f0fa00a9)" style="fill: #257de0"/>
    </g>
    <g id="patch_17">
-    <path d="M 394.190845 132.17202 
-L 425.040368 132.17202 
-L 425.040368 148.206339 
-L 394.190845 148.206339 
+    <path d="M 393.890919 132.17202 
+L 401.901585 132.17202 
+L 401.901585 148.206339 
+L 393.890919 148.206339 
 z
 " clip-path="url(#pd0f0fa00a9)" style="fill: #257de0"/>
    </g>
    <g id="patch_18">
-    <path d="M 394.190845 158.033826 
-L 401.008077 158.033826 
-L 401.008077 174.068145 
-L 394.190845 174.068145 
+    <path d="M 393.890919 158.033826 
+L 423.892936 158.033826 
+L 423.892936 174.068145 
+L 393.890919 174.068145 
 z
 " clip-path="url(#pd0f0fa00a9)" style="fill: #257de0"/>
    </g>
    <g id="patch_19">
-    <path d="M 394.190845 183.895631 
-L 392.172874 183.895631 
-L 392.172874 199.929951 
-L 394.190845 199.929951 
+    <path d="M 393.890919 183.895631 
+L 392.2977 183.895631 
+L 392.2977 199.929951 
+L 393.890919 199.929951 
 z
 " clip-path="url(#pd0f0fa00a9)" style="fill: #257de0"/>
    </g>
    <g id="patch_20">
-    <path d="M 394.190845 209.757437 
-L 404.066195 209.757437 
-L 404.066195 225.791756 
-L 394.190845 225.791756 
+    <path d="M 393.890919 209.757437 
+L 401.67307 209.757437 
+L 401.67307 225.791756 
+L 393.890919 225.791756 
 z
 " clip-path="url(#pd0f0fa00a9)" style="fill: #257de0"/>
    </g>
    <g id="patch_21">
-    <path d="M 394.190845 235.619242 
-L 389.203858 235.619242 
-L 389.203858 251.653562 
-L 394.190845 251.653562 
+    <path d="M 393.890919 235.619242 
+L 388.967895 235.619242 
+L 388.967895 251.653562 
+L 393.890919 251.653562 
 z
 " clip-path="url(#pd0f0fa00a9)" style="fill: #257de0"/>
    </g>
    <g id="line2d_20">
-    <path d="M 394.190845 262.8 
-L 394.190845 17.578359 
+    <path d="M 393.890919 262.8 
+L 393.890919 17.578359 
 " clip-path="url(#pd0f0fa00a9)" style="fill: none; stroke: #666666; stroke-width: 0.9; stroke-linecap: round"/>
    </g>
    <g id="text_20">
-    <text style="font-size: 9px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: end; fill: #191919" x="358.49783" y="39.079848" transform="rotate(-0 358.49783 39.079848)">−1.115</text>
+    <text style="font-size: 9px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: end; fill: #191919" x="358.49783" y="39.079848" transform="rotate(-0 358.49783 39.079848)">−1.096</text>
    </g>
    <g id="text_21">
-    <text style="font-size: 9px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: end; fill: #191919" x="367.788038" y="64.941654" transform="rotate(-0 367.788038 64.941654)">−788</text>
+    <text style="font-size: 9px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: end; fill: #191919" x="370.664839" y="64.941654" transform="rotate(-0 370.664839 64.941654)">−671</text>
    </g>
    <g id="text_22">
-    <text style="font-size: 9px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: start; fill: #191919" x="437.316695" y="90.803459" transform="rotate(-0 437.316695 90.803459)">1.377</text>
+    <text style="font-size: 9px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: start; fill: #191919" x="437.635622" y="90.803459" transform="rotate(-0 437.635622 90.803459)">1.387</text>
    </g>
    <g id="text_23">
-    <text style="font-size: 9px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: start; fill: #191919" x="405.089101" y="116.665265" transform="rotate(-0 405.089101 116.665265)">243</text>
+    <text style="font-size: 9px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: start; fill: #191919" x="404.821137" y="116.665265" transform="rotate(-0 404.821137 116.665265)">242</text>
    </g>
    <g id="text_24">
-    <text style="font-size: 9px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: start; fill: #191919" x="429.040368" y="142.52707" transform="rotate(-0 429.040368 142.52707)">1.085</text>
+    <text style="font-size: 9px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: start; fill: #191919" x="405.901585" y="142.52707" transform="rotate(-0 405.901585 142.52707)">280</text>
    </g>
    <g id="text_25">
-    <text style="font-size: 9px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: start; fill: #191919" x="405.008077" y="168.388876" transform="rotate(-0 405.008077 168.388876)">240</text>
+    <text style="font-size: 9px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: start; fill: #191919" x="427.892936" y="168.388876" transform="rotate(-0 427.892936 168.388876)">1.047</text>
    </g>
    <g id="text_26">
-    <text style="font-size: 9px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: end; fill: #191919" x="388.172874" y="194.250681" transform="rotate(-0 388.172874 194.250681)">−71</text>
+    <text style="font-size: 9px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: end; fill: #191919" x="388.2977" y="194.250681" transform="rotate(-0 388.2977 194.250681)">−56</text>
    </g>
    <g id="text_27">
-    <text style="font-size: 9px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: start; fill: #191919" x="408.066195" y="220.112487" transform="rotate(-0 408.066195 220.112487)">347</text>
+    <text style="font-size: 9px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: start; fill: #191919" x="405.67307" y="220.112487" transform="rotate(-0 405.67307 220.112487)">272</text>
    </g>
    <g id="text_28">
-    <text style="font-size: 9px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: end; fill: #191919" x="385.203858" y="245.974293" transform="rotate(-0 385.203858 245.974293)">−175</text>
+    <text style="font-size: 9px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: end; fill: #191919" x="384.967895" y="245.974293" transform="rotate(-0 384.967895 245.974293)">−172</text>
    </g>
    <g id="text_29">
     <text style="font-weight: 700; font-size: 10.5px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: start; fill: #191919" x="334.714135" y="11.578359" transform="rotate(-0 334.714135 11.578359)">Valor unitario</text>

@@ -105,7 +105,8 @@ def descomposicion(datos: Datos, ancho: bool) -> Figure:
     for eje, (titulo, subindice) in zip(
         ejes, [("Cobre", "Total cobre"), ("No cobre", "No cobre")], strict=True
     ):
-        filas = [f for f in datos["descomposicion"] if f["subindice"] == subindice]
+        filas = [f for f in datos["descomposicion"]
+                 if f["subindice"] == subindice and f["variante"] == "principal"]  # fmt: skip
         for f in filas:
             f = f | {"resto": f["variacion"] - f["valor_unitario"] - f["cantidad"]}
             alto = {True: 0.0, False: 0.0}
@@ -168,8 +169,8 @@ def cobre(datos: Datos, ancho: bool) -> Figure:
 
 def no_cobre(datos: Datos, ancho: bool) -> Figure:
     return _indices(datos, ancho, [
-        ("No cobre", "principal", COLOR["resto"], "Con atípicos"),
-        ("No cobre", "sin atípicos", COLOR["No cobre"], "Sin atípicos"),
+        ("No cobre", "con todos los registros", COLOR["resto"], "Con atípicos"),
+        ("No cobre", "principal", COLOR["No cobre"], "Sin atípicos"),
     ])  # fmt: skip
 
 

@@ -95,7 +95,7 @@ def test_las_cifras_mensuales_reproducen_el_indice_publicado(publicados):
         assert x.ivu_refinado(anio) == pytest.approx(fisher[anio], abs=0.002)
 
 
-@pytest.mark.parametrize(("producto", "minimo"), [("Cobre refinado", 11), (PRODUCTOS[1], 9)])
+@pytest.mark.parametrize(("producto", "minimo"), [("Cobre refinado", 12), (PRODUCTOS[1], 9)])
 def test_el_precio_de_otro_mes_explica_mas_que_el_azar(publicados, producto, minimo):
     """Reparte al azar los cambios de precio entre los 12 meses con mayor diferencia."""
     filas = [f for f in publicados if f["producto"] == producto]

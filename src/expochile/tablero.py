@@ -9,6 +9,8 @@ import tomllib
 from pathlib import Path
 from typing import Any
 
+from expochile.indices import PRINCIPAL, TODOS
+
 SERVICIOS = "Exportación de servicios calificados por Aduanas"
 MESES_CORTOS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
 # Año de referencia de los índices del Banco Central, y primer año de sus series.
@@ -22,7 +24,10 @@ COBRE: dict[str, int | None] = {
     "valor_unitario": 1, "precio_internacional": 1, "diferencia": 5, "causa": None,
     "parte_sin_ajuste": 4, "cambio_precio_anterior": 4, "cambio_precio_posterior": 4,
     "registro_valor_unitario": 1, "registro_peso_neto_t": 1, "diferencia_sin_registro": 5,
+    "registros_atipicos": 0, "diferencia_con_todos": 5,
 }  # fmt: skip
+# Sumas del Fisher en los datos del navegador: sin y con los registros atípicos.
+JUEGOS = {PRINCIPAL: "sumas", TODOS: "todas"}
 Datos = dict[str, list[dict[str, Any]]]
 
 
@@ -45,7 +50,7 @@ def _productos(datos: Datos, anios: list[int]) -> list[dict[str, Any]]:
     for f in datos["tablero_fob"]:
         p = productos.setdefault(f["producto"], {
             "nombre": f["producto"], "sector": f["sector"], "fob": [0.0] * n, "previo_final": 0.0,
-            "sumas": [None] * (n - 1), "atipicas": [None] * (n - 1), "con_indice": False,
+            "sumas": [None] * (n - 1), "todas": [None] * (n - 1), "con_indice": False,
         })  # fmt: skip
         p["fob"][f["anio"] - anios[0]] = _mm(f["fob_usd"])
         if f["anio"] == anios[-1]:
@@ -55,9 +60,7 @@ def _productos(datos: Datos, anios: list[int]) -> list[dict[str, Any]]:
             raise ErrorTablero(f"El tablero no tiene el valor de {f['producto']}")
         p = productos[f["producto"]]
         p["con_indice"] = True
-        p["atipicas" if f["atipico"] else "sumas"][f["anio"] - anios[0] - 1] = [
-            _mm(f[c]) for c in SUMAS
-        ]
+        p[JUEGOS[f["variante"]]][f["anio"] - anios[0] - 1] = [_mm(f[c]) for c in SUMAS]
     return [productos[nombre] for nombre in sorted(productos)]
 
 

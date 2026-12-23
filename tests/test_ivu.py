@@ -7,7 +7,16 @@ from pathlib import Path
 
 import pytest
 
-from expochile.ivu import Celda, descomponer, fisher, media_logaritmica
+from expochile.ivu import (
+    Celda,
+    acumular,
+    descomponer,
+    fisher,
+    media_logaritmica,
+    montgomery_vartia,
+    terminos,
+    tornqvist,
+)
 
 DATOS_FMI = Path(__file__).with_name("datos_fmi_23.csv")
 
@@ -92,6 +101,26 @@ def test_lmdi_resuelto_a_mano():
     assert descomponer([Celda(100, 400, 10, 20)]) == pytest.approx((150, 150))
     # Solo sube la cantidad.
     assert descomponer([Celda(100, 200, 10, 20)]) == pytest.approx((0, 100))
+
+
+def test_tornqvist_resuelto_a_mano():
+    # Participaciones 1/4 y 3/4 antes, 1/2 y 1/2 después; relativos 2 y 1/2.
+    una = acumular([terminos(Celda(100, 300, 10, 15)), terminos(Celda(300, 300, 10, 20))])
+    assert tornqvist(una) == pytest.approx(2 ** ((0.25 + 0.5) / 2) * 0.5 ** ((0.75 + 0.5) / 2))
+
+
+def test_montgomery_vartia_cumple_la_inversion_de_factores(celdas):
+    """Índice de valor unitario por índice de cantidad da la variación del valor."""
+    sumas = acumular(terminos(c) for c in celdas)
+    cantidad = montgomery_vartia(sumas._replace(valor_unitario=sumas.cantidad))
+    assert montgomery_vartia(sumas) * cantidad == pytest.approx(sumas.v1 / sumas.v0)
+    # Con una sola celda es su relativo. Con varias no cumple proporcionalidad: sus
+    # ponderadores suman menos de 1 si las celdas cambian de peso.
+    una = acumular([terminos(Celda(100, 180, 10, 12))])
+    assert montgomery_vartia(una) == pytest.approx(1.5)
+    iguales = [c._replace(v1=c.v0 / c.q0 * c.q1 * 1.2) for c in celdas]
+    assert fisher(iguales).fisher == pytest.approx(1.2)
+    assert 1 < montgomery_vartia(acumular(terminos(c) for c in iguales)) < 1.2
 
 
 def test_media_logaritmica():

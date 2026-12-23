@@ -104,6 +104,13 @@ Las sumas recorren todas las celdas y meses de M, y V se mide sobre M. Los eslab
 
 Los subíndices son cobre refinado, concentrados, total cobre, no cobre y total.
 
+**Otras fórmulas.** Con las mismas celdas se publican dos índices más, como control de la fórmula:
+
+    Törnqvist            ln PT = Σ ½ [s(i,t−1) + s(i,t)] · ln r(i)
+    Montgomery–Vartia    ln PMV = Σ L(V(i,t), V(i,t−1)) · ln r(i) / L(V(t), V(t−1))
+
+Törnqvist es superlativo, igual que Fisher. Montgomery–Vartia (Vartia, 1976) es el índice que corresponde a la descomposición LMDI de la sección 5.3: su logaritmo es el efecto valor unitario dividido por la media logarítmica del valor total. Si Fisher y LMDI dan una lectura distinta, la diferencia viene de la fórmula y se ve al comparar ambos índices.
+
 ### 5.2 Índices mensuales
 
 - **Variación a 12 meses:** Fisher de cada mes contra el mismo mes del año anterior (§23.16).
@@ -273,7 +280,7 @@ La comparación directa importa porque el precio del cobre sube y baja, y encade
 - El valor unitario excluye los registros atípicos. La diferencia con todos los registros se publica al lado.
 - La diferencia de un mes es su valor unitario dividido por el precio y por la relación habitual del año, menos 1. La relación habitual es la mediana anual de valor unitario entre precio, porque el concentrado vale una fracción del metal.
 - Desde 3% se busca una causa, que debe alcanzar para explicar al menos la mitad de la diferencia. En orden: un registro anómalo, un precio provisorio cercano al del mes anterior, o el precio de otro mes (el anterior o el promedio de los tres siguientes).
-- La causa es compatible con los datos y no queda demostrada caso a caso. Una prueba reparte al azar los cambios de precio entre los 12 meses con mayor diferencia. En refinado la regla se cumple en 11 de los 11 meses que no vienen de un registro (4,7 esperables por azar); en concentrados, en 9 de 12 (2,0 esperables).
+- La causa es compatible con los datos y no queda demostrada caso a caso. Una prueba reparte al azar los cambios de precio entre los 12 meses con mayor diferencia. En refinado la regla se cumple en 12 de 12 meses (5,0 esperables por azar); en concentrados, en 9 de 12 (2,0 esperables).
 
 **Tablero de exportaciones reales.** El valor real de un grupo de productos es V(t) / [P(t) / P(base)], con P como índice de Fisher encadenado de ese grupo. Las cuatro sumas del Fisher se agregan entre productos, así que cada selección tiene su propio índice exacto.
 
@@ -342,10 +349,13 @@ Fijadas el 23 de diciembre de 2026, antes de calcular la serie de índices. Son 
 | Datos | Cifras oficiales revisadas | FOB y peso de las tablas de Aduanas |
 | Datos | Peso bruto | En vez de la cantidad, en todos los códigos |
 | Datos | Precio internacional en los cátodos | En vez de su valor unitario |
+| Datos | Precio internacional en cátodos y concentrados | Agregada después de ver los resultados. Equivale a medir la cantidad en cobre pagado |
 | Fórmula | Bennet | Reparte los dólares con diferencias (Bennet, 1920; Diewert, 2005) en vez de logaritmos |
 | Fórmula | Comparación directa | 2012 contra 2025, sin encadenar |
 
 La variante "sin registros inverosímiles" se retiró: sus 18 registros quedan excluidos en el cálculo principal.
+
+**Precio internacional en los concentrados.** La cantidad de concentrados se mide en peso del mineral, porque los datos no informan la ley. Al comparar el acumulado con el índice del Banco Central apareció una distancia grande en 2013–2015 que este dato puede explicar. La variante reemplaza el valor unitario de los concentrados por el precio internacional del cobre del mes de embarque: supone que el valor por tonelada de cobre contenido sigue ese precio, y atribuye a cantidad cualquier cambio en la ley, en los descuentos por tratamiento o en el mes de referencia del precio. Se agregó el 23 de diciembre de 2026, después de ver los resultados. Por eso no se usa para elegir el cálculo principal.
 
 **Cifras oficiales y registros atípicos.** La variante de cifras revisadas multiplica cada código por la razón entre la tabla oficial y el archivo. La tabla pudo conservar los registros atípicos o corregirlos. Se prueban ambas opciones y se usa la que deja la razón más cerca de 1.
 
@@ -364,5 +374,6 @@ La variante "sin registros inverosímiles" se retiró: sus 18 registros quedan e
 - Hoaglin, D. C., Iglewicz, B. y Tukey, J. W. (1986). "Performance of Some Resistant Rules for Outlier Labeling". *Journal of the American Statistical Association* 81(396), 991–999. [doi:10.1080/01621459.1986.10478363](https://doi.org/10.1080/01621459.1986.10478363).
 - Silver, M. (2010). "The Wrongs and Rights of Unit Value Indices". *Review of Income and Wealth* 56(s1), S206–S223. [doi:10.1111/j.1475-4991.2010.00391.x](https://doi.org/10.1111/j.1475-4991.2010.00391.x).
 - Tukey, J. W. (1977). *Exploratory Data Analysis*. Addison-Wesley.
+- Vartia, Y. O. (1976). "Ideal Log-Change Index Numbers". *Scandinavian Journal of Statistics* 3, 121–126.
 - UNSD (2007). *Standard Unit Values*. División de Estadística de las Naciones Unidas, noviembre de 2007, sección 2.3. [PDF](https://comtradeapi.un.org/files/v1/app/wiki/Report_on_Std_Unit_Values_2007.pdf).
 - UNSD (2019). *Trade data processing and validation methodology. Joint paper of FAO, UNSD and ITC. Part: UN Comtrade*, versión 6, 17 de junio de 2019, sección I. [PDF](https://comtradeapi.un.org/files/v1/app/wiki/UNSD_Method_trade_data_processing_v6-17_Jun_2019.pdf).

@@ -1,15 +1,20 @@
 fuente,subindice,variante,periodos,correlacion,distancia_media_absoluta
-Banco Central,Cobre refinado,Laspeyres por código,51,0.965548,4.261025
-Banco Central,Cobre refinado,principal,51,0.964795,4.312824
-Banco Central,Cobre refinado,sin atípicos,51,0.964786,4.314693
-Banco Central,Concentrados de cobre,Laspeyres por código,51,0.873654,8.521436
-Banco Central,Concentrados de cobre,principal,51,0.872829,8.417322
-Banco Central,Concentrados de cobre,sin atípicos,51,0.87269,8.342467
-Banco Central,Total,Laspeyres por código,51,0.945667,3.522507
-Banco Central,Total,principal,51,0.487144,14.227091
-Banco Central,Total,sin atípicos,51,0.917963,4.4021
-Banco Central,Total cobre,Laspeyres por código,51,0.93591,5.807741
-Banco Central,Total cobre,principal,51,0.940411,5.663076
-Banco Central,Total cobre,sin atípicos,51,0.935315,5.725154
-Banco Mundial,Cobre refinado,principal,167,0.981376,2.83138
-Banco Mundial,Cobre refinado,sin atípicos,167,0.981368,2.83225
+Banco Central,Cobre refinado,Laspeyres por código,51,0.967284,4.129146
+Banco Central,Cobre refinado,con todos los registros,51,0.964795,4.312824
+Banco Central,Cobre refinado,principal,51,0.966543,4.186117
+Banco Central,Cobre refinado,sin celdas atípicas,51,0.966541,4.186411
+Banco Central,Concentrados de cobre,Laspeyres por código,51,0.873456,8.502053
+Banco Central,Concentrados de cobre,con todos los registros,51,0.872829,8.417322
+Banco Central,Concentrados de cobre,principal,51,0.874154,8.330983
+Banco Central,Concentrados de cobre,sin celdas atípicas,51,0.873016,8.322203
+Banco Central,Total,Laspeyres por código,51,0.948288,3.269858
+Banco Central,Total,con todos los registros,51,0.487144,14.227091
+Banco Central,Total,principal,51,0.949201,3.348547
+Banco Central,Total,sin celdas atípicas,51,0.946549,3.466357
+Banco Central,Total cobre,Laspeyres por código,51,0.935714,5.739197
+Banco Central,Total cobre,con todos los registros,51,0.940411,5.663076
+Banco Central,Total cobre,principal,51,0.93555,5.660624
+Banco Central,Total cobre,sin celdas atípicas,51,0.935208,5.657253
+Banco Mundial,Cobre refinado,con todos los registros,167,0.981376,2.83138
+Banco Mundial,Cobre refinado,principal,167,0.988744,2.451582
+Banco Mundial,Cobre refinado,sin celdas atípicas,167,0.988745,2.451525

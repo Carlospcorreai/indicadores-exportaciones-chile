@@ -10,6 +10,7 @@ import duckdb
 import pytest
 
 from expochile import cli, configuracion, informe, tablero
+from expochile.indices import TODOS
 
 PARAMETROS = configuracion.cargar()
 DATOS = cli.INFORME / "datos"
@@ -69,8 +70,9 @@ def test_el_cobre_mensual_llega_completo(armado):
         assert set(columnas) == set(tablero.COBRE)
         assert all(len(v) == 179 for v in columnas.values())
     refinado = c["productos"]["Cobre refinado"]
-    peor = min(range(179), key=lambda i: refinado["diferencia"][i])
-    assert (c["meses"][peor], refinado["causa"][peor]) == ("sep 2013", "un registro")
+    peor = min(range(179), key=lambda i: refinado["diferencia_con_todos"][i])
+    assert (c["meses"][peor], refinado["registros_atipicos"][peor]) == ("sep 2013", 2)
+    assert abs(refinado["diferencia"][peor]) < 0.02
 
 
 def test_meses_distintos_entre_productos_detienen_el_tablero():
@@ -99,8 +101,8 @@ def test_el_navegador_reproduce_los_indices_publicados(armado, tmp_path):
     (tmp_path / "datos.json").write_text(json.dumps(armado), encoding="utf-8")
     pedidos = [
         {"productos": [p["nombre"] for p in armado["productos"] if dentro(p)],
-         "atipicos": variante == "principal", "subindice": nombre, "variante": variante}
-        for nombre, dentro in GRUPOS.items() for variante in ("principal", "sin atípicos")
+         "atipicos": variante == TODOS, "subindice": nombre, "variante": variante}
+        for nombre, dentro in GRUPOS.items() for variante in tablero.JUEGOS
     ]  # fmt: skip
     (tmp_path / "pedidos.json").write_text(json.dumps(pedidos), encoding="utf-8")
     programa = f"""

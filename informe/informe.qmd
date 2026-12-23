@@ -19,7 +19,7 @@ Entre 2012 y 2025, las exportaciones de cobre crecieron sobre todo por precio y 
 En cobre, el valor unitario explica {{< var cobre_vu_pct >}} del aumento. En no cobre, la cantidad explica {{< var nocobre_q_pct >}}. En el total, ambos pesan parecido.
 :::
 
-"Precio" se aproxima aquí con el valor unitario: dólares por kilo u otra unidad, para el mismo producto, país de destino y mes. El valor unitario también cambia con la calidad, la ley del mineral y la mezcla de productos. El cálculo describe el aumento y no identifica sus causas.
+"Precio" se aproxima aquí con el valor unitario: dólares por kilo u otra unidad, para el mismo producto, país de destino y mes. El valor unitario también cambia con la calidad, la ley del mineral y la mezcla de productos. Los montos están en dólares corrientes, así que el efecto del valor unitario incluye la inflación internacional. El cálculo describe el aumento y no identifica sus causas.
 
 ## Tablero de exportaciones reales
 
@@ -51,11 +51,11 @@ El total pasó de US$ {{< var total_fob_2012 >}} millones en 2012 a US$ {{< var 
 {{< include _cuadros/respuesta.md >}}
 :::
 
-- **Cobre.** El valor unitario domina en todas las variantes del cálculo: aporta entre US$ {{< var cobre_vu_min >}} y {{< var cobre_vu_max >}} millones, y la cantidad, entre {{< var cobre_q_min >}} y {{< var cobre_q_max >}}.
-- **No cobre.** La cantidad domina en todas las variantes: entre US$ {{< var nocobre_q_min >}} y {{< var nocobre_q_max >}} millones, frente a {{< var nocobre_vu_min >}} a {{< var nocobre_vu_max >}} del valor unitario.
+- **Cobre.** El valor unitario domina en todas las variantes del cálculo: aporta entre US$ {{< var cobre_vu_min >}} y {{< var cobre_vu_max >}} millones, y la cantidad, entre {{< var cobre_q_min >}} y {{< var cobre_q_max >}}. El valor unitario pesa menos al comparar 2012 con 2025 sin pasar por los años intermedios: explica {{< var cobre_vu_pct_directo >}} del aumento.
+- **No cobre.** La cantidad domina en todas las variantes: entre US$ {{< var nocobre_q_min >}} y {{< var nocobre_q_max >}} millones. El aporte del valor unitario es menor y su signo es incierto: de {{< var nocobre_vu_min >}} a {{< var nocobre_vu_max >}}.
 - **Total.** Los dos efectos son positivos en todas las variantes, pero cuál es mayor cambia en {{< var total_variantes_opuestas >}} de ellas. Los datos no permiten afirmar que uno domine.
 
-Las tres últimas filas del cuadro reúnen lo que no se puede separar en precio y cantidad: productos sin par en el mismo país y mes del año anterior, servicios, maquinaria y bienes únicos.
+Las cuatro últimas filas del cuadro reúnen lo que no se puede separar en precio y cantidad: productos exportados en uno solo de los dos años o sin par en el mismo país y mes, registros atípicos, servicios, maquinaria y bienes únicos.
 
 ::: figura
 [Variación anual de las exportaciones y sus componentes]{.fig-titulo}
@@ -71,7 +71,7 @@ Las tres últimas filas del cuadro reúnen lo que no se puede separar en precio 
 
 El valor unitario de ambos productos siguió un recorrido parecido. La cantidad se movió en direcciones opuestas: entre 2012 y 2025, la de refinado bajó {{< var refinado_baja >}} y la de concentrados subió {{< var concentrados_alza >}}.
 
-La cantidad de concentrados se mide en peso del mineral. El cobre contenido puede haber crecido a otro ritmo, porque los datos no informan la ley.
+La cantidad de concentrados se mide en peso del mineral, porque los datos no informan la ley. El cobre contenido puede haber crecido a otro ritmo. Si los concentrados se valoran con el precio internacional del metal, su cantidad sube {{< var concentrados_alza_equivalente >}}.
 
 ::: figura
 [Índices del cobre refinado y de los concentrados]{.fig-titulo}
@@ -87,9 +87,9 @@ La cantidad de concentrados se mide en peso del mineral. El cobre contenido pued
 
 El valor unitario mensual del refinado sigue de cerca el precio internacional del Banco Mundial: la diferencia media es {{< var refinado_dif_media >}} y supera 5% en {{< var refinado_dif_meses >}} de {{< var cobre_meses >}} meses. En los concentrados, la diferencia media es {{< var concentrados_dif_media >}} y supera 5% en {{< var concentrados_dif_meses >}} meses. Cada diferencia se mide contra la relación habitual del año, porque el concentrado contiene solo una parte de cobre. De los {{< var cobre_mayores >}} meses con mayor diferencia de cada producto, {{< var refinado_con_causa >}} del refinado y {{< var concentrados_con_causa >}} de los concentrados tienen una causa compatible con los datos.
 
-La mayor diferencia del refinado es septiembre de 2013, {{< var registro_dif >}} bajo el precio, y viene de un solo registro: {{< var registro_t >}} toneladas a US$ {{< var registro_vu >}} por tonelada. Es probable que su cantidad esté multiplicada por mil. Sin él, la diferencia es {{< var registro_sin >}}. El registro se mantiene, porque los criterios se fijaron antes de ver la serie. Cambia el índice del refinado en {{< var registro_ivu_2013 >}} puntos en 2013 y {{< var registro_ivu_2014 >}} en 2014, con signos opuestos; el acumulado cambia {{< var registro_ivu_acumulado >}}.
+Los tres meses más alejados del refinado tienen valores provisorios: noviembre de 2026 ({{< var provisorio_1 >}} sobre el precio), diciembre de 2020 ({{< var provisorio_2 >}} bajo el precio) y diciembre de 2025 ({{< var provisorio_3 >}} bajo el precio). En esos casos el valor del refinado se parece al precio del mes anterior: mientras más cambió el precio entre ambos meses, mayor es la diferencia (correlación de {{< var correlacion_provisoria >}}).
 
-Le siguen noviembre de 2026 ({{< var provisorio_1 >}} sobre el precio) y diciembre de 2025 ({{< var provisorio_2 >}} bajo el precio), dos meses con valores provisorios. En los meses provisorios, el valor del refinado se parece al precio del mes anterior: mientras más cambió el precio entre ambos meses, mayor es la diferencia (correlación de {{< var correlacion_provisoria >}}).
+La comparación también muestra el efecto de excluir los registros atípicos. Con todos los registros, septiembre de 2013 queda {{< var registro_dif >}} bajo el precio, por dos registros que suman {{< var registro_t >}} toneladas y solo US$ {{< var registro_fob >}} mil. Sin ellos, la diferencia es {{< var registro_sin >}}.
 
 Con el precio ya definido, la diferencia de los concentrados se mueve sobre todo con el precio del tercer mes después del embarque (correlación de {{< var correlacion_concentrados >}}); la del refinado, con el del mes siguiente ({{< var correlacion_refinado >}}). Es coherente con los contratos de concentrados, que [según Cochilco](https://www.cochilco.cl/web/download/302/2021/8110/exportacion-de-concentrados-de-cobre-caracterizacion-de-condiciones-comerciales.pdf) pueden usar el precio de un período posterior. En abril de 2020 los concentrados quedaron {{< var concentrados_2020_04 >}} sobre el precio, que después subió {{< var concentrados_2020_04_despues >}}. En abril de 2022 quedaron {{< var concentrados_2022_04 >}} bajo el precio, que después bajó {{< var concentrados_2022_04_despues >}}. El mes con mayor diferencia, enero de 2015 ({{< var concentrados_2015_01 >}} sobre el precio), no tiene causa identificada.
 
@@ -109,19 +109,34 @@ Las cerezas, el litio y los salmones encabezan el aumento de cantidad. En litio,
 [Fuente: elaboración propia con datos del Servicio Nacional de Aduanas]{.fig-fuente}
 :::
 
-El índice de no cobre necesita más cuidado que el de cobre. Unos pocos envíos pequeños traen cantidades mal registradas y lo distorsionan. En uno de 2 kilos, la cantidad anotada coincide con el código arancelario: 29.041.000. Por eso se muestran dos versiones.
+### Registros atípicos
+
+El índice de no cobre necesita más cuidado que el de cobre. Algunos registros traen cantidades o montos imposibles y lo distorsionan. En uno de 2 kilos, la cantidad anotada coincide con el código arancelario: 29.041.000.
+
+Una regla fija separa los registros cuyo valor unitario queda muy lejos del de su mismo producto. Marca {{< var atipico_registros >}} registros en toda la serie, con {{< var atipico_pct >}} del valor evaluado: {{< var atipico_cobre_pct >}} en cobre y {{< var atipico_nocobre_pct >}} en no cobre. Salen del cálculo de precio y cantidad, y su monto queda en una fila propia de la descomposición.
 
 ::: figura
 [Índices de no cobre, con y sin atípicos]{.fig-titulo}
 
 [2012 = 100. Fisher encadenado; el último punto es provisorio]{.fig-unidad}
 
-[![Dos paneles con líneas de 2012 a 2026. Con atípicos, el índice cae en 2020 y salta en 2021, y la cantidad hace el movimiento contrario. Sin atípicos, ambos índices cambian en forma gradual.](graficos/no_cobre.svg)]{.ancha}[![Dos paneles con líneas de 2012 a 2026. Con atípicos, el índice cae en 2020 y salta en 2021, y la cantidad hace el movimiento contrario. Sin atípicos, ambos índices cambian en forma gradual.](graficos/no_cobre_angosto.svg)]{.angosta}
+[![Dos paneles con líneas de 2012 a 2026. Con atípicos, el índice cae en 2020 y salta en 2021, y la cantidad hace el movimiento contrario. Sin atípicos, el valor unitario baja hasta 2020, sube hasta 2022 y vuelve cerca de 100, y la cantidad crece casi todos los años.](graficos/no_cobre.svg)]{.ancha}[![Dos paneles con líneas de 2012 a 2026. Con atípicos, el índice cae en 2020 y salta en 2021, y la cantidad hace el movimiento contrario. Sin atípicos, el valor unitario baja hasta 2020, sube hasta 2022 y vuelve cerca de 100, y la cantidad crece casi todos los años.](graficos/no_cobre_angosto.svg)]{.angosta}
 
 [Fuente: elaboración propia con datos del Servicio Nacional de Aduanas]{.fig-fuente}
 :::
 
-En 2025, el índice de valor unitario marca {{< var nocobre_ivu_con >}} con atípicos y {{< var nocobre_ivu_sin >}} sin ellos. La comparación directa entre 2012 y 2025 da {{< var nocobre_ivu_directo >}}. La descomposición en dólares pondera cada celda por su valor y casi no recibe el efecto de esos envíos.
+En 2025, el índice de valor unitario marca {{< var nocobre_ivu >}} sin los registros atípicos y {{< var nocobre_ivu_todos >}} con todos. El de cantidad marca {{< var nocobre_cantidad >}} y {{< var nocobre_cantidad_todos >}}. La descomposición en dólares casi no cambia, porque pondera cada celda por su valor.
+
+El nivel del índice todavía depende de la fórmula y del camino entre ambos años: el valor unitario de 2025 queda entre {{< var nocobre_ivu_min >}} y {{< var nocobre_ivu_max >}}. Parte de esa distancia viene del oro, que se registra en kilos sin informar su pureza; sin él, el índice marca {{< var nocobre_ivu_sin_oro >}}. La lectura segura es que el valor unitario de no cobre cambió poco en 13 años.
+
+<details>
+<summary>Controles de calidad, con y sin los registros atípicos</summary>
+
+::: ancho-tabla
+{{< include _cuadros/regla.md >}}
+:::
+
+</details>
 
 <details>
 <summary>Índices de valor unitario por año (2012 = 100)</summary>
@@ -153,7 +168,7 @@ Estas cifras pueden cambiar. Gran parte del cobre se vende con un precio que se 
 
 ## Confianza en los resultados
 
-**Variantes.** El cálculo se repitió cambiando un criterio a la vez. Las reglas para leer los resultados se fijaron antes de calcularlos.
+**Variantes.** El cálculo se repitió con {{< var variantes >}} variantes, que cambian un criterio a la vez. Las reglas para leer los resultados se fijaron antes de calcularlos. La regla de registros atípicos se agregó con la serie ya publicada, y sus límites se fijaron sin conocer su efecto. El precio internacional en los concentrados se agregó después de ver los resultados.
 
 <details>
 <summary>Efectos 2012–2025 en cada variante, en millones de US$</summary>
@@ -170,26 +185,30 @@ Estas cifras pueden cambiar. Gran parte del cobre se vende con un precio que se 
 {{< include _cuadros/contraste.md >}}
 :::
 
-El total se acerca al índice del Banco Central cuando se excluyen los atípicos. En concentrados, la distancia es mayor: entre 2013 y 2016 este índice baja {{< var concentrados_baja >}} y el del Banco Central, {{< var concentrados_baja_bc >}}. Una parte menor viene del peso: el neto equivalía a {{< var neto_bruto_2013 >}} del bruto en 2013 y a {{< var neto_bruto_2016 >}} en 2016, lo que apunta a un cambio en la forma de registrarlo. Por tonelada neta, el valor baja {{< var concentrados_baja_neto >}}; por tonelada bruta, {{< var concentrados_baja_bruto >}}. El precio internacional baja {{< var precio_baja_2016 >}} en el mismo período. El resto de la distancia con el Banco Central no tiene causa establecida. El [tablero](#tablero-de-exportaciones-reales) compara más productos.
+El total se acerca al índice del Banco Central cuando se excluyen los registros atípicos. En concentrados la distancia es mayor: entre 2013 y 2025 este índice sube {{< var concentrados_sube >}} y el del Banco Central, {{< var concentrados_sube_bc >}}. Con el índice del Banco Central, el precio pesaría todavía más en el aumento del cobre, y la cantidad, menos.
+
+Buena parte de la distancia se forma entre 2013 y 2016, cuando este índice baja {{< var concentrados_baja >}} y el del Banco Central, {{< var concentrados_baja_bc >}}. Una parte menor viene del peso: el neto equivalía a {{< var neto_bruto_2013 >}} del bruto en 2013 y a {{< var neto_bruto_2016 >}} en 2016, lo que apunta a un cambio en la forma de registrarlo. Por tonelada neta, el valor baja {{< var concentrados_baja_neto >}}; por tonelada bruta, {{< var concentrados_baja_bruto >}}. El precio internacional baja {{< var precio_baja_2016 >}} en el mismo período. El resto de la distancia con el Banco Central no tiene causa establecida. El [tablero](#tablero-de-exportaciones-reales) compara más productos.
 
 **Límites**
 
 - **Precios provisorios en 2025.** En el segundo semestre, {{< var provisorio_respuesta >}} del valor del cobre no trae ajuste de precio. El Banco Central publicó US$ 107.004 millones de exportaciones de bienes para 2025 y después los revisó a US$ 110.363 millones, en línea con sus estimaciones del precio final del cobre. Los archivos de Aduanas usados aquí suman US$ {{< var total_fob_2025 >}} millones. Es probable que el efecto valor unitario de 2025 esté subestimado.
 - **Años sueltos de no cobre.** En {{< var nocobre_anios_inestables >}} de los {{< var eslabones >}} pares de años, alguna variante cambia el signo de un efecto o cuál es mayor. El acumulado es más confiable.
 - **Parte sin explicar.** En no cobre, {{< var nocobre_sin_explicar_pct >}} de la variación 2012–2025 queda sin celda comparable o no se puede descomponer.
-- **Atípicos no detectados.** Sin atípicos, los años {{< var marcados_anios >}} de no cobre siguen con una distancia alta entre las dos fórmulas que promedia el índice.
+- **Productos heterogéneos.** Aun sin registros atípicos, las dos fórmulas que promedia el índice de no cobre se alejan más de 5% en {{< var marcados >}} de {{< var eslabones >}} años. Al quitar también las celdas con cambios extremos de un año a otro, solo queda {{< var marcados_celdas >}}.
+- **Minerales y metales sin ley.** Los concentrados y el oro se miden en kilos. Un cambio en su contenido de metal aparece como cambio de valor unitario.
 
 ## Método
 
 1. Se comparan celdas de código arancelario de 8 dígitos, país de destino y mes con el mismo mes del año anterior. Los cátodos de cobre se comparan sin separar por país.
-2. La variación en dólares de cada celda se reparte en valor unitario y cantidad con el método LMDI, que no deja residuo.
-3. Los índices usan la fórmula de Fisher, ponderada por valor FOB y encadenada por año, según el manual de índices de precios de exportación del FMI.
-4. Los cambios del arancel de 2017, 2020 y 2022 se tratan con familias de códigos vinculados.
-5. Las celdas comparables cubren al menos {{< var cobertura_min >}} del valor de los bienes no cobre en cada par de años.
-6. El tablero divide el valor nominal de los productos elegidos por su índice de Fisher. Lo recalcula para cada selección, y aplica el mismo índice a la parte sin celda comparable.
-7. En el cobre, cada mes se contrasta con el precio internacional. La causa de las diferencias se busca con reglas fijas y no cambia los índices.
+2. Se excluyen los registros atípicos. Son los que tienen un valor unitario muy alejado del de su mismo código, un peso neto de más del doble del bruto o un ajuste de valor de más de 20 veces que los aleja de lo habitual. El límite es de tres rangos entre cuartiles, y siempre entre 2 y 100 veces la mediana.
+3. La variación en dólares de cada celda se reparte en valor unitario y cantidad con el método LMDI, que no deja residuo.
+4. Los índices usan la fórmula de Fisher, ponderada por valor FOB y encadenada por año, según el manual de índices de precios de exportación del FMI.
+5. Los cambios del arancel de 2017, 2020 y 2022 se tratan con familias de códigos vinculados.
+6. Las celdas comparables cubren al menos {{< var cobertura_min >}} del valor de los bienes no cobre en cada par de años.
+7. El tablero divide el valor nominal de los productos elegidos por su índice de Fisher. Lo recalcula para cada selección, y aplica el mismo índice a la parte sin celda comparable.
+8. En el cobre, cada mes se contrasta con el precio internacional. La causa de las diferencias se busca con reglas fijas y no cambia los índices.
 
-El detalle está en la [metodología](https://github.com/Carlospcorreai/indicadores-exportaciones-chile/blob/main/METODOLOGIA_IVU.md) y en los [resultados completos](https://github.com/Carlospcorreai/indicadores-exportaciones-chile/blob/main/docs/indices_2012_2026.md).
+El detalle está en la [metodología](https://github.com/Carlospcorreai/indicadores-exportaciones-chile/blob/main/METODOLOGIA_IVU.md), en los [resultados completos](https://github.com/Carlospcorreai/indicadores-exportaciones-chile/blob/main/docs/indices_2012_2026.md) y en la [auditoría del proceso](https://github.com/Carlospcorreai/indicadores-exportaciones-chile/blob/main/docs/auditoria.md).
 
 ## Datos y fuentes
 

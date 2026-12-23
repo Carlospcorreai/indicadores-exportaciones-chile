@@ -15,7 +15,17 @@ from typing import Any, NamedTuple
 import duckdb
 
 from expochile import atipicos, base, celdas, familias, resultados
-from expochile.ivu import Celda, Sumas, acumular, bennet, contribucion, indice, terminos
+from expochile.ivu import (
+    Celda,
+    Sumas,
+    acumular,
+    bennet,
+    contribucion,
+    indice,
+    montgomery_vartia,
+    terminos,
+    tornqvist,
+)
 
 
 class Clave(NamedTuple):
@@ -44,6 +54,7 @@ SIN_PAIS = "sin separar por país"
 MENSUAL = "celdas mensuales"
 BENNET = "fórmula de Bennet"
 DIRECTA = "comparación directa"
+PRECIO_COBRE = "precio internacional en cátodos y concentrados"
 ORIGINAL = "FOB original"
 CATODOS_POR_PAIS = "cátodos por país"
 # Versiones con celdas mensuales de los eslabones trimestrales. Solo las usan los índices
@@ -126,11 +137,11 @@ class Eslabon(NamedTuple):
 
 def _sumar(
     con: duckdb.DuckDBPyConnection,
-    relativo_externo: Callable[[str, int], float | None] = lambda *_: None,
+    relativo_externo: Callable[[str, str, int], float | None] = lambda *_: None,
 ) -> Atomos:
     listas: dict[Clave, list[Sumas]] = defaultdict(list)
     for codigo, _, periodo, grupo, litio, b, atipico, *valores in con.execute(CELDAS).fetchall():
-        aporte = terminos(Celda(*valores), relativo_externo(codigo, periodo))
+        aporte = terminos(Celda(*valores), relativo_externo(codigo, grupo, periodo))
         listas[Clave(periodo, grupo, litio, b, atipico)].append(aporte)
     return {clave: acumular(lista) for clave, lista in sorted(listas.items())}
 
@@ -205,13 +216,19 @@ def calcular(trabajo: Trabajo) -> Eslabon:
         productos, tablero = _productos(con), _tablero(con, PRINCIPAL)
         catodos = parametros["ivu"]["codigos_catodos"]
 
-        def precio(codigo: str, mes: int) -> float | None:
-            if codigo not in catodos:
-                return None
-            return trabajo.precios[actual, mes] / trabajo.precios[anterior, mes]
+        def con_precio(*grupos: str) -> Atomos:
+            """Usa el precio internacional en los cátodos y en los grupos pedidos."""
+
+            def relativo(codigo: str, grupo: str, mes: int) -> float | None:
+                if codigo not in catodos and grupo not in grupos:
+                    return None
+                return trabajo.precios[actual, mes] / trabajo.precios[anterior, mes]
+
+            return _sumar(con, relativo)
 
         if consecutivos:
-            escenarios["precio internacional en los cátodos"] = _sumar(con, precio)
+            escenarios["precio internacional en los cátodos"] = con_precio()
+            escenarios[PRECIO_COBRE] = con_precio("Concentrados de cobre")
 
         # El cálculo anterior a la regla de registros atípicos (METODOLOGIA_IVU.md, 7.4).
         trimestral = actual in criterios["eslabones_trimestrales_todos"]
@@ -301,6 +318,7 @@ VARIANTES = [
     "cifras oficiales revisadas",
     "peso bruto",
     "precio internacional en los cátodos",
+    PRECIO_COBRE,
     BENNET,
 ]
 # Se informan, pero no cuentan para decidir si una conclusión es robusta.
@@ -327,7 +345,8 @@ COLUMNAS_ANUAL = {
     "laspeyres": "DOUBLE", "paasche": "DOUBLE", "fisher": "DOUBLE", "indice_cantidad": "DOUBLE",
     "indice_valor": "DOUBLE", "laspeyres_paasche": "DOUBLE", "marcado": "BOOLEAN",
     "efecto_valor_unitario": "DOUBLE", "efecto_cantidad": "DOUBLE", "celdas": "INTEGER",
-    "ivu_encadenado": "DOUBLE", "cantidad_encadenada": "DOUBLE",
+    "ivu_encadenado": "DOUBLE", "cantidad_encadenada": "DOUBLE", "tornqvist": "DOUBLE",
+    "montgomery_vartia": "DOUBLE",
 }  # fmt: skip
 
 
@@ -363,7 +382,7 @@ def anual(eslabones: list[Eslabon], parametros: dict[str, Any]) -> Filas:
                 registros.append((
                     variante, subindice, eslabon.actual, incompleto and eslabon.actual == ultimo,
                     *i, razon, marcado, *(bennet(sumas) if variante == BENNET else efectos),
-                    sumas.celdas, precio, cantidad,
+                    sumas.celdas, precio, cantidad, tornqvist(sumas), montgomery_vartia(sumas),
                 ))  # fmt: skip
     return registros
 

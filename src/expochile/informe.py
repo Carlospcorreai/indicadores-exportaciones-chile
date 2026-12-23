@@ -14,6 +14,15 @@ import duckdb
 
 from expochile import cobre as cobre_mes
 from expochile import descarga, graficos, tablero
+from expochile.indices import (
+    BENNET,
+    COMPLEMENTOS,
+    DIRECTA,
+    PRECIO_COBRE,
+    PRINCIPAL,
+    SIN_CELDAS,
+    TODOS,
+)
 from expochile.ivu import Celda, fisher
 
 SUMAS = "SHA256SUMS"
@@ -35,29 +44,40 @@ CONSULTAS = {
         FROM resumen_anual GROUP BY ALL ORDER BY ALL
     """,
     "descomposicion": """
-        SELECT subindice, anio, round(COLUMNS([
+        SELECT variante, subindice, anio, round(COLUMNS([
             'fob_anterior', 'fob_actual', 'variacion', 'valor_unitario', 'cantidad',
-            'nuevos_discontinuados', 'sin_celda_comparable', 'no_descomponible']), 2),
+            'nuevos_discontinuados', 'sin_celda_comparable', 'registros_atipicos',
+            'no_descomponible']), 2),
             round(cobertura_anterior, 6) AS cobertura_anterior,
             round(cobertura_actual, 6) AS cobertura_actual
         FROM descomposicion ORDER BY ALL
     """,
     "indices": """
         SELECT variante, subindice, anio, parcial, marcado, round(COLUMNS([
-            'laspeyres', 'paasche', 'fisher', 'indice_cantidad', 'ivu_encadenado',
-            'cantidad_encadenada']), 6)
-        FROM anual WHERE variante IN ('principal', 'sin atípicos') ORDER BY ALL
+            'laspeyres', 'paasche', 'fisher', 'tornqvist', 'montgomery_vartia',
+            'indice_cantidad', 'ivu_encadenado', 'cantidad_encadenada']), 6)
+        FROM anual
+        WHERE variante IN ('principal', 'con todos los registros', 'sin celdas atípicas')
+        ORDER BY ALL
     """,
     "variantes": """
         SELECT subindice, tramo, variante,
             round(efecto_valor_unitario, 2) AS efecto_valor_unitario,
-            round(efecto_cantidad, 2) AS efecto_cantidad, misma_lectura
+            round(efecto_cantidad, 2) AS efecto_cantidad, round(ivu, 6) AS ivu,
+            round(cantidad, 6) AS cantidad, misma_lectura
         FROM robustez ORDER BY ALL
     """,
+    "influencia": """
+        SELECT subindice, tipo, excluido,
+            round(efecto_valor_unitario, 2) AS efecto_valor_unitario,
+            round(efecto_cantidad, 2) AS efecto_cantidad, round(ivu, 6) AS ivu,
+            round(cantidad, 6) AS cantidad, misma_lectura
+        FROM influencia ORDER BY ALL
+    """,
     "directa": """
-        SELECT subindice, publicar_ambos, round(COLUMNS([
-            'ivu_encadenado', 'ivu_directo', 'distancia', 'cobertura_anterior',
-            'cobertura_actual']), 6)
+        SELECT variante, subindice, publicar_ambos, round(COLUMNS([
+            'ivu_encadenado', 'ivu_directo', 'distancia', 'laspeyres_paasche_directo',
+            'cobertura_anterior', 'cobertura_actual']), 6)
         FROM directa ORDER BY ALL
     """,
     "categorias": """
@@ -77,23 +97,40 @@ CONSULTAS = {
             round(fob_provisorio_usd, 2) AS fob_provisorio_usd
         FROM provisorios ORDER BY ALL
     """,
+    "registros_atipicos": """
+        SELECT anio, grupo, resultado, lado, dato_alternativo, registros,
+            round(fob_usd, 2) AS fob_usd
+        FROM registros_atipicos ORDER BY ALL
+    """,
+    "atipicos_codigos": """
+        SELECT codigo, categoria, registros, registros_atipicos, round(fob_usd, 2) AS fob_usd,
+            round(fob_atipico_usd, 2) AS fob_atipico_usd
+        FROM atipicos_codigos ORDER BY ALL
+    """,
+    "atipicos_deteccion": """
+        SELECT grupo, factor, round(COLUMNS([
+            'valor_si_se_multiplica', 'valor_si_se_divide', 'registros_si_se_multiplica',
+            'registros_si_se_divide']), 6)
+        FROM atipicos_deteccion ORDER BY ALL
+    """,
     "tablero_fob": """
         SELECT anio, meses, sector, producto, round(COLUMNS([
             'fob_usd', 'fob_mismos_meses_anio_anterior_usd']), 2)
         FROM tablero_fob ORDER BY ALL
     """,
     "tablero_sumas": """
-        SELECT anio, producto, atipico, round(COLUMNS([
+        SELECT anio, producto, variante, round(COLUMNS([
             'fob_anterior', 'fob_actual', 'suma_laspeyres', 'suma_paasche']), 2)
         FROM tablero_sumas ORDER BY ALL
     """,
     "cobre_mensual": """
-        SELECT anio, mes, producto, causa, round(fob_usd, 2) AS fob_usd,
+        SELECT anio, mes, producto, causa, registros_atipicos,
+            round(COLUMNS(['fob_usd', 'fob_atipico_usd']), 2),
             round(COLUMNS([
-            'peso_neto_t', 'peso_bruto_t', 'valor_unitario', 'precio_internacional',
-            'registro_valor_unitario', 'registro_peso_neto_t']), 3),
-            round(COLUMNS(['diferencia', 'ajuste', 'parte_sin_ajuste', 'cambio_precio_anterior',
-            'cambio_precio_posterior', 'diferencia_sin_registro']), 6)
+            'peso_neto_t', 'peso_bruto_t', 'peso_neto_atipico_t', 'valor_unitario',
+            'precio_internacional', 'registro_valor_unitario', 'registro_peso_neto_t']), 3),
+            round(COLUMNS(['diferencia', 'diferencia_con_todos', 'ajuste', 'parte_sin_ajuste',
+            'cambio_precio_anterior', 'cambio_precio_posterior', 'diferencia_sin_registro']), 6)
         FROM cobre_mensual ORDER BY producto, anio, mes
     """,
     "comparables": """
@@ -102,9 +139,10 @@ CONSULTAS = {
     """,
 }
 ORIGEN = {
-    "serie": ["resumen_anual", "provisorios", "tablero_fob"],
-    "indices": ["anual", "descomposicion", "robustez", "directa", "productos", "contrastes",
-                "tablero_sumas", "comparables", "cobre_mensual"],  # fmt: skip
+    "serie": ["resumen_anual", "provisorios", "tablero_fob", "registros_atipicos",
+              "atipicos_codigos", "atipicos_deteccion"],  # fmt: skip
+    "indices": ["anual", "descomposicion", "robustez", "influencia", "directa", "productos",
+                "contrastes", "tablero_sumas", "comparables", "cobre_mensual"],  # fmt: skip
 }
 
 
@@ -125,6 +163,11 @@ def numero(valor: float, decimales: int = 1) -> str:
 
 def pct(valor: float, decimales: int = 0) -> str:
     return f"{numero(100 * valor, decimales)}%"
+
+
+def enumerar(partes: list[str]) -> str:
+    """Lista en prosa: "a, b y c"."""
+    return " y ".join([", ".join(partes[:-1]), partes[-1]] if len(partes) > 1 else partes)
 
 
 def cuadro(encabezado: list[str], filas: list[list[str]]) -> str:
@@ -179,20 +222,53 @@ class Lector:
 
     def partes(self, subindice: str, desde: int, hasta: int) -> dict[str, float]:
         filas = [f for f in self.datos["descomposicion"]
-                 if f["subindice"] == subindice and desde <= f["anio"] <= hasta]  # fmt: skip
+                 if f["subindice"] == subindice and desde <= f["anio"] <= hasta
+                 and f["variante"] == PRINCIPAL]  # fmt: skip
         campos = ["variacion", "valor_unitario", "cantidad", "nuevos_discontinuados",
-                  "sin_celda_comparable", "no_descomponible"]  # fmt: skip
+                  "sin_celda_comparable", "registros_atipicos", "no_descomponible"]  # fmt: skip
         return {c: sum(f[c] for f in filas) for c in campos}
 
-    def indice(self, subindice: str, anio: int, variante: str = "principal") -> dict[str, Any]:
+    def indice(self, subindice: str, anio: int, variante: str = PRINCIPAL) -> dict[str, Any]:
         return next(f for f in self.datos["indices"] if f["subindice"] == subindice
                     and f["anio"] == anio and f["variante"] == variante)  # fmt: skip
 
     def variantes(self, subindice: str, tramo: str) -> list[dict[str, Any]]:
         """Las que cuentan para decidir si una conclusión es robusta."""
         return [f for f in self.datos["variantes"] if f["subindice"] == subindice
-                and f["tramo"] == tramo and f["variante"] not in ("FOB original", "cátodos por país")
+                and f["tramo"] == tramo and f["variante"] not in COMPLEMENTOS
                 and f["misma_lectura"] is not None]  # fmt: skip
+
+    def variante(self, subindice: str, nombre: str) -> dict[str, Any]:
+        return next(f for f in self.variantes(subindice, self.tramo) if f["variante"] == nombre)
+
+    def sin_producto(self, subindice: str, producto: str) -> dict[str, Any]:
+        return next(f for f in self.datos["influencia"]
+                    if (f["subindice"], f["tipo"], f["excluido"])
+                    == (subindice, "producto", producto))  # fmt: skip
+
+    def cambian(self, subindice: str, tramo: str) -> list[str]:
+        """Variantes que cambian el signo de un efecto o cuál es mayor."""
+        return [f["variante"] for f in self.variantes(subindice, tramo) if not f["misma_lectura"]]
+
+    def marcados(self, subindice: str, variante: str) -> list[int]:
+        """Años en que Laspeyres y Paasche se alejan más de lo aceptado."""
+        return [f["anio"] for f in self.datos["indices"] if f["marcado"]
+                and (f["subindice"], f["variante"]) == (subindice, variante)]  # fmt: skip
+
+    def contraste(self, fuente: str, subindice: str, variante: str) -> dict[str, Any]:
+        return next(f for f in self.datos["contrastes"]
+                    if (f["fuente"], f["subindice"], f["variante"])
+                    == (fuente, subindice, variante))  # fmt: skip
+
+    def atipico(self, no_cobre: bool | None = None) -> tuple[int, float]:
+        """Registros atípicos y su parte del valor evaluado, en toda la serie."""
+        filas = [f for f in self.datos["registros_atipicos"]
+                 if no_cobre in (None, f["grupo"] == "No cobre")
+                 and f["resultado"] != "no evaluable"]  # fmt: skip
+        fuera = [f for f in filas
+                 if f["resultado"] not in ("dentro de los límites", "menos registros que el mínimo")]
+        fob = math.fsum(f["fob_usd"] for f in fuera) / math.fsum(f["fob_usd"] for f in filas)
+        return sum(f["registros"] for f in fuera), fob
 
     def rango(self, subindice: str, campo: str, tramo: str) -> tuple[float, float]:
         valores = [f[campo] for f in self.variantes(subindice, tramo)]
@@ -247,20 +323,30 @@ class Lector:
         """Mes, después del embarque, cuyo precio acompaña mejor a la diferencia."""
         return max(range(1, 7), key=lambda m: self.correlacion_precio(producto, m))
 
-    def ivu_refinado(self, anio: int, sin_registro: tuple[int, int] | None = None) -> float:
-        """Fisher anual del refinado con las celdas mensuales, con o sin un registro."""
-        meses = {(f["anio"], f["mes"]): f for f in self.cobre("Cobre refinado")}
-
-        def celda(a: int, m: int) -> tuple[float, float]:
-            f = meses[a, m]
-            fob, neto = f["fob_usd"], f["peso_neto_t"]
-            if (a, m) == sin_registro:
-                fob -= f["registro_valor_unitario"] * f["registro_peso_neto_t"]
-                neto -= f["registro_peso_neto_t"]
-            return fob, neto
-
-        pares = [(celda(anio - 1, m), celda(anio, m)) for m in range(1, 13)]
+    def ivu_refinado(self, anio: int) -> float:
+        """Fisher anual del refinado con las celdas mensuales publicadas."""
+        meses = {
+            (f["anio"], f["mes"]): (f["fob_usd"], f["peso_neto_t"])
+            for f in self.cobre("Cobre refinado")
+        }
+        pares = [(meses[anio - 1, m], meses[anio, m]) for m in range(1, 13)]
         return fisher(Celda(v0, v1, q0, q1) for (v0, q0), (v1, q1) in pares).fisher
+
+    def acumulado(self, subindice: str, campo: str) -> float:
+        """Índice encadenado hasta el año de la respuesta con otra fórmula."""
+        return 100 * math.prod(
+            self.indice(subindice, a)[campo] for a in range(self.inicio + 1, self.respuesta + 1)
+        )
+
+    def ivu_no_cobre(self) -> list[float]:
+        """Índice de no cobre según la fórmula, el camino y las celdas atípicas."""
+        directa = next(f for f in self.datos["directa"]
+                       if (f["variante"], f["subindice"]) == (PRINCIPAL, "No cobre"))  # fmt: skip
+        return [
+            *(self.acumulado("No cobre", f) for f in ("fisher", "tornqvist", "montgomery_vartia")),
+            100 * directa["ivu_directo"],
+            self.indice("No cobre", self.respuesta, SIN_CELDAS)["ivu_encadenado"],
+        ]
 
     def concentrado_por_tonelada(self, anio: int, peso: str) -> float:
         filas = [f for f in self.cobre("Concentrados de cobre") if f["anio"] == anio]
@@ -299,9 +385,11 @@ def revisar_lectura(x: Lector) -> None:
     signos = all(f["efecto_valor_unitario"] > 0 and f["efecto_cantidad"] > 0
                  for f in x.variantes("Total", x.tramo))  # fmt: skip
     respuesta = x.respuesta
-    concentrados = x.concentrados(2013, 2016)
+    concentrados, acumulados = x.concentrados(2013, 2016), x.concentrados(2013, respuesta)
+    ivu_no_cobre = x.ivu_no_cobre()
+    central = {v: x.contraste("Banco Central", "Total", v) for v in (PRINCIPAL, TODOS)}
     refinado, mineral = x.cobre("Cobre refinado"), x.cobre("Concentrados de cobre")
-    registro = refinado[0]
+    registro = max(refinado, key=lambda f: abs(f["diferencia_con_todos"]))
     neto, bruto = (
         x.concentrado_por_tonelada(2016, p) / x.concentrado_por_tonelada(2013, p)
         for p in ("peso_neto_t", "peso_bruto_t")
@@ -310,7 +398,14 @@ def revisar_lectura(x: Lector) -> None:
         "en cobre domina el valor unitario, en todas las variantes":
             cobre["valor_unitario"] > cobre["cantidad"] > 0 and robusta("Total cobre"),
         "en no cobre domina la cantidad, en todas las variantes":
-            no_cobre["cantidad"] > no_cobre["valor_unitario"] > 0 and robusta("No cobre"),
+            no_cobre["cantidad"] > no_cobre["valor_unitario"] > 0
+            and all(f["efecto_cantidad"] > max(f["efecto_valor_unitario"], 0)
+                    for f in x.variantes("No cobre", x.tramo)),
+        "solo la fórmula de Bennet cambia el signo del valor unitario de no cobre":
+            x.cambian("No cobre", x.tramo) == [BENNET]
+            and x.variante("No cobre", BENNET)["efecto_valor_unitario"] < 0,
+        "según la fórmula, el índice de no cobre termina bajo o sobre 100":
+            min(ivu_no_cobre) < 100 < max(ivu_no_cobre),
         "en el total ambos efectos son positivos y su orden no es robusto":
             signos and not robusta("Total") and total["cantidad"] > total["valor_unitario"],
         "en el tramo parcial el cobre sube por valor unitario y baja en cantidad":
@@ -320,19 +415,29 @@ def revisar_lectura(x: Lector) -> None:
         "la cantidad de refinado baja y la de concentrados sube":
             x.indice("Cobre refinado", respuesta)["cantidad_encadenada"] < 100
             < x.indice("Concentrados de cobre", respuesta)["cantidad_encadenada"],
-        "Laspeyres y Paasche se alejan en todos los años de no cobre y en ninguno de cobre":
-            all(f["marcado"] == (f["subindice"] == "No cobre") for f in x.datos["indices"]
-                if f["variante"] == "principal" and f["subindice"] in ("No cobre", "Total cobre")),
+        "Laspeyres y Paasche se alejan en ningún año de cobre y en la mayoría de no cobre":
+            not x.marcados("Total cobre", PRINCIPAL)
+            and 2 * len(x.marcados("No cobre", PRINCIPAL)) > x.final - x.inicio,
+        "sin celdas atípicas, Laspeyres y Paasche se alejan en un solo año de no cobre":
+            len(x.marcados("No cobre", SIN_CELDAS)) == 1,
+        "sin registros atípicos el total se acerca al índice del Banco Central":
+            central[PRINCIPAL]["correlacion"] > 0.9 > central[TODOS]["correlacion"]
+            and central[PRINCIPAL]["distancia_media_absoluta"]
+            < central[TODOS]["distancia_media_absoluta"] / 2,
         "en concentrados el valor unitario baja más que el índice del Banco Central en 2013-2016":
             concentrados[0] < concentrados[1] < 1,
-        "la mayor diferencia mensual del refinado es septiembre de 2013, por un solo registro":
-            (registro["anio"], registro["mes"], registro["causa"]) == (2013, 9, cobre_mes.REGISTRO)
-            and abs(registro["diferencia_sin_registro"]) < 0.02
-            and 0.9 < registro["registro_valor_unitario"] * 1000
-            / registro["precio_internacional"] < 1.1,
-        "noviembre de 2026 y diciembre de 2025 siguen en el refinado, con precio provisorio":
-            [(f["anio"], f["mes"], f["causa"]) for f in refinado[1:3]]
-            == [(2026, 11, cobre_mes.PROVISORIO), (2025, 12, cobre_mes.PROVISORIO)],
+        "el índice de concentrados sube menos que el del Banco Central hasta el año final":
+            1 < acumulados[0] < acumulados[1],
+        "medida con el precio internacional, la cantidad de concentrados sube menos":
+            1 < x.variante("Concentrados de cobre", PRECIO_COBRE)["cantidad"]
+            < x.indice("Concentrados de cobre", respuesta)["cantidad_encadenada"] / 100,
+        "con todos los registros, el refinado se aleja más en septiembre de 2013, y sin atípicos no":
+            (registro["anio"], registro["mes"], registro["registros_atipicos"]) == (2013, 9, 2)
+            and registro["diferencia_con_todos"] < 0 and abs(registro["diferencia"]) < 0.02,
+        "los tres meses más alejados del refinado tienen precio provisorio":
+            [(f["anio"], f["mes"]) for f in refinado[:3]] == [(2026, 11), (2020, 12), (2025, 12)]
+            and all(f["causa"] == cobre_mes.PROVISORIO for f in refinado[:3])
+            and refinado[0]["diferencia"] > 0 > max(f["diferencia"] for f in refinado[1:3]),
         "enero de 2015 y abril de 2020 son los meses de mayor diferencia en concentrados":
             [(f["anio"], f["mes"], f["causa"]) for f in mineral[:2]]
             == [(2015, 1, cobre_mes.SIN_CAUSA), (2020, 4, cobre_mes.POSTERIOR)]
@@ -349,6 +454,9 @@ def revisar_lectura(x: Lector) -> None:
         "las tres categorías con mayor efecto cantidad son cerezas, litio y salmones":
             [c["categoria"] for c in sorted(x.categorias(), key=lambda c: -c["cantidad"])[:3]]
             == ["Cerezas", "Litio", "Salmones y truchas"],
+        "el litio tiene efecto valor unitario negativo y efecto cantidad positivo":
+            next(c["valor_unitario"] < 0 < c["cantidad"] for c in x.categorias()
+                 if c["categoria"] == "Litio"),
     }  # fmt: skip
     if falsas := [texto for texto, cierta in afirmaciones.items() if not cierta]:
         raise ErrorInforme("Los datos ya no sostienen el texto del informe: " + "; ".join(falsas))
@@ -388,42 +496,58 @@ def variables(x: Lector, parametros: dict[str, Any], corte: str) -> dict[str, st
     concentrados = x.indice("Concentrados de cobre", x.respuesta)["cantidad_encadenada"]
     v["refinado_baja"] = pct(1 - refinado / 100)
     v["concentrados_alza"] = pct(concentrados / 100 - 1)
-    for clave, variante in (("con", "principal"), ("sin", "sin atípicos")):
+    for clave, variante in (("", PRINCIPAL), ("_todos", TODOS), ("_celdas", SIN_CELDAS)):
         i = x.indice("No cobre", x.respuesta, variante)
-        v[f"nocobre_ivu_{clave}"] = numero(i["ivu_encadenado"])
-        v[f"nocobre_cantidad_{clave}"] = numero(i["cantidad_encadenada"])
+        v[f"nocobre_ivu{clave}"] = numero(i["ivu_encadenado"])
+        v[f"nocobre_cantidad{clave}"] = numero(i["cantidad_encadenada"])
+    ivu_no_cobre = x.ivu_no_cobre()
+    v["nocobre_ivu_min"], v["nocobre_ivu_max"] = (
+        numero(f(ivu_no_cobre)) for f in (min, max)
+    )
+    v["nocobre_ivu_sin_oro"] = numero(100 * x.sin_producto("No cobre", "Oro")["ivu"])
     v["cobre_ivu"] = numero(x.indice("Total cobre", x.respuesta)["ivu_encadenado"])
-    directa = {f["subindice"]: f for f in x.datos["directa"]}
+    directa = {f["subindice"]: f for f in x.datos["directa"] if f["variante"] == PRINCIPAL}
     v["cobre_ivu_directo"] = numero(100 * directa["Total cobre"]["ivu_directo"])
     v["nocobre_ivu_directo"] = numero(100 * directa["No cobre"]["ivu_directo"])
-    marcados = [f for f in x.datos["indices"] if f["variante"] == "sin atípicos"
-                and f["subindice"] == "No cobre" and f["marcado"]]  # fmt: skip
     v["eslabones"] = str(x.final - x.inicio)
-    *primeros, ultimo = [str(f["anio"]) for f in marcados]
-    v["marcados_anios"] = f"{', '.join(primeros)} y {ultimo}"
-    cambian = {
-        f["tramo"] for f in x.datos["variantes"]
-        if f["subindice"] == "No cobre" and f["misma_lectura"] is False
-        and f["variante"] not in ("FOB original", "cátodos por país")
-    }  # fmt: skip
-    v["nocobre_anios_inestables"] = str(len(cambian - {x.tramo}))
-    v["total_variantes_opuestas"] = str(
-        sum(not f["misma_lectura"] for f in x.variantes("Total", x.tramo))
+    v["marcados"] = str(len(x.marcados("No cobre", PRINCIPAL)))
+    v["marcados_celdas"] = enumerar([str(a) for a in x.marcados("No cobre", SIN_CELDAS)])
+    v["nocobre_anios_inestables"] = str(
+        sum(bool(x.cambian("No cobre", f"{a - 1}–{a}")) for a in range(x.inicio + 1, x.final + 1))
     )
+    v["total_variantes_opuestas"] = str(len(x.cambian("Total", x.tramo)))
+    v["variantes"] = str(len(x.variantes("Total", x.tramo)) - 1)
+    for clave, subindice in (("cobre", "Total cobre"), ("concentrados", "Concentrados de cobre")):
+        f = x.variante(subindice, PRECIO_COBRE)
+        v[f"{clave}_vu_equivalente"] = mm(f["efecto_valor_unitario"])
+        v[f"{clave}_q_equivalente"] = mm(f["efecto_cantidad"])
+        v[f"{clave}_alza_equivalente"] = pct(f["cantidad"] - 1)
+    v["cobre_vu_pct_directo"] = pct(
+        x.variante("Total cobre", DIRECTA)["efecto_valor_unitario"]
+        / x.partes("Total cobre", x.inicio + 1, x.respuesta)["variacion"]
+    )
+    v["nocobre_vu_bennet"] = mm(x.variante("No cobre", BENNET)["efecto_valor_unitario"])
+    registros, parte = x.atipico()
+    v["atipico_registros"], v["atipico_pct"] = numero(registros, 0), pct(parte, 1)
+    v["atipico_cobre_pct"] = pct(x.atipico(no_cobre=False)[1], 1)
+    v["atipico_nocobre_pct"] = pct(x.atipico(no_cobre=True)[1], 1)
     v["provisorio_respuesta"] = pct(x.provisorio(x.respuesta, 2))
     v["provisorio_final"] = pct(x.provisorio(x.final, 2))
     for c in x.categorias():
         if c["categoria"] == "Litio":
             v["litio_vu"], v["litio_q"] = mm(c["valor_unitario"]), mm(c["cantidad"])
     for fila in x.datos["contrastes"]:
-        if fila["fuente"] == "Banco Mundial" and fila["variante"] == "principal":
+        if fila["fuente"] == "Banco Mundial" and fila["variante"] == PRINCIPAL:
             v["bm_correlacion"] = numero(fila["correlacion"], 2)
     propio, central = x.concentrados(2013, 2016)
     v["concentrados_baja"], v["concentrados_baja_bc"] = pct(1 - propio), pct(1 - central)
+    propio, central = x.concentrados(2013, x.respuesta)
+    v["concentrados_sube"], v["concentrados_sube_bc"] = pct(propio - 1), pct(central - 1)
     v |= variables_cobre(x)
     coberturas = [
         min(f["cobertura_anterior"], f["cobertura_actual"])
-        for f in x.datos["descomposicion"] if f["subindice"] == "No cobre"
+        for f in x.datos["descomposicion"]
+        if f["subindice"] == "No cobre" and f["variante"] == PRINCIPAL
     ]  # fmt: skip
     v["cobertura_min"] = pct(min(coberturas))
     return v
@@ -442,18 +566,14 @@ def variables_cobre(x: Lector) -> dict[str, str]:
         v[f"{clave}_con_causa"] = str(sum(c != cobre_mes.SIN_CAUSA for c in mayores))
         v["cobre_meses"] = str(len(filas))
     refinado, mineral = x.cobre("Cobre refinado"), "Concentrados de cobre"
-    registro = refinado[0]
-    v["registro_dif"] = pct(-registro["diferencia"], 1)
-    v["registro_t"] = numero(registro["registro_peso_neto_t"], 0)
-    v["registro_vu"] = numero(registro["registro_valor_unitario"], 0)
-    v["registro_sin"] = pct(abs(registro["diferencia_sin_registro"]), 1)
-    mes = (registro["anio"], registro["mes"])
-    con, sin = ([x.ivu_refinado(a, s) for a in (2013, 2014)] for s in (None, mes))
-    v["registro_ivu_2013"], v["registro_ivu_2014"] = (
-        numero(100 * abs(c - s)) for c, s in zip(con, sin, strict=True)
-    )
-    v["registro_ivu_acumulado"] = pct(abs(math.prod(sin) / math.prod(con) - 1), 1)
-    v["provisorio_1"], v["provisorio_2"] = (pct(abs(f["diferencia"]), 1) for f in refinado[1:3])
+    # Mes que más se aleja con todos los registros: un registro que la regla excluye.
+    mes = max(refinado, key=lambda f: abs(f["diferencia_con_todos"]))
+    v["registro_dif"] = pct(abs(mes["diferencia_con_todos"]), 1)
+    v["registro_sin"] = pct(abs(mes["diferencia"]), 1)
+    v["registro_t"] = numero(mes["peso_neto_atipico_t"], 0)
+    v["registro_fob"] = numero(mes["fob_atipico_usd"] / 1e3, 0)
+    for i, f in enumerate(refinado[:3], start=1):
+        v[f"provisorio_{i}"] = pct(abs(f["diferencia"]), 1)
     v["correlacion_provisoria"] = numero(
         x.correlacion_precio("Cobre refinado", -1, provisorio=True), 2
     )
@@ -480,6 +600,7 @@ def cuadros(x: Lector) -> dict[str, str]:
         "cantidad": "Cantidad",
         "nuevos_discontinuados": "Códigos nuevos o discontinuados",
         "sin_celda_comparable": "Sin celda comparable",
+        "registros_atipicos": "Registros atípicos",
         "no_descomponible": "No descomponible",
     }
 
@@ -505,11 +626,11 @@ def cuadros(x: Lector) -> dict[str, str]:
             fila += [mm(g["efecto_valor_unitario"]), mm(g["efecto_cantidad"])]  # fmt: skip
         variantes.append(fila)
     variantes.sort(key=lambda f: f[0] != "Principal")
-    series = [("Cobre refinado", "principal"), ("Concentrados de cobre", "principal"),
-              ("Total cobre", "principal"), ("No cobre", "principal"),
-              ("No cobre", "sin atípicos"), ("Total", "sin atípicos")]  # fmt: skip
-    titulos = ["Refinado", "Concentrados", "Cobre", "No cobre", "No cobre sin atípicos",
-               "Total sin atípicos"]  # fmt: skip
+    series = [("Cobre refinado", PRINCIPAL), ("Concentrados de cobre", PRINCIPAL),
+              ("Total cobre", PRINCIPAL), ("No cobre", PRINCIPAL), ("Total", PRINCIPAL),
+              ("No cobre", TODOS), ("Total", TODOS)]  # fmt: skip
+    titulos = ["Refinado", "Concentrados", "Cobre", "No cobre", "Total",
+               "No cobre con todos los registros", "Total con todos los registros"]  # fmt: skip
 
     def serie(campo: str) -> str:
         return cuadro(["Año", *titulos], [
@@ -517,16 +638,15 @@ def cuadros(x: Lector) -> dict[str, str]:
             for a in range(x.inicio + 1, x.final + 1)
         ])  # fmt: skip
 
-    pedidos = [("Banco Mundial", "Cobre refinado", "principal", "Cobre refinado"),
-               ("Banco Central", "Cobre refinado", "principal", "Cobre refinado"),
-               ("Banco Central", "Concentrados de cobre", "principal", "Concentrados"),
-               ("Banco Central", "Total cobre", "principal", "Cobre"),
-               ("Banco Central", "Total", "principal", "Total"),
-               ("Banco Central", "Total", "sin atípicos", "Total sin atípicos")]  # fmt: skip
-    contrastes = {(f["fuente"], f["subindice"], f["variante"]): f for f in x.datos["contrastes"]}
+    pedidos = [("Banco Mundial", "Cobre refinado", PRINCIPAL, "Cobre refinado"),
+               ("Banco Central", "Cobre refinado", PRINCIPAL, "Cobre refinado"),
+               ("Banco Central", "Concentrados de cobre", PRINCIPAL, "Concentrados"),
+               ("Banco Central", "Total cobre", PRINCIPAL, "Cobre"),
+               ("Banco Central", "Total", PRINCIPAL, "Total"),
+               ("Banco Central", "Total", TODOS, "Total con todos los registros")]  # fmt: skip
     filas = []
     for fuente, subindice, variante, nombre in pedidos:
-        f = contrastes[fuente, subindice, variante]
+        f = x.contraste(fuente, subindice, variante)
         filas.append([f"{nombre} ({fuente})", numero(f["correlacion"], 2),
                       numero(f["distancia_media_absoluta"])])  # fmt: skip
     return {
@@ -537,9 +657,38 @@ def cuadros(x: Lector) -> dict[str, str]:
              "No cobre: cantidad", "Total: valor unitario", "Total: cantidad"], variantes),
         "indices_valor_unitario": serie("ivu_encadenado"),
         "indices_cantidad": serie("cantidad_encadenada"),
+        "regla": cuadro(["Control", "Con todos los registros", "Sin registros atípicos"], _regla(x)),
         "contraste": cuadro(
             ["Índice y fuente", "Correlación", "Distancia media (puntos)"], filas),
     }  # fmt: skip
+
+
+def _regla(x: Lector) -> list[list[str]]:
+    """Controles de calidad con y sin la regla de registros atípicos."""
+    usadas = (TODOS, PRINCIPAL)
+    razones = [
+        max(f["laspeyres"] / f["paasche"] for f in x.datos["indices"]
+            if (f["subindice"], f["variante"]) == ("No cobre", v))
+        for v in usadas
+    ]  # fmt: skip
+    distancias = {(f["variante"], f["subindice"]): f["distancia"] for f in x.datos["directa"]}
+    central = [x.contraste("Banco Central", "Total", v) for v in usadas]
+    refinado = x.cobre("Cobre refinado")
+    eslabones = x.final - x.inicio
+    return [
+        ["Años de no cobre con Laspeyres y Paasche a más de 5%",
+         *(f"{len(x.marcados('No cobre', v))} de {eslabones}" for v in usadas)],
+        ["Mayor razón entre Laspeyres y Paasche, no cobre", *(numero(r, 2) for r in razones)],
+        ["Distancia entre el índice encadenado y el directo, no cobre",
+         *(pct(distancias[v, "No cobre"], 1) for v in usadas)],
+        ["Correlación del total con el Banco Central",
+         *(numero(f["correlacion"], 2) for f in central)],
+        ["Distancia media del total con el Banco Central, en puntos",
+         *(numero(f["distancia_media_absoluta"]) for f in central)],
+        ["Diferencia media mensual del refinado con el precio internacional",
+         *(pct(statistics.fmean(abs(f[c]) for f in refinado), 1)
+           for c in ("diferencia_con_todos", "diferencia"))],
+    ]  # fmt: skip
 
 
 def revisar_texto(texto: str, cifras: dict[str, str], incluidos: set[str]) -> None:

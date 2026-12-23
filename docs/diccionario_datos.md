@@ -33,7 +33,12 @@ Las descripciones de los códigos están en `data/limpios/referencias/`, tomadas
 
 ## 2. Tablas del informe: `informe/datos/`
 
-Montos en US$ corrientes. `SHA256SUMS` permite comprobar que una nueva corrida da los mismos archivos.
+Montos en US$ corrientes. `SHA256SUMS` permite comprobar que una nueva corrida da los mismos archivos. El programa o la consulta que produce cada tabla está en [`replicacion.md`](replicacion.md).
+
+La columna `variante` dice con qué criterio se calculó cada fila. Las dos más usadas:
+
+- `principal`: sin los registros atípicos de la sección 7.1 de `METODOLOGIA_IVU.md`.
+- `con todos los registros`: el cálculo anterior a esa regla.
 
 ### `exportaciones.csv`
 
@@ -49,14 +54,16 @@ Montos en US$ corrientes. `SHA256SUMS` permite comprobar que una nueva corrida d
 
 | Columna | Descripción |
 |---|---|
+| `variante` | `principal`, `con todos los registros` o `comparación directa`, que compara 2012 con 2025 sin encadenar |
 | `subindice` | Grupo de productos |
-| `anio` | Año que se compara con el anterior |
+| `anio` | Año que se compara con el anterior. En la comparación directa, con 2012 |
 | `fob_anterior`, `fob_actual` | Valor en cada año, en los mismos meses |
-| `variacion` | Diferencia entre ambos. Es la suma de las cinco columnas siguientes |
+| `variacion` | Diferencia entre ambos. Es la suma de las seis columnas siguientes |
 | `valor_unitario` | Efecto valor unitario |
 | `cantidad` | Efecto cantidad |
 | `nuevos_discontinuados` | Códigos exportados en uno solo de los dos años |
 | `sin_celda_comparable` | Código presente en ambos años, sin par en el mismo país y mes |
+| `registros_atipicos` | Cambio en el valor de los registros atípicos, que no entran a las columnas anteriores |
 | `no_descomponible` | Servicios, bienes únicos y registros sin cantidad válida |
 | `cobertura_anterior`, `cobertura_actual` | Parte del valor de bienes en celdas comparables |
 
@@ -64,11 +71,12 @@ Montos en US$ corrientes. `SHA256SUMS` permite comprobar que una nueva corrida d
 
 | Columna | Descripción |
 |---|---|
-| `variante` | `principal` o `sin atípicos` |
+| `variante` | `principal`, `con todos los registros` o `sin celdas atípicas`, que además quita las celdas con cambios extremos entre años |
 | `subindice`, `anio` | Grupo de productos y año |
 | `parcial` | Verdadero si el año está incompleto |
 | `marcado` | Verdadero si Laspeyres y Paasche difieren más de 5% |
 | `laspeyres`, `paasche`, `fisher` | Índices de valor unitario respecto del año anterior |
+| `tornqvist`, `montgomery_vartia` | Índices de valor unitario con otras fórmulas, respecto del año anterior. Montgomery–Vartia corresponde a la descomposición en dólares |
 | `indice_cantidad` | Índice de cantidad respecto del año anterior |
 | `ivu_encadenado`, `cantidad_encadenada` | Índices con 2012 = 100 |
 
@@ -79,15 +87,31 @@ Montos en US$ corrientes. `SHA256SUMS` permite comprobar que una nueva corrida d
 | `subindice`, `tramo` | Grupo de productos y años comparados |
 | `variante` | Criterio que cambia respecto del cálculo principal |
 | `efecto_valor_unitario`, `efecto_cantidad` | Efectos en US$ |
+| `ivu`, `cantidad` | Índices de Fisher acumulados en el tramo, con 1 al inicio |
 | `misma_lectura` | Verdadero si se mantienen el signo de cada efecto y cuál es mayor. Vacío si falta algún año |
+
+### `influencia.csv`
+
+Resultado 2012–2025 al quitar un producto o un año a la vez.
+
+| Columna | Descripción |
+|---|---|
+| `subindice` | Grupo de productos |
+| `tipo` | `producto` o `año` |
+| `excluido` | Producto del tablero o año que se quita |
+| `efecto_valor_unitario`, `efecto_cantidad` | Efectos en US$ sin ese elemento |
+| `ivu`, `cantidad` | Índices de Fisher acumulados sin ese elemento, con 2012 = 1 |
+| `misma_lectura` | Verdadero si se mantienen el signo de cada efecto y cuál es mayor |
 
 ### `directa.csv`
 
 | Columna | Descripción |
 |---|---|
+| `variante` | `principal` o `con todos los registros` |
 | `subindice` | Grupo de productos |
 | `ivu_encadenado`, `ivu_directo` | Índice de 2025 (2012 = 1) por cada camino |
 | `distancia` | Encadenado respecto del directo, menos 1 |
+| `laspeyres_paasche_directo` | Laspeyres dividido por Paasche en la comparación directa |
 | `publicar_ambos` | Verdadero si la distancia pasa de 5% |
 | `cobertura_anterior`, `cobertura_actual` | Cobertura de la comparación directa |
 
@@ -119,6 +143,37 @@ Resumen de la comparación con series externas, por mes o trimestre.
 | `fob_usd` | Valor exportado |
 | `fob_provisorio_usd` | Parte con precio por definir y sin ajuste todavía |
 
+### `registros_atipicos.csv`
+
+Todas las exportaciones según la regla de registros atípicos (`METODOLOGIA_IVU.md`, sección 7.1). La suma de cada año es el total exportado.
+
+| Columna | Descripción |
+|---|---|
+| `anio`, `grupo` | Año y grupo de productos |
+| `resultado` | Condición que cumple el registro (`valor unitario`, `neto mayor que el bruto` o `ajuste de valor`), `dentro de los límites`, `menos registros que el mínimo` o `no evaluable` |
+| `lado` | Si el valor unitario queda sobre o bajo la mediana de su producto. Vacío si el registro no es atípico |
+| `dato_alternativo` | Dato que devuelve el registro a los límites: `valor original`, `peso bruto` o `ninguno`. Vacío si no es atípico |
+| `registros`, `fob_usd` | Registros y valor exportado |
+
+### `atipicos_codigos.csv`
+
+| Columna | Descripción |
+|---|---|
+| `codigo`, `categoria` | Código arancelario y categoría del clasificador de Aduanas |
+| `registros`, `fob_usd` | Registros evaluables y su valor, 2012–2026 |
+| `registros_atipicos`, `fob_atipico_usd` | Registros atípicos y su valor |
+
+### `atipicos_deteccion.csv`
+
+Parte de los registros normales que la regla marcaría si su cantidad tuviera un error.
+
+| Columna | Descripción |
+|---|---|
+| `grupo` | Cobre, No cobre o Total |
+| `factor` | Tamaño del error: la cantidad se multiplica o se divide por este número |
+| `valor_si_se_multiplica`, `valor_si_se_divide` | Parte del valor que quedaría marcada |
+| `registros_si_se_multiplica`, `registros_si_se_divide` | Parte de los registros que quedaría marcada |
+
 ### `tablero_fob.csv`
 
 | Columna | Descripción |
@@ -136,7 +191,7 @@ Sumas de las celdas comparables. Se pueden agregar entre productos: el Fisher de
 | Columna | Descripción |
 |---|---|
 | `anio`, `producto` | Año que se compara con el anterior, y producto |
-| `atipico` | Verdadero para las celdas marcadas como atípicas |
+| `variante` | `principal` o `con todos los registros` |
 | `fob_anterior`, `fob_actual` | Valor en cada año, V(t−1) y V(t) |
 | `suma_laspeyres` | Suma de V(t−1) × r, con r como relativo de valor unitario |
 | `suma_paasche` | Suma de V(t) / r |
@@ -148,11 +203,13 @@ Valor unitario mensual del cobre refinado y de los concentrados frente al precio
 | Columna | Descripción |
 |---|---|
 | `anio`, `mes`, `producto` | Mes de embarque, y cobre refinado o concentrados |
-| `fob_usd` | Valor FOB con los ajustes de precio que ya registró Aduanas |
-| `peso_neto_t`, `peso_bruto_t` | Toneladas netas y brutas. En concentrados es peso del mineral |
+| `fob_usd` | Valor FOB con los ajustes de precio que ya registró Aduanas, sin registros atípicos |
+| `peso_neto_t`, `peso_bruto_t` | Toneladas netas y brutas, sin registros atípicos. En concentrados es peso del mineral |
+| `registros_atipicos`, `fob_atipico_usd`, `peso_neto_atipico_t` | Registros atípicos del mes, con su valor y sus toneladas netas |
 | `valor_unitario` | US$ por tonelada neta |
 | `precio_internacional` | Precio mensual del cobre, US$ por tonelada |
 | `diferencia` | Valor unitario dividido por el precio y por la relación habitual del año, menos 1 |
+| `diferencia_con_todos` | La misma diferencia con todos los registros |
 | `ajuste` | Cambio del valor FOB respecto del declarado al exportar |
 | `parte_sin_ajuste` | Parte del valor con precio por definir y sin ajuste registrado |
 | `cambio_precio_anterior` | Precio del mes anterior dividido por el del mes, menos 1 |

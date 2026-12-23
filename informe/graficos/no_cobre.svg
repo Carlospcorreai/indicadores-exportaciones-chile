@@ -151,20 +151,20 @@ z
    </g>
    <g id="line2d_16">
     <path d="M 34.22205 137.577952 
-L 43.446299 135.825537 
-L 52.670549 135.190327 
-L 61.894798 146.051066 
-L 71.119048 153.999834 
-L 80.343298 149.84689 
-L 89.567547 134.098283 
-L 98.791797 136.564869 
-L 108.016046 143.96679 
-L 117.240296 129.108255 
-L 126.464546 106.408972 
-L 135.688795 111.613167 
-L 144.913045 120.803351 
-L 154.137294 123.257507 
-L 163.361544 116.640653 
+L 43.446299 139.077428 
+L 52.670549 142.784675 
+L 61.894798 152.499654 
+L 71.119048 151.836357 
+L 80.343298 149.22222 
+L 89.567547 148.171482 
+L 98.791797 150.512134 
+L 108.016046 153.876014 
+L 117.240296 141.497402 
+L 126.464546 121.007737 
+L 135.688795 125.685687 
+L 144.913045 135.11656 
+L 154.137294 138.663172 
+L 163.361544 129.307652 
 " clip-path="url(#pa289bc97f5)" style="fill: none; stroke: #00b894; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_17">
@@ -182,7 +182,7 @@ z
 " style="stroke: #00b894; stroke-width: 2"/>
     </defs>
     <g>
-     <use xlink:href="#mb0e55c10ee" x="163.361544" y="116.640653" style="fill: #ffffff; stroke: #00b894; stroke-width: 2"/>
+     <use xlink:href="#mb0e55c10ee" x="163.361544" y="129.307652" style="fill: #ffffff; stroke: #00b894; stroke-width: 2"/>
     </g>
    </g>
    <g id="line2d_18">
@@ -196,7 +196,7 @@ L 237.155541 224.2
 " style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_9">
-    <text style="font-size: 9.5px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: start; fill: #191919" x="171.361544" y="119.298798" transform="rotate(-0 171.361544 119.298798)">Sin atípicos 124</text>
+    <text style="font-size: 9.5px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: start; fill: #191919" x="171.361544" y="131.965796" transform="rotate(-0 171.361544 131.965796)">Sin atípicos 110</text>
    </g>
    <g id="text_10">
     <text style="font-size: 9.5px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: start; fill: #191919" x="171.361544" y="93.507746" transform="rotate(-0 171.361544 93.507746)">Con atípicos 154</text>
@@ -316,25 +316,25 @@ L 436.161544 125.990506
    </g>
    <g id="line2d_34">
     <path d="M 307.02205 137.577952 
-L 316.246299 138.44786 
-L 325.470549 135.629945 
-L 334.694798 137.3628 
-L 343.919048 123.312323 
-L 353.143298 121.768731 
-L 362.367547 127.240761 
-L 371.591797 129.506092 
-L 380.816046 126.950909 
-L 390.040296 128.650095 
-L 399.264546 122.188178 
-L 408.488795 122.137235 
-L 417.713045 116.51615 
-L 426.937294 110.769547 
-L 436.161544 102.930019 
+L 316.246299 134.485638 
+L 325.470549 126.514423 
+L 334.694798 128.955202 
+L 343.919048 126.327843 
+L 353.143298 123.152555 
+L 362.367547 110.102342 
+L 371.591797 113.157314 
+L 380.816046 112.561055 
+L 390.040296 114.086572 
+L 399.264546 106.572442 
+L 408.488795 107.050115 
+L 417.713045 101.795942 
+L 426.937294 94.301059 
+L 436.161544 86.449744 
 " clip-path="url(#pcc6c25f2ad)" style="fill: none; stroke: #00b894; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_35">
     <g>
-     <use xlink:href="#mb0e55c10ee" x="436.161544" y="102.930019" style="fill: #ffffff; stroke: #00b894; stroke-width: 2"/>
+     <use xlink:href="#mb0e55c10ee" x="436.161544" y="86.449744" style="fill: #ffffff; stroke: #00b894; stroke-width: 2"/>
     </g>
    </g>
    <g id="line2d_36">
@@ -351,7 +351,7 @@ L 509.955541 224.2
     <text style="font-size: 9.5px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: start; fill: #191919" x="444.161544" y="128.648651" transform="rotate(-0 444.161544 128.648651)">Con atípicos 113</text>
    </g>
    <g id="text_21">
-    <text style="font-size: 9.5px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: start; fill: #191919" x="444.161544" y="105.588163" transform="rotate(-0 444.161544 105.588163)">Sin atípicos 140</text>
+    <text style="font-size: 9.5px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: start; fill: #191919" x="444.161544" y="89.107888" transform="rotate(-0 444.161544 89.107888)">Sin atípicos 159</text>
    </g>
    <g id="text_22">
     <text style="font-weight: 700; font-size: 10.5px; font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-anchor: start; fill: #191919" x="301.4875" y="11.578359" transform="rotate(-0 301.4875 11.578359)">Cantidad</text>

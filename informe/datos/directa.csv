@@ -1,9 +1,17 @@
-subindice,publicar_ambos,ivu_encadenado,ivu_directo,distancia,cobertura_anterior,cobertura_actual
-Cobre refinado,false,1.2547,1.257346,-0.002105,0.998568,0.999161
-Concentrados de cobre,false,1.170923,1.219606,-0.039917,0.938338,0.976244
-Litio,true,1.685053,1.299359,0.296834,0.814842,0.936546
-No cobre,true,1.46712,1.215803,0.206709,0.638008,0.718129
-No cobre sin litio,true,1.47092,1.21236,0.21327,0.636492,0.708241
-Otro cobre,true,1.180529,1.247071,-0.053359,0.491515,0.765771
-Total,true,1.46221,1.212892,0.205557,0.796051,0.850593
-Total cobre,false,1.223318,1.228635,-0.004327,0.932152,0.973258
+variante,subindice,publicar_ambos,ivu_encadenado,ivu_directo,distancia,laspeyres_paasche_directo,cobertura_anterior,cobertura_actual
+con todos los registros,Cobre refinado,false,1.2547,1.257346,-0.002105,1.002303,0.998568,0.999161
+con todos los registros,Concentrados de cobre,false,1.170923,1.219606,-0.039917,1.104439,0.938338,0.976244
+con todos los registros,Litio,true,1.685053,1.299359,0.296834,2.372237,0.814842,0.936546
+con todos los registros,No cobre,true,1.46712,1.215803,0.206709,2.492383,0.638008,0.718129
+con todos los registros,No cobre sin litio,true,1.47092,1.21236,0.21327,2.504211,0.636492,0.708241
+con todos los registros,Otro cobre,true,1.180529,1.247071,-0.053359,0.999179,0.491515,0.765771
+con todos los registros,Total,true,1.46221,1.212892,0.205557,1.547663,0.796051,0.850593
+con todos los registros,Total cobre,false,1.223318,1.228635,-0.004327,1.063312,0.932152,0.973258
+principal,Cobre refinado,false,1.25639,1.262989,-0.005224,1.002194,0.99147,0.999161
+principal,Concentrados de cobre,false,1.167813,1.171925,-0.003509,1.020125,0.928612,0.976243
+principal,Litio,true,2.24381,1.957712,0.146139,1.022946,0.813984,0.936499
+principal,No cobre,true,0.987472,1.064845,-0.072661,1.531528,0.62433,0.71349
+principal,No cobre sin litio,false,1.001459,1.044503,-0.04121,1.573886,0.622704,0.703395
+principal,Otro cobre,false,1.253714,1.246883,0.005479,0.99927,0.491501,0.765771
+principal,Total,false,1.10469,1.142053,-0.032715,1.225307,0.785705,0.848362
+principal,Total cobre,false,1.228155,1.2128,0.012661,1.033595,0.924674,0.973257

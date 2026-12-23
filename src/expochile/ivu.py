@@ -19,12 +19,14 @@ class Celda(NamedTuple):
 
 
 class Sumas(NamedTuple):
-    """Sumas de un conjunto de celdas. Bastan para el Fisher y para LMDI."""
+    """Sumas de un conjunto de celdas. Bastan para todas las fórmulas."""
 
     v0: float
     v1: float
     v0_r: float  # Σ V(t-1) · r
     v1_r: float  # Σ V(t) / r
+    v0_ln: float  # Σ V(t-1) · ln r
+    v1_ln: float  # Σ V(t) · ln r
     valor_unitario: float  # efecto valor unitario, en dólares
     cantidad: float  # efecto cantidad, en dólares
     celdas: int
@@ -65,8 +67,10 @@ def terminos(celda: Celda, r: float | None = None) -> Sumas:
         cantidad = q1 / q0
     else:
         cantidad = v1 / v0 / r
-    peso = media_logaritmica(v1, v0)
-    return Sumas(v0, v1, v0 * r, v1 / r, peso * math.log(r), peso * math.log(cantidad), 1)
+    peso, ln_r = media_logaritmica(v1, v0), math.log(r)
+    return Sumas(
+        v0, v1, v0 * r, v1 / r, v0 * ln_r, v1 * ln_r, peso * ln_r, peso * math.log(cantidad), 1
+    )
 
 
 def acumular(partes: Iterable[Sumas]) -> Sumas:
@@ -92,6 +96,19 @@ def bennet(sumas: Sumas) -> Efectos:
     """
     valor_unitario = math.fsum((sumas.v0_r, -sumas.v0, sumas.v1, -sumas.v1_r)) / 2
     return Efectos(valor_unitario, sumas.v1 - sumas.v0 - valor_unitario)
+
+
+def tornqvist(sumas: Sumas) -> float:
+    """Media geométrica de los relativos, con la participación media de ambos años."""
+    return math.exp((sumas.v0_ln / sumas.v0 + sumas.v1_ln / sumas.v1) / 2)
+
+
+def montgomery_vartia(sumas: Sumas) -> float:
+    """Índice de valor unitario coherente con LMDI: exp de la media de ln r.
+
+    Pondera cada celda por L(V(t), V(t-1)) sobre la misma media del total.
+    """
+    return math.exp(sumas.valor_unitario / media_logaritmica(sumas.v1, sumas.v0))
 
 
 def contribucion(parte: Sumas, total: Sumas) -> float:

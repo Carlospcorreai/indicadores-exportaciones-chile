@@ -58,7 +58,8 @@ def test_el_texto_corresponde_a_los_datos(lector):
 def test_cifras_coinciden_con_las_tablas(lector):
     """Recalcula desde el CSV, sin usar el código del informe."""
     with (CARPETA / "datos" / "descomposicion.csv").open(encoding="utf-8") as archivo:
-        filas = [f for f in csv.DictReader(archivo) if int(f["anio"]) <= 2025]
+        filas = [f for f in csv.DictReader(archivo)
+                 if int(f["anio"]) <= 2025 and f["variante"] == "principal"]  # fmt: skip
     datos = {}
     for subindice in ("Total cobre", "No cobre", "Total"):
         propias = [f for f in filas if f["subindice"] == subindice]
@@ -79,6 +80,33 @@ def test_un_cambio_de_resultado_detiene_el_informe(lector):
             fila["misma_lectura"] = False
     with pytest.raises(ErrorInforme, match="en cobre domina el valor unitario"):
         informe.revisar_lectura(lector)
+
+
+def test_los_registros_atipicos_y_los_demas_suman_lo_exportado(publicados):
+    total = {f["anio"]: f["fob_usd"] for f in publicados["exportaciones"] if f["grupo"] == "Total"}
+    for anio, fob in total.items():
+        partes = [f["fob_usd"] for f in publicados["registros_atipicos"] if f["anio"] == anio]
+        assert sum(partes) == pytest.approx(fob, abs=1)
+
+
+def test_la_descomposicion_suma_la_variacion(publicados):
+    partes = ("valor_unitario", "cantidad", "nuevos_discontinuados", "sin_celda_comparable",
+              "registros_atipicos", "no_descomponible")  # fmt: skip
+    for f in publicados["descomposicion"]:
+        assert sum(f[p] for p in partes) == pytest.approx(f["variacion"], abs=1)
+        assert f["fob_actual"] - f["fob_anterior"] == pytest.approx(f["variacion"], abs=1)
+
+
+def test_el_documento_de_resultados_usa_los_mismos_cuadros(lector):
+    documento = (cli.RAIZ / "docs" / "indices_2012_2026.md").read_text(encoding="utf-8")
+    ausentes = [n for n, tabla in informe.cuadros(lector).items() if tabla.strip() not in documento]
+    assert ausentes == []
+
+
+def test_enumerar():
+    assert informe.enumerar(["2018"]) == "2018"
+    assert informe.enumerar(["a", "b"]) == "a y b"
+    assert informe.enumerar(["a", "b", "c"]) == "a, b y c"
 
 
 def test_una_cifra_inexistente_detiene_el_informe():

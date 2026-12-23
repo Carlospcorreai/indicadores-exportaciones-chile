@@ -3,7 +3,8 @@ const calculo = (() => {
   const suma = (filas, i) => filas.reduce((s, f) => s + f[i], 0);
 
   /* Serie de una selección de productos: nominal, IVU encadenado (Fisher) y real.
-     Las cuatro sumas de cada producto se agregan antes de aplicar la fórmula. */
+     Las cuatro sumas de cada producto se agregan antes de aplicar la fórmula.
+     conAtipicos: usa todos los registros, también los atípicos. */
   function serie(datos, productos, conAtipicos, base) {
     const n = datos.anios.length;
     const nominal = datos.anios.map((_, t) => productos.reduce((s, p) => s + p.fob[t], 0));
@@ -14,18 +15,15 @@ const calculo = (() => {
     const ivu = [1], marcados = [], dudas = new Set();
     let cobertura = 1;
     for (let t = 1; t < n; t++) {
-      const normales = productos.map((p) => p.sumas[t - 1]).filter(Boolean);
-      const atipicas = productos.map((p) => p.atipicas[t - 1]).filter(Boolean);
-      const filas = conAtipicos ? normales.concat(atipicas) : normales;
+      const filas = productos.map((p) => (conAtipicos ? p.todas : p.sumas)[t - 1]).filter(Boolean);
       const [v0, v1, v0r, v1r] = [0, 1, 2, 3].map((i) => suma(filas, i));
       if (ivu[t - 1] === null || !(v0 > 0)) { ivu.push(null); cobertura = 0; dudas.add(datos.anios[t]); continue; }
       const laspeyres = v0r / v0, paasche = v1 / v1r;
       ivu.push(ivu[t - 1] * Math.sqrt(laspeyres * paasche));
       const razon = laspeyres / paasche;
       if (razon < datos.limites[0] || razon > datos.limites[1]) { marcados.push(datos.anios[t]); dudas.add(datos.anios[t]); }
-      const todas = normales.concat(atipicas);
       const antes = t === n - 1 ? bienesPrevio : bienes[t - 1];
-      const cubre = Math.min(suma(todas, 0) / antes, suma(todas, 1) / bienes[t]);
+      const cubre = Math.min(v0 / antes, v1 / bienes[t]);
       if (cubre < datos.cobertura_min) dudas.add(datos.anios[t]);
       cobertura = Math.min(cobertura, cubre);
     }
@@ -113,8 +111,8 @@ if (typeof document !== "undefined") (() => {
         <button type="button" class="tb-enlace" data-todos></button>
       </fieldset>
       <fieldset><legend>2 · A precios de</legend><div class="tb-opciones" data-base></div></fieldset>
-      <fieldset><legend>3 · Valores atípicos</legend><div class="tb-opciones" data-atipicos></div>
-        <p class="tb-ayuda">Envíos con un valor unitario muy lejos del habitual, casi siempre por cantidades mal registradas.</p></fieldset>
+      <fieldset><legend>3 · Registros atípicos</legend><div class="tb-opciones" data-atipicos></div>
+        <p class="tb-ayuda">Registros con un valor unitario muy lejos del habitual de su producto. Al excluirlos no entran al índice; el valor nominal los conserva.</p></fieldset>
     </form>
     <div class="tb-cuerpo">
       <div class="tb-pestanas" role="tablist"></div>
@@ -361,7 +359,10 @@ if (typeof document !== "undefined") (() => {
       "sin identificar": () => "Sin causa identificada",
       "diferencia menor": () => `Bajo ${num(100 * D.cobre.reglas.diferencia_min)}% no se busca causa`,
     };
-    const detalle = (t) => causas[c.causa[t]](t);
+    /* Los registros atípicos no entran al valor unitario: se avisa si cambian el mes. */
+    const excluidos = (t) => (Math.abs(c.diferencia_con_todos[t] - c.diferencia[t]) < 0.005 ? "" :
+      `. Con todos los registros sería ${pct1(c.diferencia_con_todos[t])}`);
+    const detalle = (t) => causas[c.causa[t]](t) + excluidos(t);
     q("[data-titulo]").textContent = `${estado.cobre} y precio internacional`;
     q("[data-cifras]").innerHTML = [
       ["Diferencia media", num(100 * c.diferencia.reduce((s, v) => s + Math.abs(v), 0) / meses.length, 1) + "%", `${meses.length} meses, sin considerar el signo`],
@@ -378,15 +379,15 @@ if (typeof document !== "undefined") (() => {
       figura("Diferencia de cada mes", `Valor unitario frente al precio internacional, según la relación habitual de ese año. En negro, los ${mayores.length} meses con mayor diferencia`, "diferencia") +
       `<p class="fig-titulo">Los ${mayores.length} meses con mayor diferencia</p><div class="tb-meses">${tabla(["Mes", "Valor unitario, US$/t", "Precio, US$/t", "Diferencia", "Causa probable"],
         mayores.map((t) => [meses[t], num(c.valor_unitario[t]), num(c.precio_internacional[t]), pct1(c.diferencia[t]), detalle(t)]))}</div>
-      <p class="fig-fuente">La relación habitual es la mediana anual entre valor unitario y precio. La causa sale de reglas fijas: es compatible con los datos y no está demostrada caso a caso. Fuentes: elaboración propia con datos del Servicio Nacional de Aduanas; Banco Mundial, Commodity Price Data (CC BY 4.0)</p>`;
+      <p class="fig-fuente">El valor unitario excluye los registros atípicos. La relación habitual es la mediana anual entre valor unitario y precio. La causa sale de reglas fijas: es compatible con los datos y no está demostrada caso a caso. Fuentes: elaboración propia con datos del Servicio Nacional de Aduanas; Banco Mundial, Commodity Price Data (CC BY 4.0)</p>`;
     lineas(q('[data-g="precio"]'), { meses, unidad: refinado ? "US$/t" : "", decimales: refinado ? 0 : 1, alto: 270,
       descripcion: `${estado.cobre}: valor unitario y precio internacional por mes`,
       series: [{ nombre: "Precio internacional", corto: "Precio", color: COLOR["Banco Mundial"], valores: escala(c.precio_internacional) },
         { nombre: "Valor unitario", color: COLOR.propio, valores: escala(c.valor_unitario) }] });
     barras(q('[data-g="diferencia"]'), { valores: c.diferencia, meses, destacados: new Set(mayores), detalle,
       descripcion: `${estado.cobre}: diferencia mensual entre el valor unitario y el precio internacional` });
-    exportar = [["mes", "valor_unitario_usd_t", "precio_internacional_usd_t", "diferencia", "parte_sin_ajuste", "causa_probable"],
-      ...meses.map((x, t) => [x, c.valor_unitario[t], c.precio_internacional[t], c.diferencia[t], c.parte_sin_ajuste[t], c.causa[t]])];
+    exportar = [["mes", "valor_unitario_usd_t", "precio_internacional_usd_t", "diferencia", "diferencia_con_todos_los_registros", "registros_atipicos", "parte_sin_ajuste", "causa_probable"],
+      ...meses.map((x, t) => [x, c.valor_unitario[t], c.precio_internacional[t], c.diferencia[t], c.diferencia_con_todos[t], c.registros_atipicos[t], c.parte_sin_ajuste[t], c.causa[t]])];
   }
 
   function pintar() {
@@ -400,7 +401,7 @@ if (typeof document !== "undefined") (() => {
     const cambio = (v) => (v[resp] === null || !v[0] ? null : v[resp] / v[0] - 1);
     pintarFiltros(); pintarPestanas();
     q("[data-titulo]").textContent = titulo();
-    const alterna = estado.atipicos ? "sin atípicos" : "con atípicos";
+    const alterna = estado.atipicos ? "sin registros atípicos" : "con todos los registros";
     q("[data-cifras]").innerHTML = [
       [`Valor nominal ${D.respuesta}`, `US$\u00a0${num(s.nominal[resp])}\u00a0MM`, `${pct(cambio(s.nominal))} desde ${D.inicio}`],
       [`Valor real ${D.respuesta}`, s.real[resp] === null ? "s/d" : `US$\u00a0${num(s.real[resp])}\u00a0MM`, `a precios de ${estado.base}`],

@@ -9,6 +9,9 @@ from expochile.validacion import _mm, _n, _pct, _tabla
 
 Tablas = dict[str, tuple[dict[str, str], list[tuple[Any, ...]]]]
 PRODUCTOS = 8
+FORMULAS = {
+    "Fisher": "fisher", "Törnqvist": "tornqvist", "Montgomery–Vartia": "montgomery_vartia",
+}  # fmt: skip
 
 
 def escribir(tablas: Tablas, parametros: dict[str, Any], destino: Path) -> None:
@@ -102,7 +105,9 @@ def escribir(tablas: Tablas, parametros: dict[str, Any], destino: Path) -> None:
         "## Efecto de la regla de registros atípicos en la calidad del índice\n",
         "Controles de la sección 9 de la metodología. Laspeyres y Paasche se marcan si su razón "
         f"sale de {_n(parametros['lectura']['laspeyres_paasche_min'], 2)}–"
-        f"{_n(parametros['lectura']['laspeyres_paasche_max'], 2)}.\n",
+        f"{_n(parametros['lectura']['laspeyres_paasche_max'], 2)}. Los índices acumulados son "
+        f"{acumulado}, con {inicio} = 100. Montgomery–Vartia es el índice coherente con la "
+        "descomposición LMDI.\n",
         _tabla(["Control", "Subíndice", "Con todos los registros", "Principal",
                 "Sin celdas atípicas"],
                _calidad(por_variante, datos["directa"], externos)),
@@ -193,6 +198,11 @@ def _calidad(
             *(_n(max((f["laspeyres_paasche"] for f in c), key=lambda r: abs(math.log(r))), 3)
               for c in casos),
         ])  # fmt: skip
+        for nombre, campo in FORMULAS.items():
+            filas.append([
+                f"Índice de valor unitario acumulado, {nombre}", subindice,
+                *(_n(100 * math.prod(f[campo] for f in c if not f["parcial"]), 1) for c in casos),
+            ])  # fmt: skip
         distancias = {f["variante"]: f["distancia"] for f in directa if f["subindice"] == subindice}
         filas.append([
             "Distancia entre encadenado y directo", subindice,
