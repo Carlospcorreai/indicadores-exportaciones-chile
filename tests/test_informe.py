@@ -103,6 +103,60 @@ def test_el_documento_de_resultados_usa_los_mismos_cuadros(lector):
     assert ausentes == []
 
 
+def test_los_demas_cuadros_del_documento_corresponden_a_las_tablas(lector):
+    """Los que no comparte con el informe. Se recalculan desde informe/datos."""
+    x, mm, pct, numero = lector, informe.mm, informe.pct, informe.numero
+    filas = []
+
+    # Sección 3: productos con mayor efecto cantidad.
+    efectos = {}
+    for f in x.datos["categorias"]:
+        if (f["grupo"], f["anio"] <= 2025) == ("No cobre", True):
+            q, vu = efectos.get(f["categoria"], (0.0, 0.0))
+            efectos[f["categoria"]] = q + f["cantidad"], vu + f["valor_unitario"]
+    propios = [(c, *e) for c, e in efectos.items() if not c.startswith("Resto")]
+    mayores = sorted(propios, key=lambda p: -abs(p[1]))[:6]
+    filas += [[c, mm(q), mm(vu)] for c, q, vu in mayores]
+
+    # Sección 4: índice de no cobre en 2025 según el cálculo.
+    nombres = ["Fisher encadenado, principal", "Törnqvist encadenado",
+               "Montgomery–Vartia encadenado, coherente con la descomposición en dólares",
+               "Fisher directo, 2012 contra 2025", "Fisher encadenado, sin celdas atípicas",
+               "Fisher encadenado, sin oro"]  # fmt: skip
+    sin_oro = 100 * x.sin_producto("No cobre", "Oro")["ivu"]
+    filas += [[n, numero(i)] for n, i in zip(nombres, [*x.ivu_no_cobre(), sin_oro], strict=True)]
+
+    # Sección 7.1: cambio acumulado desde 2013, propio y del Banco Central.
+    central = {(f["comparable"], f["medida"], f["anio"]): f["valor"]
+               for f in x.datos["comparables"] if f["fuente"] == "Banco Central"}  # fmt: skip
+    for nombre, subindice, comparable in (
+        ("Cobre refinado", "Cobre refinado", "Cobre refinado"),
+        ("Concentrados", "Concentrados de cobre", "Concentrados de cobre"),
+        ("Cobre", "Total cobre", "Cobre"),
+        ("Total de bienes", "Total", "Total de bienes"),
+    ):
+        inicio, fin = (x.indice(subindice, a) for a in (2013, 2025))
+        precio, valor = (
+            central[comparable, m, 2025] / central[comparable, m, 2013] for m in ("precio", "valor")
+        )
+        cambios = [fin["ivu_encadenado"] / inicio["ivu_encadenado"], precio,
+                   fin["cantidad_encadenada"] / inicio["cantidad_encadenada"], valor / precio]  # fmt: skip
+        filas.append([nombre, *(pct(c - 1) for c in cambios)])
+
+    # Sección 7.2: cobre mes a mes.
+    cifras = informe.variables_cobre(x)
+    filas += [
+        [nombre, cifras[f"{c}_dif_media"], f"{cifras[f'{c}_dif_meses']} de {cifras['cobre_meses']}",
+         cifras[f"{c}_con_causa"]]
+        for nombre, c in (("Cobre refinado", "refinado"), ("Concentrados", "concentrados"))
+    ]  # fmt: skip
+
+    documento = (cli.RAIZ / "docs" / "indices_2012_2026.md").read_text(encoding="utf-8")
+    lineas = set(documento.splitlines())
+    esperadas = ["| " + " | ".join(f) + " |" for f in filas]
+    assert [e for e in esperadas if e not in lineas] == []
+
+
 def test_enumerar():
     assert informe.enumerar(["2018"]) == "2018"
     assert informe.enumerar(["a", "b"]) == "a y b"

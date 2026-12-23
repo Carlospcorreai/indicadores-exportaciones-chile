@@ -12,6 +12,13 @@ Todos los datos son públicos y se descargan sin costo. El repositorio no incluy
 | [Banco Mundial](https://www.worldbank.org/en/research/commodity-markets), Commodity Price Data | Precios mensuales del cobre y de otros productos | CC BY 4.0 | Promedios anuales y precio mensual del cobre |
 | [Banco Central de Chile](https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_BDP/MN_BDP42/BP6M_IND_EXPORT_CR2018_B), Base de Datos Estadísticos | Índices de precio y de valor de exportaciones | Uso permitido con cita. Información propiedad del Banco Central | Series anuales |
 
+**Citas de los datos**
+
+- Servicio Nacional de Aduanas de Chile. [*Base de datos de operaciones de salida*](https://www.aduana.cl/base-de-datos-operaciones-de-salida/aduana/2024-11-12/153724.html), 2012–2026. Descarga del 22 de diciembre de 2026.
+- Servicio Nacional de Aduanas de Chile. [*Exportación por código arancelario*](https://www.aduana.cl/exportacion-por-codigo-arancelario/aduana/2018-12-14/095532.html) y [*Exportación por productos*](https://www.aduana.cl/exportacion-por-productos/aduana/2020-04-02/091449.html). Descarga del 22 de diciembre de 2026.
+- Banco Mundial. [*Commodity Price Data (The Pink Sheet)*](https://www.worldbank.org/en/research/commodity-markets), precios mensuales. Descarga del 23 de diciembre de 2026.
+- Banco Central de Chile. *Base de Datos Estadísticos*, [índices de precio](https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_BDP/MN_BDP42/BP6M_IND_EXPORT_CR2018_B) y de [valor](https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_BDP/MN_BDP42/BP6M_INV_EXPORT_A_CR2018_B) de exportaciones, 2018 = 100. Descarga del 23 de diciembre de 2026.
+
 **Versión de los datos.** `manifest/descargas.csv` registra la dirección, la fecha de descarga, el tamaño y la huella SHA-256 de cada archivo. Aduanas reemplaza sus archivos cuando los corrige. Si una huella cambia, el proceso conserva ambas versiones y los resultados pueden variar.
 
 **Declaración para el artículo.** "Los datos de exportaciones son públicos y provienen del Servicio Nacional de Aduanas de Chile. Los archivos originales no se redistribuyen, porque su sitio reserva los derechos. El repositorio contiene el código que los descarga, la huella de cada archivo usado y las tablas agregadas."
@@ -38,18 +45,18 @@ make replica   # réplica independiente, después de make descargar
 |---|---|---|---|
 | `make descargar` | `descarga.py`, `enlaces.py`, `esquemas.py` | Archivos originales en `data/crudos/` | Según la conexión (117 MB) |
 | `make externas` | `externas.py` | Series del Banco Mundial y del Banco Central | Según la conexión |
-| `make referencias` | `referencias.py` | Códigos, clasificadores y tablas oficiales | [[referencias]] |
-| `make piloto` | `resultados.py`, `celdas.py`, `ivu.py` | Prueba inicial 2023–2024 | [[piloto]] |
-| `make serie` | `limpieza.py`, `atipicos.py`, `validacion.py`, `conciliacion.py`, `cobertura.py` | Base limpia, registros atípicos y conciliación | [[serie]] |
-| `make indices` | `indices.py`, `familias.py`, `cobre.py` | Índices, descomposición y variantes | [[indices]] |
-| `make informe` | `informe.py`, `tablero.py`, `graficos.py`, Quarto | Tablas publicadas e `informe/informe.html` | [[informe]] |
+| `make referencias` | `referencias.py` | Códigos, clasificadores y tablas oficiales | 11 s |
+| `make piloto` | `resultados.py`, `celdas.py`, `ivu.py` | Prueba inicial 2023–2024 | 9 s |
+| `make serie` | `limpieza.py`, `atipicos.py`, `validacion.py`, `conciliacion.py`, `cobertura.py` | Base limpia, registros atípicos y conciliación | 51 s |
+| `make indices` | `indices.py`, `familias.py`, `cobre.py` | Índices, descomposición y variantes | 2 min 22 s |
+| `make informe` | `informe.py`, `tablero.py`, `graficos.py`, Quarto | Tablas publicadas e `informe/informe.html` | 4 s |
 | `make replica` | `replica/replica.py` | Comparación con lo publicado | 1 minuto |
 
-Los programas están en `src/expochile/` y las consultas, en `sql/`. `informe/datos/SHA256SUMS` permite comprobar que una corrida da los mismos archivos.
+Los tiempos se midieron el 23 de diciembre de 2026 en un clon limpio, con los archivos originales ya descargados, en un equipo de 8 núcleos. Los programas están en `src/expochile/` y las consultas, en `sql/`. `informe/datos/SHA256SUMS` permite comprobar que una corrida da los mismos archivos.
 
 ## 4. Origen de cada cuadro y figura
 
-Todos salen de `src/expochile/informe.py` (cuadros) y `src/expochile/graficos.py` (figuras), a partir de las tablas de `informe/datos/`.
+Todos usan las tablas de `informe/datos/`. Los cuadros los escribe `src/expochile/informe.py`; las figuras, `src/expochile/graficos.py`, y el tablero, `src/expochile/tablero.py` con `informe/tablero.js`.
 
 | Elemento del informe | Tabla de origen | Paso que la calcula |
 |---|---|---|

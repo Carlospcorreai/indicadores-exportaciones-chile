@@ -7,7 +7,7 @@ La hizo Claude (Anthropic) por encargo de Carlos Correa Iñiguez. Es el mismo as
 ## 1. Conclusión
 
 - **La respuesta en dólares se sostiene en cobre.** El valor unitario domina en las 17 variantes y desde cualquier año de inicio.
-- **En no cobre se sostiene la mitad.** La cantidad domina en todas las variantes. El signo del efecto valor unitario depende de la fórmula y su índice de 2025 queda entre 98,7 y 109,5.
+- **En no cobre se sostiene la mitad.** La cantidad domina en todas las variantes y al partir de cualquier año entre 2012 y 2019. El signo del efecto valor unitario depende de la fórmula y su índice de 2025 queda entre 98,7 y 109,5.
 - **En el total, el orden es una característica del período elegido.** La cantidad supera al valor unitario al partir de 2012. Desde cualquier año entre 2013 y 2021 pesa más el valor unitario.
 - **El cálculo se puede repetir.** Una réplica escrita solo desde la metodología, sin las librerías del proyecto, da los mismos efectos hasta el centavo de dólar.
 - **Falta para enviarlo a una revista:** el manuscrito y las decisiones de la sección 5, que corresponden al autor.
@@ -28,14 +28,15 @@ La hizo Claude (Anthropic) por encargo de Carlos Correa Iñiguez. Es el mismo as
 | 10 | El oro y los concentrados se miden en kilos, sin su contenido de metal. En 2014, el código 71081200 exportó 325 toneladas a US$ 3.496 por kilo, menos de un décimo del precio del oro | Media | Declarado. Sin oro, el índice de no cobre en 2025 es 106,2 |
 | 11 | Los totales oficiales incluyen 18 registros inverosímiles por US$ 3.213 MM, uno de ellos de US$ 1.208 MM en 2016 | Media | Declarado. Se muestra el total sin ellos (`docs/serie_2012_2026.md`, sección 2) |
 | 12 | 48 registros de cátodos hacia China, de 2019 a 2021, valen entre 24% y 42% de lo habitual (US$ 186 MM). Pueden ser otro producto mal clasificado | Baja | Excluidos por la regla. Sin confirmar con Aduanas |
-| 13 | Los cuadros del documento de resultados se copiaban a mano | Baja | Corregido. Una prueba exige que sean los que genera el programa |
-| 14 | Los filtros que usa el Banco Central se citan desde el resumen de su Estudio N.° 59, porque el documento completo no se pudo leer | Baja | Pendiente |
+| 13 | Los cuadros del documento de resultados se copiaban a mano | Baja | Corregido. Una prueba exige que correspondan a las tablas publicadas |
+| 14 | Los filtros del índice del Banco Central se citan desde el resumen de su Estudio N.° 59, porque el documento completo no se pudo leer | Baja | En parte. Otra fuente del Banco confirma la fórmula (Moya, 2009). Faltan los filtros |
 
 ## 3. Verificaciones
 
 | Qué se revisó | Resultado |
 |---|---|
 | Réplica independiente (`make replica`) | Lee los archivos originales y usa solo la biblioteca estándar de Python. Los 280 efectos difieren menos de un centavo de dólar y los 280 índices, solo en el redondeo del sexto decimal |
+| Clon limpio | Desde los archivos ya descargados, todas las tablas y el informe salen idénticos, byte a byte. La descarga no se repitió |
 | Cálculo anterior a la regla | La variante "con todos los registros" reproduce lo publicado antes, con una diferencia relativa máxima de 5 en un billón |
 | Totales oficiales | 2024 y 2025 coinciden por código y mes. Las diferencias de los demás años están en `docs/serie_2012_2026.md`, sección 3 |
 | Fórmulas | Reproducen las tablas 6.2, 23.14 y 23.16 del manual del FMI |
@@ -59,7 +60,7 @@ La hizo Claude (Anthropic) por encargo de Carlos Correa Iñiguez. Es el mismo as
 
 ## 4. Registro de decisiones
 
-El historial de git guarda cada criterio en un commit anterior al del resultado.
+Los criterios del cálculo principal quedaron en un commit anterior al de sus resultados. Las fechas son las del repositorio local: los commits se subieron a GitHub cuando los resultados de su etapa ya existían, así que no hay un registro externo de ese orden. En una próxima etapa conviene subir los criterios antes de calcular.
 
 | Fecha | Decisión | Qué se conocía | Commit |
 |---|---|---|---|
@@ -78,7 +79,7 @@ Las decisiones tomadas con resultados a la vista no cambian el cálculo principa
 3. **Datos de Aduanas.** Su sitio reserva los derechos, así que el repositorio no los incluye. Conviene pedir autorización o una aclaración formal, porque muchas revistas exigen depositar los datos o explicar cómo obtenerlos. `docs/replicacion.md` trae una declaración de disponibilidad.
 4. **Depósito permanente.** Un DOI para el código y las tablas agregadas, por ejemplo en Zenodo.
 5. **Deflactor.** Elegir un índice de inflación internacional y agregar los resultados en dólares constantes. Es la observación más probable de un revisor.
-6. **Estudio N.° 59 del Banco Central.** Leer el documento completo y confirmar los filtros.
-7. **Concentrados.** Consultar al Banco Central o a Cochilco por la diferencia con su índice.
+6. **Documentos del Banco Central.** Leer completo el [Estudio N.° 59](https://www.bcentral.cl/contenido/-/details/estudio-economico-estadistico-n-59) y confirmar los filtros. Leer también su nota sobre las [diferencias con las cifras de Aduanas](https://www.bcentral.cl/w/publicaciones/estadistica/bdp-fuentes-y-metodos-2026/1-medicion-del-comercio-exterior-de-bienes-diferencias-entre-cifras-del-bcch-y-aduanas) y su recuadro de noviembre de 2026 sobre la [valorización del cobre](https://www.bcentral.cl/documents/33528/2546144/BDP_20261811__Recuadro_Valorizaci%C3%B3n_cobre_fruta.pdf/9a65e52c-ec4b-42a3-e07d-d970de2d2347?t=1795026941335). El sitio no permitió leerlos de forma automática.
+7. **Concentrados.** Si esos documentos no explican la diferencia con el índice del Banco Central, consultar al Banco o a Cochilco.
 8. **Revisión externa.** Una persona ajena al proyecto debería repetir el cálculo y revisar los supuestos.
 9. **Declaraciones.** ORCID, financiamiento, conflictos de interés, contribuciones y uso de inteligencia artificial. Para esta última, el autor puede partir de este borrador y ajustarlo a lo que hizo: "El código, los documentos y la auditoría se prepararon con ayuda de Claude (Anthropic). El autor definió la pregunta, aprobó la metodología y asume la responsabilidad por el contenido".

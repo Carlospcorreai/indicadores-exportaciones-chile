@@ -270,7 +270,7 @@ La prueba se limitó a las familias n a n el 23 de diciembre de 2026, antes de c
 
 La comparación directa importa porque el precio del cobre sube y baja, y encadenar no es apropiado cuando los precios oscilan (§16.85). Si la distancia es grande, se publican ambas series y se explica.
 
-**Banco Central de Chile.** Publica IVU trimestrales de exportaciones, calculados con registros de Aduanas mediante un Laspeyres de base móvil empalmado ([Estudio Económico Estadístico N.° 59](https://www.bcentral.cl/contenido/-/details/estudio-economico-estadistico-n-59)). Según ese estudio, las exportaciones se calculan por ítem arancelario, y el cobre y la fruta quedan exentos de algunos filtros. Las diferencias de fórmula, celda y filtros impiden esperar una coincidencia exacta. Para acercar la comparación se calcula también un Laspeyres por código, sin país ni celdas atípicas.
+**Banco Central de Chile.** Publica IVU trimestrales de exportaciones, calculados con registros de Aduanas mediante un Laspeyres de base móvil empalmado ([Estudio Económico Estadístico N.° 59](https://www.bcentral.cl/contenido/-/details/estudio-economico-estadistico-n-59)). Una presentación del propio Banco confirma esa fórmula y agrega que la cantidad se obtiene por residuo (Moya, 2009). Según el estudio, las exportaciones se calculan por ítem arancelario, y el cobre y la fruta quedan exentos de algunos filtros. Las diferencias de fórmula, celda y filtros impiden esperar una coincidencia exacta. Para acercar la comparación se calcula también un Laspeyres por código, sin país ni celdas atípicas.
 
 **Sensibilidades del índice**, de una en una, con la lista de la sección 12. Se presenta el rango de resultados junto a la estimación principal.
 
@@ -375,6 +375,7 @@ La variante "sin registros inverosímiles" se retiró: sus 18 registros quedan e
 - Diewert, W. E. (2005). "Index Number Theory Using Differences Rather Than Ratios". *American Journal of Economics and Sociology* 64(1), 311–360. [doi:10.1111/j.1536-7150.2005.00365.x](https://doi.org/10.1111/j.1536-7150.2005.00365.x).
 - Hidiroglou, M. A. y Berthelot, J.-M. (1986). "Statistical Editing and Imputation for Periodic Business Surveys". *Survey Methodology* 12, 73–83.
 - Hoaglin, D. C., Iglewicz, B. y Tukey, J. W. (1986). "Performance of Some Resistant Rules for Outlier Labeling". *Journal of the American Statistical Association* 81(396), 991–999. [doi:10.1080/01621459.1986.10478363](https://doi.org/10.1080/01621459.1986.10478363).
+- Moya, G. (2009). *Índices de Comercio Exterior*. Banco Central de Chile, presentación en el taller regional de la División de Estadística de las Naciones Unidas, Bogotá, 31 de marzo al 3 de abril de 2009. [PDF](https://unstats.un.org/UNSD/trade/WS%20Bogota09/Presentations/Item%2018%20-%20Chile.pdf).
 - Silver, M. (2010). "The Wrongs and Rights of Unit Value Indices". *Review of Income and Wealth* 56(s1), S206–S223. [doi:10.1111/j.1475-4991.2010.00391.x](https://doi.org/10.1111/j.1475-4991.2010.00391.x).
 - Tukey, J. W. (1977). *Exploratory Data Analysis*. Addison-Wesley.
 - Vartia, Y. O. (1976). "Ideal Log-Change Index Numbers". *Scandinavian Journal of Statistics* 3, 121–126.
