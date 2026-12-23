@@ -174,9 +174,9 @@ Los IVU siguen el *Export and Import Price Index Manual* del FMI (2009). El deta
 | **3. Serie 2012–2026 (terminada)** | Dos esquemas, familias arancelarias y conciliación anual | Todas las diferencias documentadas, incluido el −3,34% de 2020 |
 | **4. Valor unitario y cantidad (terminada)** | Fisher, LMDI y sensibilidad según `METODOLOGIA_IVU.md` | Las partes suman la variación total en cada año |
 | **5. Informe y documentos (terminada)** | Informe Quarto, README y metodología | `make all` reproduce todo desde cero |
-| **6. Publicación** | Revisión final y GitHub Pages | Tu autorización explícita antes de subir algo |
+| **6. Publicación (publicada)** | Revisión final y GitHub Pages | Tu autorización explícita antes de subir algo |
 
-El piloto está en `docs/piloto_2024.md`. La serie está en `docs/serie_2012_2026.md`. Los índices están en `docs/indices_2012_2026.md`. El informe se compone con `make informe`. La fase 6 requiere tu aprobación.
+El piloto está en `docs/piloto_2024.md`. La serie está en `docs/serie_2012_2026.md`. Los índices están en `docs/indices_2012_2026.md`. El informe se compone con `make informe`. El informe publicado está en https://carlospcorreai.github.io/indicadores-exportaciones-chile/
 
 ## 9. Validación y reproducibilidad
 
@@ -225,13 +225,10 @@ El piloto está en `docs/piloto_2024.md`. La serie está en `docs/serie_2012_202
 
 ## 12. Decisiones pendientes
 
-Para la fase 6: preparar, revisar y aprobar su detalle.
-
 Banco Central: sus condiciones permiten publicar y adaptar los datos citando la fuente, y piden estar registrado para utilizarlos. El autor ya está registrado (23 de diciembre de 2026), así que el contraste se mantiene.
 
 No bloquean el avance:
 - Consulta a OIRS sobre la reutilización de los datos: por ahora no se envía. La base y los archivos originales siguen sin publicarse.
-- Nombre del repositorio en GitHub. Propongo `indicadores-exportaciones-chile`.
 
 ## 13. Decisiones tomadas
 
@@ -244,7 +241,7 @@ No bloquean el avance:
 - **Fase 3:** aprobada y terminada el 23 de diciembre de 2026.
 - **Fase 4:** aprobada y terminada el 23 de diciembre de 2026. La respuesta principal cubre 2012–2025; 2025–2026 va aparte y es provisorio. Las series del Banco Mundial y del Banco Central se usan solo como contraste.
 - **Fase 5:** aprobada y terminada el 23 de diciembre de 2026. Los gráficos usan `matplotlib` y el contraste con el Banco Central va en el informe, con la atribución que exigen sus condiciones.
-- **Publicación:** repositorio público, código con licencia MIT y Carlos Correa Iñiguez como autor. Decidido el 23 de diciembre de 2026.
+- **Publicación:** repositorio público, código con licencia MIT y Carlos Correa Iñiguez como autor. Aprobada y realizada el 23 de diciembre de 2026.
 - **Criterios del IVU:** fijados antes de calcular el índice (`METODOLOGIA_IVU.md`, sección 11).
 - **Ajustes tardíos:** el archivo es el cálculo principal y las cifras oficiales revisadas son la sensibilidad (por código y mes en 2018–2021, por código y año en 2022–2024). Si difieren más de 1 punto, se muestran ambas. Aprobado el 23 de diciembre de 2026.
 - **Frecuencia:** trimestres para no cobre en 2012–2013 y 2013–2014, con el cálculo mensual como sensibilidad. El cobre es mensual. Aprobado el 23 de diciembre de 2026.
@@ -252,19 +249,13 @@ No bloquean el avance:
 - **Registros inverosímiles:** la cifra oficial es la principal y al lado se muestra el total sin los registros marcados. Aprobado el 23 de diciembre de 2026.
 - **No cobre:** se muestra siempre con y sin atípicos, y con el litio como subíndice propio. Aprobado el 23 de diciembre de 2026.
 
-La fase 6 es una propuesta sujeta a tu aprobación.
-
 ## 14. Preguntas pendientes
-
-**Para ti**
-1. ¿Preparo el detalle de la fase 6?
-2. ¿Te sirve `indicadores-exportaciones-chile` como nombre del repositorio?
 
 **Por resolver con los datos**
 1. ¿Cuánto cambia el efecto valor unitario de 2025 cuando Aduanas publique sus cifras revisadas?
 
 ## 15. Próximo paso
 
-Preparar el detalle de la fase 6: revisión final y publicación.
+Cuando Aduanas publique un mes nuevo: ejecutar `make actualizar`, revisar el informe y publicarlo con `make publicar`.
 
-Estado al 23 de diciembre de 2026: metodología de los IVU aprobada; fases 0 a 5 terminadas; fase 6 sin aprobar. Los datos de Aduanas están en `data/`, fuera de git.
+Estado al 23 de diciembre de 2026: metodología de los IVU aprobada; fases 0 a 5 terminadas e informe publicado (fase 6). Los datos de Aduanas están en `data/`, fuera de git.
