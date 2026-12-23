@@ -1,6 +1,7 @@
 ---
 title: "Precio y cantidad en las exportaciones de Chile, 2012–2026"
 subtitle: "Cuánto del crecimiento se debe a cada uno, en cobre y en no cobre"
+author: "Carlos Correa Iñiguez"
 engine: markdown
 format:
   html:

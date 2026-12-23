@@ -1,3 +1,5 @@
 project:
   type: default
 lang: es
+language:
+  title-block-author-single: "Autor"

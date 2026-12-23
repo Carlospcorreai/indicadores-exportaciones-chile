@@ -3,6 +3,9 @@ name = "expochile"
 version = "0.1.0"
 description = "Indicadores de exportaciones de Chile con datos del Servicio Nacional de Aduanas"
 readme = "README.md"
+authors = [{ name = "Carlos Correa Iñiguez" }]
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.13,<3.14"
 dependencies = [
     "duckdb>=2.0",

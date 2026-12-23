@@ -1,5 +1,7 @@
 # Precio y cantidad en las exportaciones de Chile, 2012–2026
 
+Autor: Carlos Correa Iñiguez
+
 **Pregunta:** ¿cuánto del crecimiento exportador se debe a precio y cuánto a cantidad, en cobre y no cobre?
 
 **Respuesta para 2012–2025:** el cobre creció sobre todo por valor unitario, la aproximación al precio que permiten estos datos (87% del aumento). Las demás exportaciones crecieron sobre todo por cantidad (71%). En el total, ambos efectos pesan parecido.
@@ -60,3 +62,7 @@ El informe queda en `informe/informe.html`. La primera descarga es de unos 117 M
 Los archivos de Aduanas quedan en `data/`, fuera del repositorio, porque su sitio reserva los derechos. El repositorio incluye solo tablas agregadas, en `informe/datos/`.
 
 El precio del cobre viene de *Commodity Price Data (The Pink Sheet)*, del Banco Mundial, con licencia CC BY 4.0. Los índices de contraste vienen de la Base de Datos Estadísticos, propiedad del Banco Central de Chile; las comparaciones calculadas con ellos son responsabilidad exclusiva de este proyecto.
+
+## Licencia
+
+El código tiene licencia [MIT](LICENSE). Los datos de origen conservan las condiciones de Aduanas, el Banco Mundial y el Banco Central.

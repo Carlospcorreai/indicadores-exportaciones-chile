@@ -1,6 +1,6 @@
 # Plan: indicadores de exportaciones de Chile con datos de Aduanas
 
-Carpeta del proyecto: `/Users/ccorreai/Documents/indicadores-exportaciones-chile` (repositorio git local, sin copia remota).
+Autor: Carlos Correa Iñiguez. Repositorio git local, todavía sin copia remota.
 
 ## Contexto
 
@@ -230,9 +230,8 @@ Para la fase 6: preparar, revisar y aprobar su detalle.
 Antes de publicar: decidir si te registras en la Base de Datos Estadísticos del Banco Central. Sus condiciones permiten publicar y adaptar los datos citando la fuente, y piden estar registrado para utilizarlos.
 
 No bloquean el avance:
-- Si envías la consulta a OIRS sobre reutilización de los datos. Puedo redactarla.
-- Licencia del código. Propongo MIT.
-- Nombre y visibilidad del repositorio en GitHub, en la fase 6.
+- Consulta a OIRS sobre la reutilización de los datos: por ahora no se envía. La base y los archivos originales siguen sin publicarse.
+- Nombre del repositorio en GitHub. Propongo `indicadores-exportaciones-chile`.
 
 ## 13. Decisiones tomadas
 
@@ -245,6 +244,7 @@ No bloquean el avance:
 - **Fase 3:** aprobada y terminada el 23 de diciembre de 2026.
 - **Fase 4:** aprobada y terminada el 23 de diciembre de 2026. La respuesta principal cubre 2012–2025; 2025–2026 va aparte y es provisorio. Las series del Banco Mundial y del Banco Central se usan solo como contraste.
 - **Fase 5:** aprobada y terminada el 23 de diciembre de 2026. Los gráficos usan `matplotlib` y el contraste con el Banco Central va en el informe, con la atribución que exigen sus condiciones.
+- **Publicación:** repositorio público, código con licencia MIT y Carlos Correa Iñiguez como autor. Decidido el 23 de diciembre de 2026.
 - **Criterios del IVU:** fijados antes de calcular el índice (`METODOLOGIA_IVU.md`, sección 11).
 - **Ajustes tardíos:** el archivo es el cálculo principal y las cifras oficiales revisadas son la sensibilidad (por código y mes en 2018–2021, por código y año en 2022–2024). Si difieren más de 1 punto, se muestran ambas. Aprobado el 23 de diciembre de 2026.
 - **Frecuencia:** trimestres para no cobre en 2012–2013 y 2013–2014, con el cálculo mensual como sensibilidad. El cobre es mensual. Aprobado el 23 de diciembre de 2026.
@@ -258,9 +258,7 @@ La fase 6 es una propuesta sujeta a tu aprobación.
 
 **Para ti**
 1. ¿Preparo el detalle de la fase 6?
-2. ¿Quieres consultar a Aduanas (OIRS) sobre la reutilización de los datos?
-3. ¿Te sirve la licencia MIT para el código?
-4. ¿Qué nombre y visibilidad tendrá el repositorio en GitHub? Se puede decidir en la fase 6.
+2. ¿Te sirve `indicadores-exportaciones-chile` como nombre del repositorio?
 
 **Por resolver con los datos**
 1. ¿Cuánto cambia el efecto valor unitario de 2025 cuando Aduanas publique sus cifras revisadas?
