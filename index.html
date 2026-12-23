@@ -3112,7 +3112,8 @@ table td:first-child, table th:first-child { min-width: 5.5rem; }
 .tb-tabla th, .tb-tabla td { text-align: right; padding: .35rem .5rem; border-bottom: 1px solid #e6e6e6; font-weight: 400; }
 .tb-tabla thead th { position: sticky; top: 0; background: #fff; font-weight: 600; z-index: 1; }
 .tb-tabla th:first-child { text-align: left; }
-.tb-ranking thead button { border: 0; background: none; padding: 0; font: inherit; color: inherit; }
+.tb-ranking thead th { white-space: normal; vertical-align: bottom; }
+.tb-ranking thead button { border: 0; background: none; padding: 0; font: inherit; color: inherit; text-align: inherit; }
 .tb-barra { position: relative; min-width: 8rem; }
 .tb-barra i { position: absolute; left: .4rem; top: calc(50% - .5rem); height: 1rem; width: calc((100% - 5rem) * var(--parte)); background: #f2c667; border-radius: 0 3px 3px 0; }
 .tb-barra span { position: relative; }
@@ -3143,8 +3144,8 @@ table td:first-child, table th:first-child { min-width: 5.5rem; }
 .tb-filtros[aria-expanded="true"] + .tb-panel { display: block; }
 .tb-cobre .tb-filtros { display: none; }
 .tb-cobre .tb-panel { display: block; order: 2; }
-.tb-pestanas { gap: .9rem; }
-.tb-pestanas button { white-space: nowrap; font-size: .9rem; }
+.tb-pestanas { gap: .6rem; justify-content: space-between; }
+.tb-pestanas button { white-space: nowrap; font-size: .86rem; }
 .tb-largo { display: none; }
 .tb-breve { display: inline; }
 .tb-meses tr { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; border-bottom: 1px solid #e6e6e6; }
@@ -3152,11 +3153,12 @@ table td:first-child, table th:first-child { min-width: 5.5rem; }
 .tb .tb-meses td:last-child { grid-column: 1 / -1; min-width: 0; padding-top: 0; color: #666; }
 .tb .tb-meses thead th { white-space: normal; }
 .tb-meses thead th:last-child { display: none; }
-.tb-ranking td:nth-child(2), .tb-ranking th:nth-child(2) { display: none; }
+
+.tb-ranking :is(td, th):is(:nth-child(3), :nth-child(6)) { display: none; }
+.tb-ranking table, .tb-ranking .tb-enlace { font-size: .78rem; }
+.tb-ranking :is(td, th) { padding: .35rem .2rem !important; }
 .tb-lista { max-height: 12rem; }
 .tb-tabla th, .tb-tabla td { white-space: normal; padding: .35rem .3rem; }
-.tb-barra { min-width: 0; }
-.tb-barra i { display: none; }
 .tb-cifras strong { font-size: 1.08rem; }
 }
 </style>
@@ -3170,8 +3172,8 @@ table td:first-child, table th:first-child { min-width: 5.5rem; }
     <h2 id="toc-title">Contenido</h2>
    
   <ul>
-  <li><a href="#tablero-de-exportaciones-reales" id="toc-tablero-de-exportaciones-reales" class="nav-link active" data-scroll-target="#tablero-de-exportaciones-reales">Tablero de exportaciones reales</a></li>
-  <li><a href="#exportaciones" id="toc-exportaciones" class="nav-link" data-scroll-target="#exportaciones">Exportaciones</a></li>
+  <li><a href="#tablero-exportaciones" id="toc-tablero-exportaciones" class="nav-link active" data-scroll-target="#tablero-exportaciones">Tablero: dólares FOB y valor deflactado</a></li>
+  <li><a href="#dólares-fob-y-valor-deflactado-20122025" id="toc-dólares-fob-y-valor-deflactado-20122025" class="nav-link" data-scroll-target="#dólares-fob-y-valor-deflactado-20122025">Dólares FOB y valor deflactado, 2012–2025</a></li>
   <li><a href="#descomposición-del-crecimiento-20122025" id="toc-descomposición-del-crecimiento-20122025" class="nav-link" data-scroll-target="#descomposición-del-crecimiento-20122025">Descomposición del crecimiento, 2012–2025</a></li>
   <li><a href="#cobre-refinado-y-concentrados" id="toc-cobre-refinado-y-concentrados" class="nav-link" data-scroll-target="#cobre-refinado-y-concentrados">Cobre: refinado y concentrados</a>
   <ul class="collapse">
@@ -3218,23 +3220,92 @@ table td:first-child, table th:first-child { min-width: 5.5rem; }
 
 <div class="respuesta">
 <p>Entre 2012 y 2025, las exportaciones de cobre crecieron sobre todo por precio y las demás, por cantidad.</p>
-<p>En cobre, el valor unitario explica 87% del aumento. En no cobre, la cantidad explica 70%. En el total, ambos pesan parecido, pero el orden depende del año de inicio.</p>
+<p>En dólares FOB, el cobre creció 30% y las demás exportaciones, 45%. Deflactado por su valor unitario, el cobre creció 6% y las demás, entre 32% y 46% según el cálculo.</p>
+<p>Al repartir los dólares, el valor unitario explica 87% del aumento del cobre, y la cantidad, 70% del aumento de las demás. En el total, ambos pesan parecido, pero el orden depende del año de inicio.</p>
 </div>
 <p>“Precio” se aproxima aquí con el valor unitario: dólares por kilo u otra unidad, para el mismo producto, país de destino y mes. El valor unitario también cambia con la calidad, la ley del mineral y la mezcla de productos. Los montos están en dólares corrientes, así que el efecto del valor unitario incluye la inflación internacional. El cálculo describe el aumento y no identifica sus causas.</p>
-<section id="tablero-de-exportaciones-reales" class="level2 page-columns page-full">
-<h2 class="anchored" data-anchor-id="tablero-de-exportaciones-reales">Tablero de exportaciones reales</h2>
-<p>El valor real es el valor nominal dividido por el índice de valor unitario (IVU) de los productos elegidos. Muestra cuánto cambió la cantidad exportada, medida en dólares de un mismo año.</p>
+<section id="tablero-exportaciones" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="tablero-exportaciones">Tablero: dólares FOB y valor deflactado</h2>
+<p>Cada producto o grupo aparece en dólares FOB y deflactado por su índice de valor unitario (IVU). El valor deflactado muestra cuánto cambió el volumen exportado, a precios de un mismo año.</p>
 <div class="column-page">
 <div id="tablero"><p>El tablero necesita JavaScript. Los datos están en la carpeta informe/datos del repositorio.</p></div>
 </div>
 </section>
-<section id="exportaciones" class="level2">
-<h2 class="anchored" data-anchor-id="exportaciones">Exportaciones</h2>
-<p>El total pasó de US$ 78.880 millones en 2012 a US$ 108.073 millones en 2025. Entre enero y noviembre de 2026 suma US$ 123.066 millones, 26% más que en los mismos meses de 2025.</p>
+<section id="dólares-fob-y-valor-deflactado-20122025" class="level2">
+<h2 class="anchored" data-anchor-id="dólares-fob-y-valor-deflactado-20122025">Dólares FOB y valor deflactado, 2012–2025</h2>
+<p>El valor deflactado divide los dólares FOB de cada año por el índice de valor unitario del grupo. Con 2012 como base, estima cuánto valdría lo exportado cada año con los valores unitarios de 2012.</p>
+<p>El total pasó de US$ 78.880 millones en 2012 a US$ 108.073 millones en 2025, 37% más. Deflactado, llega a US$ 97.831 millones, 24% más.</p>
+<div class="ancho-tabla">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">US$ MM</th>
+<th style="text-align: right;">Cobre</th>
+<th style="text-align: right;">No cobre</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Dólares FOB, 2012</td>
+<td style="text-align: right;">41.756</td>
+<td style="text-align: right;">37.125</td>
+<td style="text-align: right;">78.880</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Dólares FOB, 2025</td>
+<td style="text-align: right;">54.384</td>
+<td style="text-align: right;">53.689</td>
+<td style="text-align: right;">108.073</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Cambio en dólares FOB</strong></td>
+<td style="text-align: right;"><strong>30%</strong></td>
+<td style="text-align: right;"><strong>45%</strong></td>
+<td style="text-align: right;"><strong>37%</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Índice de valor unitario, 2025 (2012 = 100)</td>
+<td style="text-align: right;">122,8</td>
+<td style="text-align: right;">98,7</td>
+<td style="text-align: right;">110,5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Valor deflactado, 2025</td>
+<td style="text-align: right;">44.281</td>
+<td style="text-align: right;">54.370</td>
+<td style="text-align: right;">97.831</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Cambio deflactado</strong></td>
+<td style="text-align: right;"><strong>6%</strong></td>
+<td style="text-align: right;"><strong>46%</strong></td>
+<td style="text-align: right;"><strong>24%</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Rango según el cálculo</td>
+<td style="text-align: right;">6% a 7%</td>
+<td style="text-align: right;">32% a 46%</td>
+<td style="text-align: right;">17% a 24%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Con todos los registros</td>
+<td style="text-align: right;">6%</td>
+<td style="text-align: right;">−1%</td>
+<td style="text-align: right;">−6%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>El rango reúne cinco cálculos: tres fórmulas encadenadas, la comparación directa entre 2012 y 2025 y el índice sin celdas atípicas.</p>
+<ul>
+<li><strong>Cobre.</strong> La mayor parte del aumento en dólares desaparece al deflactar. El valor deflactado se mantuvo entre US$ 42 y 47 mil millones en todo el período.</li>
+<li><strong>No cobre.</strong> El aumento se mantiene al deflactar, porque el índice de valor unitario cambió poco. Su tamaño es menos preciso: el cálculo principal da 46% y los otros cuatro, entre 32% y 36%. Con todos los registros el cambio sería −1%, por las cantidades imposibles que excluye la <a href="#registros-atípicos">regla de registros atípicos</a>.</li>
+</ul>
 <div class="figura">
-<p><span class="fig-titulo">Exportaciones de cobre y no cobre</span></p>
-<p><span class="fig-unidad">Miles de millones de US$ corrientes, FOB. El último punto cubre enero a noviembre de 2026</span></p>
-<p><span class="ancha"><svg id="svg_9089734dd3c462b73256" role="img" aria-label="Dos líneas, 2012 a 2026. Cobre baja hasta 2016 y sube desde 2020. No cobre se mantiene estable hasta 2021 y da un salto en 2022." alt="Dos líneas, 2012 a 2026. Cobre baja hasta 2016 y sube desde 2020. No cobre se mantiene estable hasta 2021 y da un salto en 2022." width="531.08533pt" height="244.361156pt" viewBox="0 0 531.08533 244.361156">
+<p><span class="fig-titulo">Exportaciones en dólares FOB y deflactadas por su valor unitario</span></p>
+<p><span class="fig-unidad">Miles de millones de US$. El valor deflactado usa valores unitarios de 2012. El punto suelto cubre enero a noviembre de 2026</span></p>
+<p><span class="ancha"><svg id="svg_bedee545a0b91379fce0" role="img" aria-label="Dos paneles con líneas de 2012 a 2026. En cobre, los dólares FOB bajan hasta 2016 y saltan en 2021, mientras el valor deflactado casi no cambia. En no cobre, ambas medidas suben y terminan 2025 casi iguales. Con los registros atípicos, el valor deflactado de no cobre se dispara en 2020 y se desploma en 2021." alt="Dos paneles con líneas de 2012 a 2026. En cobre, los dólares FOB bajan hasta 2016 y saltan en 2021, mientras el valor deflactado casi no cambia. En no cobre, ambas medidas suben y terminan 2025 casi iguales. Con los registros atípicos, el valor deflactado de no cobre se dispara en 2020 y se desploma en 2021." width="523.789318pt" height="244.8pt" viewBox="0 0 523.789318 244.8">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
@@ -3251,246 +3322,380 @@ table td:first-child, table th:first-child { min-width: 5.5rem; }
  <defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="svg_9089734dd3c462b73256_figure_1">
-  <g id="svg_9089734dd3c462b73256_patch_1">
-   <path d="M 0 244.361156 
-L 531.08533 244.361156 
-L 531.08533 0 
+ <g id="svg_bedee545a0b91379fce0_figure_1">
+  <g id="svg_bedee545a0b91379fce0_patch_1">
+   <path d="M 0 244.8 
+L 523.789318 244.8 
+L 523.789318 0 
 L 0 0 
 z
 " style="fill: #ffffff" />
   </g>
-  <g id="svg_9089734dd3c462b73256_axes_1">
-   <g id="svg_9089734dd3c462b73256_patch_2">
-    <path d="M 22.325 223.761156 
-L 527.48533 223.761156 
-L 527.48533 8.84922 
-L 22.325 8.84922 
+  <g id="svg_bedee545a0b91379fce0_axes_1">
+   <g id="svg_bedee545a0b91379fce0_patch_2">
+    <path d="M 22.325 224.2 
+L 247.591455 224.2 
+L 247.591455 17.578359 
+L 22.325 17.578359 
 z
 " style="fill: #ffffff" />
    </g>
-   <g id="svg_9089734dd3c462b73256_matplotlib.axis_1">
-    <g id="svg_9089734dd3c462b73256_xtick_1">
-     <g id="svg_9089734dd3c462b73256_line2d_1"></g>
-     <g id="svg_9089734dd3c462b73256_text_1">
-      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: middle; fill: #666666" x="40.694467" y="238.358812" transform="rotate(-0 40.694467 238.358812)">2012</text>
+   <g id="svg_bedee545a0b91379fce0_matplotlib.axis_1">
+    <g id="svg_bedee545a0b91379fce0_xtick_1">
+     <g id="svg_bedee545a0b91379fce0_line2d_1"></g>
+     <g id="svg_bedee545a0b91379fce0_text_1">
+      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: middle; fill: #666666" x="29.016083" y="238.797656" transform="rotate(-0 29.016083 238.797656)">2012</text>
      </g>
     </g>
-    <g id="svg_9089734dd3c462b73256_xtick_2">
-     <g id="svg_9089734dd3c462b73256_line2d_2"></g>
-     <g id="svg_9089734dd3c462b73256_text_2">
-      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: middle; fill: #666666" x="101.926022" y="238.358812" transform="rotate(-0 101.926022 238.358812)">2014</text>
+    <g id="svg_bedee545a0b91379fce0_xtick_2">
+     <g id="svg_bedee545a0b91379fce0_line2d_2"></g>
+     <g id="svg_bedee545a0b91379fce0_text_2">
+      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: middle; fill: #666666" x="107.078716" y="238.797656" transform="rotate(-0 107.078716 238.797656)">2019</text>
      </g>
     </g>
-    <g id="svg_9089734dd3c462b73256_xtick_3">
-     <g id="svg_9089734dd3c462b73256_line2d_3"></g>
-     <g id="svg_9089734dd3c462b73256_text_3">
-      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: middle; fill: #666666" x="163.157577" y="238.358812" transform="rotate(-0 163.157577 238.358812)">2016</text>
-     </g>
-    </g>
-    <g id="svg_9089734dd3c462b73256_xtick_4">
-     <g id="svg_9089734dd3c462b73256_line2d_4"></g>
-     <g id="svg_9089734dd3c462b73256_text_4">
-      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: middle; fill: #666666" x="224.389132" y="238.358812" transform="rotate(-0 224.389132 238.358812)">2018</text>
-     </g>
-    </g>
-    <g id="svg_9089734dd3c462b73256_xtick_5">
-     <g id="svg_9089734dd3c462b73256_line2d_5"></g>
-     <g id="svg_9089734dd3c462b73256_text_5">
-      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: middle; fill: #666666" x="285.620687" y="238.358812" transform="rotate(-0 285.620687 238.358812)">2020</text>
-     </g>
-    </g>
-    <g id="svg_9089734dd3c462b73256_xtick_6">
-     <g id="svg_9089734dd3c462b73256_line2d_6"></g>
-     <g id="svg_9089734dd3c462b73256_text_6">
-      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: middle; fill: #666666" x="346.852242" y="238.358812" transform="rotate(-0 346.852242 238.358812)">2022</text>
-     </g>
-    </g>
-    <g id="svg_9089734dd3c462b73256_xtick_7">
-     <g id="svg_9089734dd3c462b73256_line2d_7"></g>
-     <g id="svg_9089734dd3c462b73256_text_7">
-      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: middle; fill: #666666" x="408.083797" y="238.358812" transform="rotate(-0 408.083797 238.358812)">2024</text>
-     </g>
-    </g>
-    <g id="svg_9089734dd3c462b73256_xtick_8">
-     <g id="svg_9089734dd3c462b73256_line2d_8"></g>
-     <g id="svg_9089734dd3c462b73256_text_8">
-      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: middle; fill: #666666" x="469.315352" y="238.358812" transform="rotate(-0 469.315352 238.358812)">2026</text>
+    <g id="svg_bedee545a0b91379fce0_xtick_3">
+     <g id="svg_bedee545a0b91379fce0_line2d_3"></g>
+     <g id="svg_bedee545a0b91379fce0_text_3">
+      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: middle; fill: #666666" x="185.141349" y="238.797656" transform="rotate(-0 185.141349 238.797656)">2026</text>
      </g>
     </g>
    </g>
-   <g id="svg_9089734dd3c462b73256_matplotlib.axis_2">
-    <g id="svg_9089734dd3c462b73256_ytick_1">
-     <g id="svg_9089734dd3c462b73256_line2d_9">
-      <path d="M 22.325 223.761156 
-L 527.48533 223.761156 
-" clip-path="url(#svg_9089734dd3c462b73256_p691dee7c5e)" style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linecap: round" />
+   <g id="svg_bedee545a0b91379fce0_matplotlib.axis_2">
+    <g id="svg_bedee545a0b91379fce0_ytick_1">
+     <g id="svg_bedee545a0b91379fce0_line2d_4">
+      <path d="M 22.325 224.2 
+L 247.591455 224.2 
+" clip-path="url(#svg_bedee545a0b91379fce0_p5d5bec9759)" style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linecap: round" />
      </g>
-     <g id="svg_9089734dd3c462b73256_line2d_10"></g>
-     <g id="svg_9089734dd3c462b73256_text_9">
-      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: end; fill: #666666" x="16.325" y="227.559984" transform="rotate(-0 16.325 227.559984)">0</text>
-     </g>
-    </g>
-    <g id="svg_9089734dd3c462b73256_ytick_2">
-     <g id="svg_9089734dd3c462b73256_line2d_11">
-      <path d="M 22.325 192.1211 
-L 527.48533 192.1211 
-" clip-path="url(#svg_9089734dd3c462b73256_p691dee7c5e)" style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linecap: round" />
-     </g>
-     <g id="svg_9089734dd3c462b73256_line2d_12"></g>
-     <g id="svg_9089734dd3c462b73256_text_10">
-      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: end; fill: #666666" x="16.325" y="195.919928" transform="rotate(-0 16.325 195.919928)">10</text>
+     <g id="svg_bedee545a0b91379fce0_line2d_5"></g>
+     <g id="svg_bedee545a0b91379fce0_text_4">
+      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: end; fill: #666666" x="16.325" y="227.998828" transform="rotate(-0 16.325 227.998828)">0</text>
      </g>
     </g>
-    <g id="svg_9089734dd3c462b73256_ytick_3">
-     <g id="svg_9089734dd3c462b73256_line2d_13">
-      <path d="M 22.325 160.481044 
-L 527.48533 160.481044 
-" clip-path="url(#svg_9089734dd3c462b73256_p691dee7c5e)" style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linecap: round" />
+    <g id="svg_bedee545a0b91379fce0_ytick_2">
+     <g id="svg_bedee545a0b91379fce0_line2d_6">
+      <path d="M 22.325 172.54459 
+L 247.591455 172.54459 
+" clip-path="url(#svg_bedee545a0b91379fce0_p5d5bec9759)" style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linecap: round" />
      </g>
-     <g id="svg_9089734dd3c462b73256_line2d_14"></g>
-     <g id="svg_9089734dd3c462b73256_text_11">
-      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: end; fill: #666666" x="16.325" y="164.279872" transform="rotate(-0 16.325 164.279872)">20</text>
-     </g>
-    </g>
-    <g id="svg_9089734dd3c462b73256_ytick_4">
-     <g id="svg_9089734dd3c462b73256_line2d_15">
-      <path d="M 22.325 128.840989 
-L 527.48533 128.840989 
-" clip-path="url(#svg_9089734dd3c462b73256_p691dee7c5e)" style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linecap: round" />
-     </g>
-     <g id="svg_9089734dd3c462b73256_line2d_16"></g>
-     <g id="svg_9089734dd3c462b73256_text_12">
-      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: end; fill: #666666" x="16.325" y="132.639817" transform="rotate(-0 16.325 132.639817)">30</text>
+     <g id="svg_bedee545a0b91379fce0_line2d_7"></g>
+     <g id="svg_bedee545a0b91379fce0_text_5">
+      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: end; fill: #666666" x="16.325" y="176.343418" transform="rotate(-0 16.325 176.343418)">20</text>
      </g>
     </g>
-    <g id="svg_9089734dd3c462b73256_ytick_5">
-     <g id="svg_9089734dd3c462b73256_line2d_17">
-      <path d="M 22.325 97.200933 
-L 527.48533 97.200933 
-" clip-path="url(#svg_9089734dd3c462b73256_p691dee7c5e)" style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linecap: round" />
+    <g id="svg_bedee545a0b91379fce0_ytick_3">
+     <g id="svg_bedee545a0b91379fce0_line2d_8">
+      <path d="M 22.325 120.88918 
+L 247.591455 120.88918 
+" clip-path="url(#svg_bedee545a0b91379fce0_p5d5bec9759)" style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linecap: round" />
      </g>
-     <g id="svg_9089734dd3c462b73256_line2d_18"></g>
-     <g id="svg_9089734dd3c462b73256_text_13">
-      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: end; fill: #666666" x="16.325" y="100.999761" transform="rotate(-0 16.325 100.999761)">40</text>
-     </g>
-    </g>
-    <g id="svg_9089734dd3c462b73256_ytick_6">
-     <g id="svg_9089734dd3c462b73256_line2d_19">
-      <path d="M 22.325 65.560877 
-L 527.48533 65.560877 
-" clip-path="url(#svg_9089734dd3c462b73256_p691dee7c5e)" style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linecap: round" />
-     </g>
-     <g id="svg_9089734dd3c462b73256_line2d_20"></g>
-     <g id="svg_9089734dd3c462b73256_text_14">
-      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: end; fill: #666666" x="16.325" y="69.359706" transform="rotate(-0 16.325 69.359706)">50</text>
+     <g id="svg_bedee545a0b91379fce0_line2d_9"></g>
+     <g id="svg_bedee545a0b91379fce0_text_6">
+      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: end; fill: #666666" x="16.325" y="124.688008" transform="rotate(-0 16.325 124.688008)">40</text>
      </g>
     </g>
-    <g id="svg_9089734dd3c462b73256_ytick_7">
-     <g id="svg_9089734dd3c462b73256_line2d_21">
-      <path d="M 22.325 33.920822 
-L 527.48533 33.920822 
-" clip-path="url(#svg_9089734dd3c462b73256_p691dee7c5e)" style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linecap: round" />
+    <g id="svg_bedee545a0b91379fce0_ytick_4">
+     <g id="svg_bedee545a0b91379fce0_line2d_10">
+      <path d="M 22.325 69.23377 
+L 247.591455 69.23377 
+" clip-path="url(#svg_bedee545a0b91379fce0_p5d5bec9759)" style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linecap: round" />
      </g>
-     <g id="svg_9089734dd3c462b73256_line2d_22"></g>
-     <g id="svg_9089734dd3c462b73256_text_15">
-      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: end; fill: #666666" x="16.325" y="37.71965" transform="rotate(-0 16.325 37.71965)">60</text>
+     <g id="svg_bedee545a0b91379fce0_line2d_11"></g>
+     <g id="svg_bedee545a0b91379fce0_text_7">
+      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: end; fill: #666666" x="16.325" y="73.032598" transform="rotate(-0 16.325 73.032598)">60</text>
+     </g>
+    </g>
+    <g id="svg_bedee545a0b91379fce0_ytick_5">
+     <g id="svg_bedee545a0b91379fce0_line2d_12">
+      <path d="M 22.325 17.578359 
+L 247.591455 17.578359 
+" clip-path="url(#svg_bedee545a0b91379fce0_p5d5bec9759)" style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linecap: round" />
+     </g>
+     <g id="svg_bedee545a0b91379fce0_line2d_13"></g>
+     <g id="svg_bedee545a0b91379fce0_text_8">
+      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: end; fill: #666666" x="16.325" y="21.377187" transform="rotate(-0 16.325 21.377187)">80</text>
      </g>
     </g>
    </g>
-   <g id="svg_9089734dd3c462b73256_line2d_23">
-    <path d="M 40.694467 91.64638 
-L 71.310244 97.932266 
-L 101.926022 110.561533 
-L 132.541799 132.841145 
-L 163.157577 138.06235 
-L 193.773354 120.118582 
-L 224.389132 110.863394 
-L 255.004909 121.173803 
-L 285.620687 118.213075 
-L 316.236464 62.963009 
-L 346.852242 89.416321 
-L 377.46802 86.459163 
-L 408.083797 63.924225 
-L 438.699575 51.689301 
-L 469.315352 15.002227 
-" clip-path="url(#svg_9089734dd3c462b73256_p691dee7c5e)" style="fill: none; stroke: #f47230; stroke-width: 2; stroke-linecap: round" />
+   <g id="svg_bedee545a0b91379fce0_line2d_14">
+    <path d="M 29.016083 116.355011 
+L 40.167888 121.486165 
+L 51.319692 131.795407 
+L 62.471497 149.982203 
+L 73.623302 154.244261 
+L 84.775106 139.596804 
+L 95.926911 132.041815 
+L 107.078716 140.458179 
+L 118.230521 138.041343 
+L 129.382325 92.94084 
+L 140.53413 114.534619 
+L 151.685935 112.120698 
+L 162.837739 93.725479 
+L 173.989544 83.738139 
+" clip-path="url(#svg_bedee545a0b91379fce0_p5d5bec9759)" style="fill: none; stroke: #6b6b6b; stroke-width: 2; stroke-linecap: round" />
    </g>
-   <g id="svg_9089734dd3c462b73256_line2d_24">
+   <g id="svg_bedee545a0b91379fce0_line2d_15">
     <defs>
-     <path id="svg_9089734dd3c462b73256_m88c05656c6" d="M 0 3.5 
-C 0.928211 3.5 1.81853 3.131218 2.474874 2.474874 
-C 3.131218 1.81853 3.5 0.928211 3.5 0 
-C 3.5 -0.928211 3.131218 -1.81853 2.474874 -2.474874 
-C 1.81853 -3.131218 0.928211 -3.5 0 -3.5 
-C -0.928211 -3.5 -1.81853 -3.131218 -2.474874 -2.474874 
-C -3.131218 -1.81853 -3.5 -0.928211 -3.5 0 
-C -3.5 0.928211 -3.131218 1.81853 -2.474874 2.474874 
-C -1.81853 3.131218 -0.928211 3.5 0 3.5 
+     <path id="svg_bedee545a0b91379fce0_ma60ae3c2d9" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
 z
-" style="stroke: #f47230; stroke-width: 2" />
+" style="stroke: #6b6b6b; stroke-width: 2" />
     </defs>
-    <g>
-     <use xlink:href="#svg_9089734dd3c462b73256_m88c05656c6" x="469.315352" y="15.002227" style="fill: #ffffff; stroke: #f47230; stroke-width: 2" />
+    <g clip-path="url(#svg_bedee545a0b91379fce0_p5d5bec9759)">
+     <use xlink:href="#svg_bedee545a0b91379fce0_ma60ae3c2d9" x="185.141349" y="53.790564" style="fill: #ffffff; stroke: #6b6b6b; stroke-width: 2" />
     </g>
    </g>
-   <g id="svg_9089734dd3c462b73256_line2d_25">
-    <path d="M 40.694467 106.29899 
-L 71.310244 103.454908 
-L 101.926022 99.211462 
-L 132.541799 118.75529 
-L 163.157577 113.781313 
-L 193.773354 111.783415 
-L 224.389132 95.951835 
-L 255.004909 101.127689 
-L 285.620687 111.29977 
-L 316.236464 92.97962 
-L 346.852242 48.013696 
-L 377.46802 55.089623 
-L 408.083797 61.455756 
-L 438.699575 53.888444 
-L 469.315352 43.139033 
-" clip-path="url(#svg_9089734dd3c462b73256_p691dee7c5e)" style="fill: none; stroke: #00b894; stroke-width: 2; stroke-linecap: round" />
+   <g id="svg_bedee545a0b91379fce0_line2d_16">
+    <path d="M 29.016083 116.355011 
+L 40.167888 113.043824 
+L 51.319692 114.380557 
+L 62.471497 111.260282 
+L 73.623302 106.619411 
+L 84.775106 109.645178 
+L 95.926911 102.995024 
+L 107.078716 105.459573 
+L 118.230521 104.659659 
+L 129.382325 105.840457 
+L 140.53413 114.989898 
+L 151.685935 114.505944 
+L 162.837739 105.262039 
+L 173.989544 109.831809 
+" clip-path="url(#svg_bedee545a0b91379fce0_p5d5bec9759)" style="fill: none; stroke: #b87700; stroke-width: 2; stroke-linecap: round" />
    </g>
-   <g id="svg_9089734dd3c462b73256_line2d_26">
+   <g id="svg_bedee545a0b91379fce0_line2d_17">
     <defs>
-     <path id="svg_9089734dd3c462b73256_m3003010e52" d="M 0 3.5 
-C 0.928211 3.5 1.81853 3.131218 2.474874 2.474874 
-C 3.131218 1.81853 3.5 0.928211 3.5 0 
-C 3.5 -0.928211 3.131218 -1.81853 2.474874 -2.474874 
-C 1.81853 -3.131218 0.928211 -3.5 0 -3.5 
-C -0.928211 -3.5 -1.81853 -3.131218 -2.474874 -2.474874 
-C -3.131218 -1.81853 -3.5 -0.928211 -3.5 0 
-C -3.5 0.928211 -3.131218 1.81853 -2.474874 2.474874 
-C -1.81853 3.131218 -0.928211 3.5 0 3.5 
+     <path id="svg_bedee545a0b91379fce0_mb5955f3742" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
 z
-" style="stroke: #00b894; stroke-width: 2" />
+" style="stroke: #b87700; stroke-width: 2" />
     </defs>
-    <g>
-     <use xlink:href="#svg_9089734dd3c462b73256_m3003010e52" x="469.315352" y="43.139033" style="fill: #ffffff; stroke: #00b894; stroke-width: 2" />
+    <g clip-path="url(#svg_bedee545a0b91379fce0_p5d5bec9759)">
+     <use xlink:href="#svg_bedee545a0b91379fce0_mb5955f3742" x="185.141349" y="121.706874" style="fill: #ffffff; stroke: #b87700; stroke-width: 2" />
     </g>
    </g>
-   <g id="svg_9089734dd3c462b73256_patch_3">
-    <path d="M 22.325 223.761156 
-L 527.48533 223.761156 
+   <g id="svg_bedee545a0b91379fce0_patch_3">
+    <path d="M 22.325 224.2 
+L 247.591455 224.2 
 " style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square" />
    </g>
-   <g id="svg_9089734dd3c462b73256_text_16">
-    <text style="font-size: 9.5px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; fill: #191919" transform="translate(477.315352 11.769443)">Cobre</text>
-    <text style="font-size: 9.5px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; fill: #191919" transform="translate(477.315352 23.171299)">66</text>
+   <g id="svg_bedee545a0b91379fce0_text_9">
+    <text style="font-size: 9.5px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: start; fill: #191919" x="193.141349" y="56.258337" transform="rotate(-0 193.141349 56.258337)">FOB</text>
    </g>
-   <g id="svg_9089734dd3c462b73256_text_17">
-    <text style="font-size: 9.5px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; fill: #191919" transform="translate(477.315352 39.90625)">No cobre</text>
-    <text style="font-size: 9.5px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; fill: #191919" transform="translate(477.315352 51.308106)">57</text>
+   <g id="svg_bedee545a0b91379fce0_text_10">
+    <text style="font-size: 9.5px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: start; fill: #191919" x="193.141349" y="124.175019" transform="rotate(-0 193.141349 124.175019)">Deflactado</text>
+   </g>
+   <g id="svg_bedee545a0b91379fce0_text_11">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: start; fill: #191919" x="22.325" y="11.578359" transform="rotate(-0 22.325 11.578359)">Cobre</text>
+   </g>
+  </g>
+  <g id="svg_bedee545a0b91379fce0_axes_2">
+   <g id="svg_bedee545a0b91379fce0_patch_4">
+    <path d="M 292.456094 224.2 
+L 517.722549 224.2 
+L 517.722549 17.578359 
+L 292.456094 17.578359 
+z
+" style="fill: #ffffff" />
+   </g>
+   <g id="svg_bedee545a0b91379fce0_matplotlib.axis_3">
+    <g id="svg_bedee545a0b91379fce0_xtick_4">
+     <g id="svg_bedee545a0b91379fce0_line2d_18"></g>
+     <g id="svg_bedee545a0b91379fce0_text_12">
+      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: middle; fill: #666666" x="299.147177" y="238.797656" transform="rotate(-0 299.147177 238.797656)">2012</text>
+     </g>
+    </g>
+    <g id="svg_bedee545a0b91379fce0_xtick_5">
+     <g id="svg_bedee545a0b91379fce0_line2d_19"></g>
+     <g id="svg_bedee545a0b91379fce0_text_13">
+      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: middle; fill: #666666" x="377.20981" y="238.797656" transform="rotate(-0 377.20981 238.797656)">2019</text>
+     </g>
+    </g>
+    <g id="svg_bedee545a0b91379fce0_xtick_6">
+     <g id="svg_bedee545a0b91379fce0_line2d_20"></g>
+     <g id="svg_bedee545a0b91379fce0_text_14">
+      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: middle; fill: #666666" x="455.272443" y="238.797656" transform="rotate(-0 455.272443 238.797656)">2026</text>
+     </g>
+    </g>
+   </g>
+   <g id="svg_bedee545a0b91379fce0_matplotlib.axis_4">
+    <g id="svg_bedee545a0b91379fce0_ytick_6">
+     <g id="svg_bedee545a0b91379fce0_line2d_21">
+      <path d="M 292.456094 224.2 
+L 517.722549 224.2 
+" clip-path="url(#svg_bedee545a0b91379fce0_p070807ecaa)" style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linecap: round" />
+     </g>
+     <g id="svg_bedee545a0b91379fce0_line2d_22"></g>
+     <g id="svg_bedee545a0b91379fce0_text_15">
+      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: end; fill: #666666" x="286.456094" y="227.998828" transform="rotate(-0 286.456094 227.998828)">0</text>
+     </g>
+    </g>
+    <g id="svg_bedee545a0b91379fce0_ytick_7">
+     <g id="svg_bedee545a0b91379fce0_line2d_23">
+      <path d="M 292.456094 172.54459 
+L 517.722549 172.54459 
+" clip-path="url(#svg_bedee545a0b91379fce0_p070807ecaa)" style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linecap: round" />
+     </g>
+     <g id="svg_bedee545a0b91379fce0_line2d_24"></g>
+     <g id="svg_bedee545a0b91379fce0_text_16">
+      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: end; fill: #666666" x="286.456094" y="176.343418" transform="rotate(-0 286.456094 176.343418)">20</text>
+     </g>
+    </g>
+    <g id="svg_bedee545a0b91379fce0_ytick_8">
+     <g id="svg_bedee545a0b91379fce0_line2d_25">
+      <path d="M 292.456094 120.88918 
+L 517.722549 120.88918 
+" clip-path="url(#svg_bedee545a0b91379fce0_p070807ecaa)" style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linecap: round" />
+     </g>
+     <g id="svg_bedee545a0b91379fce0_line2d_26"></g>
+     <g id="svg_bedee545a0b91379fce0_text_17">
+      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: end; fill: #666666" x="286.456094" y="124.688008" transform="rotate(-0 286.456094 124.688008)">40</text>
+     </g>
+    </g>
+    <g id="svg_bedee545a0b91379fce0_ytick_9">
+     <g id="svg_bedee545a0b91379fce0_line2d_27">
+      <path d="M 292.456094 69.23377 
+L 517.722549 69.23377 
+" clip-path="url(#svg_bedee545a0b91379fce0_p070807ecaa)" style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linecap: round" />
+     </g>
+     <g id="svg_bedee545a0b91379fce0_line2d_28"></g>
+     <g id="svg_bedee545a0b91379fce0_text_18">
+      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: end; fill: #666666" x="286.456094" y="73.032598" transform="rotate(-0 286.456094 73.032598)">60</text>
+     </g>
+    </g>
+    <g id="svg_bedee545a0b91379fce0_ytick_10">
+     <g id="svg_bedee545a0b91379fce0_line2d_29">
+      <path d="M 292.456094 17.578359 
+L 517.722549 17.578359 
+" clip-path="url(#svg_bedee545a0b91379fce0_p070807ecaa)" style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linecap: round" />
+     </g>
+     <g id="svg_bedee545a0b91379fce0_line2d_30"></g>
+     <g id="svg_bedee545a0b91379fce0_text_19">
+      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: end; fill: #666666" x="286.456094" y="21.377187" transform="rotate(-0 286.456094 21.377187)">80</text>
+     </g>
+    </g>
+   </g>
+   <g id="svg_bedee545a0b91379fce0_line2d_31">
+    <path d="M 299.147177 128.315903 
+L 310.298981 123.118966 
+L 321.450786 105.960206 
+L 332.602591 114.735391 
+L 343.754395 112.413311 
+L 354.9062 103.64309 
+L 366.058005 71.503833 
+L 377.20981 79.107656 
+L 388.361614 24.188528 
+L 399.513419 148.023386 
+L 410.665224 140.415126 
+L 421.817028 132.939741 
+L 432.968833 129.248493 
+L 444.120638 129.683748 
+" clip-path="url(#svg_bedee545a0b91379fce0_p070807ecaa)" style="fill: none; stroke-dasharray: 2.8,2.1; stroke-dashoffset: 0; stroke: #b87700; stroke-width: 1.4" />
+   </g>
+   <g id="svg_bedee545a0b91379fce0_line2d_32">
+    <defs>
+     <path id="svg_bedee545a0b91379fce0_m5561573d76" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #b87700; stroke-width: 1.4" />
+    </defs>
+    <g clip-path="url(#svg_bedee545a0b91379fce0_p070807ecaa)">
+     <use xlink:href="#svg_bedee545a0b91379fce0_m5561573d76" x="455.272443" y="128.424672" style="fill: #ffffff; stroke: #b87700; stroke-width: 1.4" />
+    </g>
+   </g>
+   <g id="svg_bedee545a0b91379fce0_line2d_33">
+    <path d="M 299.147177 128.315903 
+L 310.298981 125.994285 
+L 321.450786 122.53037 
+L 332.602591 138.483952 
+L 343.754395 134.423706 
+L 354.9062 132.792826 
+L 366.058005 119.869543 
+L 377.20981 124.094582 
+L 388.361614 132.398028 
+L 399.513419 117.443332 
+L 410.665224 80.737751 
+L 421.817028 86.513814 
+L 432.968833 91.710473 
+L 444.120638 85.533294 
+" clip-path="url(#svg_bedee545a0b91379fce0_p070807ecaa)" style="fill: none; stroke: #6b6b6b; stroke-width: 2; stroke-linecap: round" />
+   </g>
+   <g id="svg_bedee545a0b91379fce0_line2d_34">
+    <g clip-path="url(#svg_bedee545a0b91379fce0_p070807ecaa)">
+     <use xlink:href="#svg_bedee545a0b91379fce0_ma60ae3c2d9" x="455.272443" y="76.758575" style="fill: #ffffff; stroke: #6b6b6b; stroke-width: 2" />
+    </g>
+   </g>
+   <g id="svg_bedee545a0b91379fce0_line2d_35">
+    <path d="M 299.147177 128.315903 
+L 310.298981 124.264344 
+L 321.450786 116.028331 
+L 332.602591 120.645414 
+L 343.754395 116.734343 
+L 354.9062 118.597026 
+L 366.058005 105.332527 
+L 377.20981 106.523417 
+L 388.361614 111.122298 
+L 399.513419 112.38391 
+L 410.665224 103.774365 
+L 421.817028 103.134756 
+L 432.968833 95.371184 
+L 444.120638 83.774007 
+" clip-path="url(#svg_bedee545a0b91379fce0_p070807ecaa)" style="fill: none; stroke: #b87700; stroke-width: 2; stroke-linecap: round" />
+   </g>
+   <g id="svg_bedee545a0b91379fce0_line2d_36">
+    <g clip-path="url(#svg_bedee545a0b91379fce0_p070807ecaa)">
+     <use xlink:href="#svg_bedee545a0b91379fce0_mb5955f3742" x="455.272443" y="89.608767" style="fill: #ffffff; stroke: #b87700; stroke-width: 2" />
+    </g>
+   </g>
+   <g id="svg_bedee545a0b91379fce0_patch_5">
+    <path d="M 292.456094 224.2 
+L 517.722549 224.2 
+" style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square" />
+   </g>
+   <g id="svg_bedee545a0b91379fce0_text_20">
+    <text style="font-size: 9.5px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; fill: #191919" transform="translate(463.272443 125.001518)">Deflactado,</text>
+    <text style="font-size: 9.5px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; fill: #191919" transform="translate(463.272443 136.784115)">con atípicos</text>
+   </g>
+   <g id="svg_bedee545a0b91379fce0_text_21">
+    <text style="font-size: 9.5px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: start; fill: #191919" x="463.272443" y="79.226348" transform="rotate(-0 463.272443 79.226348)">FOB</text>
+   </g>
+   <g id="svg_bedee545a0b91379fce0_text_22">
+    <text style="font-size: 9.5px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: start; fill: #191919" x="463.272443" y="92.076911" transform="rotate(-0 463.272443 92.076911)">Deflactado</text>
+   </g>
+   <g id="svg_bedee545a0b91379fce0_text_23">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: start; fill: #191919" x="292.456094" y="11.578359" transform="rotate(-0 292.456094 11.578359)">No cobre</text>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="svg_9089734dd3c462b73256_p691dee7c5e">
-   <rect x="22.325" y="8.84922" width="505.16033" height="214.911935" />
+  <clipPath id="svg_bedee545a0b91379fce0_p5d5bec9759">
+   <rect x="22.325" y="17.578359" width="225.266455" height="206.621641" />
+  </clipPath>
+  <clipPath id="svg_bedee545a0b91379fce0_p070807ecaa">
+   <rect x="292.456094" y="17.578359" width="225.266455" height="206.621641" />
   </clipPath>
  </defs>
-</svg></span><span class="angosta"><svg id="svg_b871fe2bdeb1012a122c" role="img" aria-label="Dos líneas, 2012 a 2026. Cobre baja hasta 2016 y sube desde 2020. No cobre se mantiene estable hasta 2021 y da un salto en 2022." alt="Dos líneas, 2012 a 2026. Cobre baja hasta 2016 y sube desde 2020. No cobre se mantiene estable hasta 2021 y da un salto en 2022." width="270.561368pt" height="230.065068pt" viewBox="0 0 270.561368 230.065068">
+</svg></span><span class="angosta"><svg id="svg_be8d40d4d9f054582659" role="img" aria-label="Dos paneles con líneas de 2012 a 2026. En cobre, los dólares FOB bajan hasta 2016 y saltan en 2021, mientras el valor deflactado casi no cambia. En no cobre, ambas medidas suben y terminan 2025 casi iguales. Con los registros atípicos, el valor deflactado de no cobre se dispara en 2020 y se desploma en 2021." alt="Dos paneles con líneas de 2012 a 2026. En cobre, los dólares FOB bajan hasta 2016 y saltan en 2021, mientras el valor deflactado casi no cambia. En no cobre, ambas medidas suben y terminan 2025 casi iguales. Con los registros atípicos, el valor deflactado de no cobre se dispara en 2020 y se desploma en 2021." width="270.560353pt" height="439.2pt" viewBox="0 0 270.560353 439.2">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
@@ -3507,221 +3712,745 @@ L 527.48533 223.761156
  <defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="svg_b871fe2bdeb1012a122c_figure_1">
-  <g id="svg_b871fe2bdeb1012a122c_patch_1">
-   <path d="M 0 230.065068 
-L 270.561368 230.065068 
-L 270.561368 0 
+ <g id="svg_be8d40d4d9f054582659_figure_1">
+  <g id="svg_be8d40d4d9f054582659_patch_1">
+   <path d="M 0 439.2 
+L 270.560353 439.2 
+L 270.560353 0 
 L 0 0 
 z
 " style="fill: #ffffff" />
   </g>
-  <g id="svg_b871fe2bdeb1012a122c_axes_1">
-   <g id="svg_b871fe2bdeb1012a122c_patch_2">
-    <path d="M 22.325 209.465068 
-L 261.611875 209.465068 
-L 261.611875 9.270586 
-L 22.325 9.270586 
+  <g id="svg_be8d40d4d9f054582659_axes_1">
+   <g id="svg_be8d40d4d9f054582659_patch_2">
+    <path d="M 22.325 192.6 
+L 266.960353 192.6 
+L 266.960353 17.578359 
+L 22.325 17.578359 
 z
 " style="fill: #ffffff" />
    </g>
-   <g id="svg_b871fe2bdeb1012a122c_matplotlib.axis_1">
-    <g id="svg_b871fe2bdeb1012a122c_xtick_1">
-     <g id="svg_b871fe2bdeb1012a122c_line2d_1"></g>
-     <g id="svg_b871fe2bdeb1012a122c_text_1">
-      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: middle; fill: #666666" x="30.301229" y="224.062724" transform="rotate(-0 30.301229 224.062724)">2012</text>
+   <g id="svg_be8d40d4d9f054582659_matplotlib.axis_1">
+    <g id="svg_be8d40d4d9f054582659_xtick_1">
+     <g id="svg_be8d40d4d9f054582659_line2d_1"></g>
+     <g id="svg_be8d40d4d9f054582659_text_1">
+      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: middle; fill: #666666" x="29.591397" y="207.197656" transform="rotate(-0 29.591397 207.197656)">2012</text>
      </g>
     </g>
-    <g id="svg_b871fe2bdeb1012a122c_xtick_2">
-     <g id="svg_b871fe2bdeb1012a122c_line2d_2"></g>
-     <g id="svg_b871fe2bdeb1012a122c_text_2">
-      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: middle; fill: #666666" x="123.357236" y="224.062724" transform="rotate(-0 123.357236 224.062724)">2019</text>
+    <g id="svg_be8d40d4d9f054582659_xtick_2">
+     <g id="svg_be8d40d4d9f054582659_line2d_2"></g>
+     <g id="svg_be8d40d4d9f054582659_text_2">
+      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: middle; fill: #666666" x="114.366024" y="207.197656" transform="rotate(-0 114.366024 207.197656)">2019</text>
      </g>
     </g>
-    <g id="svg_b871fe2bdeb1012a122c_xtick_3">
-     <g id="svg_b871fe2bdeb1012a122c_line2d_3"></g>
-     <g id="svg_b871fe2bdeb1012a122c_text_3">
-      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: middle; fill: #666666" x="216.413243" y="224.062724" transform="rotate(-0 216.413243 224.062724)">2026</text>
-     </g>
-    </g>
-   </g>
-   <g id="svg_b871fe2bdeb1012a122c_matplotlib.axis_2">
-    <g id="svg_b871fe2bdeb1012a122c_ytick_1">
-     <g id="svg_b871fe2bdeb1012a122c_line2d_4">
-      <path d="M 22.325 209.465068 
-L 261.611875 209.465068 
-" clip-path="url(#svg_b871fe2bdeb1012a122c_p856e849581)" style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linecap: round" />
-     </g>
-     <g id="svg_b871fe2bdeb1012a122c_line2d_5"></g>
-     <g id="svg_b871fe2bdeb1012a122c_text_4">
-      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: end; fill: #666666" x="16.325" y="213.263896" transform="rotate(-0 16.325 213.263896)">0</text>
-     </g>
-    </g>
-    <g id="svg_b871fe2bdeb1012a122c_ytick_2">
-     <g id="svg_b871fe2bdeb1012a122c_line2d_6">
-      <path d="M 22.325 179.991765 
-L 261.611875 179.991765 
-" clip-path="url(#svg_b871fe2bdeb1012a122c_p856e849581)" style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linecap: round" />
-     </g>
-     <g id="svg_b871fe2bdeb1012a122c_line2d_7"></g>
-     <g id="svg_b871fe2bdeb1012a122c_text_5">
-      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: end; fill: #666666" x="16.325" y="183.790594" transform="rotate(-0 16.325 183.790594)">10</text>
-     </g>
-    </g>
-    <g id="svg_b871fe2bdeb1012a122c_ytick_3">
-     <g id="svg_b871fe2bdeb1012a122c_line2d_8">
-      <path d="M 22.325 150.518463 
-L 261.611875 150.518463 
-" clip-path="url(#svg_b871fe2bdeb1012a122c_p856e849581)" style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linecap: round" />
-     </g>
-     <g id="svg_b871fe2bdeb1012a122c_line2d_9"></g>
-     <g id="svg_b871fe2bdeb1012a122c_text_6">
-      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: end; fill: #666666" x="16.325" y="154.317291" transform="rotate(-0 16.325 154.317291)">20</text>
-     </g>
-    </g>
-    <g id="svg_b871fe2bdeb1012a122c_ytick_4">
-     <g id="svg_b871fe2bdeb1012a122c_line2d_10">
-      <path d="M 22.325 121.04516 
-L 261.611875 121.04516 
-" clip-path="url(#svg_b871fe2bdeb1012a122c_p856e849581)" style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linecap: round" />
-     </g>
-     <g id="svg_b871fe2bdeb1012a122c_line2d_11"></g>
-     <g id="svg_b871fe2bdeb1012a122c_text_7">
-      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: end; fill: #666666" x="16.325" y="124.843988" transform="rotate(-0 16.325 124.843988)">30</text>
-     </g>
-    </g>
-    <g id="svg_b871fe2bdeb1012a122c_ytick_5">
-     <g id="svg_b871fe2bdeb1012a122c_line2d_12">
-      <path d="M 22.325 91.571857 
-L 261.611875 91.571857 
-" clip-path="url(#svg_b871fe2bdeb1012a122c_p856e849581)" style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linecap: round" />
-     </g>
-     <g id="svg_b871fe2bdeb1012a122c_line2d_13"></g>
-     <g id="svg_b871fe2bdeb1012a122c_text_8">
-      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: end; fill: #666666" x="16.325" y="95.370685" transform="rotate(-0 16.325 95.370685)">40</text>
-     </g>
-    </g>
-    <g id="svg_b871fe2bdeb1012a122c_ytick_6">
-     <g id="svg_b871fe2bdeb1012a122c_line2d_14">
-      <path d="M 22.325 62.098554 
-L 261.611875 62.098554 
-" clip-path="url(#svg_b871fe2bdeb1012a122c_p856e849581)" style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linecap: round" />
-     </g>
-     <g id="svg_b871fe2bdeb1012a122c_line2d_15"></g>
-     <g id="svg_b871fe2bdeb1012a122c_text_9">
-      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: end; fill: #666666" x="16.325" y="65.897382" transform="rotate(-0 16.325 65.897382)">50</text>
-     </g>
-    </g>
-    <g id="svg_b871fe2bdeb1012a122c_ytick_7">
-     <g id="svg_b871fe2bdeb1012a122c_line2d_16">
-      <path d="M 22.325 32.625251 
-L 261.611875 32.625251 
-" clip-path="url(#svg_b871fe2bdeb1012a122c_p856e849581)" style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linecap: round" />
-     </g>
-     <g id="svg_b871fe2bdeb1012a122c_line2d_17"></g>
-     <g id="svg_b871fe2bdeb1012a122c_text_10">
-      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: end; fill: #666666" x="16.325" y="36.424079" transform="rotate(-0 16.325 36.424079)">60</text>
+    <g id="svg_be8d40d4d9f054582659_xtick_3">
+     <g id="svg_be8d40d4d9f054582659_line2d_3"></g>
+     <g id="svg_be8d40d4d9f054582659_text_3">
+      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: middle; fill: #666666" x="199.140651" y="207.197656" transform="rotate(-0 199.140651 207.197656)">2026</text>
      </g>
     </g>
    </g>
-   <g id="svg_b871fe2bdeb1012a122c_line2d_18">
-    <path d="M 30.301229 86.397687 
-L 43.594944 92.253108 
-L 56.88866 104.017505 
-L 70.182375 124.77138 
-L 83.47609 129.63503 
-L 96.769806 112.920075 
-L 110.063521 104.298694 
-L 123.357236 113.903033 
-L 136.650951 111.14506 
-L 149.944667 59.678591 
-L 163.238382 84.320345 
-L 176.532097 81.565698 
-L 189.825813 60.573981 
-L 203.119528 49.176922 
-L 216.413243 15.002227 
-" clip-path="url(#svg_b871fe2bdeb1012a122c_p856e849581)" style="fill: none; stroke: #f47230; stroke-width: 2; stroke-linecap: round" />
+   <g id="svg_be8d40d4d9f054582659_matplotlib.axis_2">
+    <g id="svg_be8d40d4d9f054582659_ytick_1">
+     <g id="svg_be8d40d4d9f054582659_line2d_4">
+      <path d="M 22.325 192.6 
+L 266.960353 192.6 
+" clip-path="url(#svg_be8d40d4d9f054582659_p5e58008657)" style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linecap: round" />
+     </g>
+     <g id="svg_be8d40d4d9f054582659_line2d_5"></g>
+     <g id="svg_be8d40d4d9f054582659_text_4">
+      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: end; fill: #666666" x="16.325" y="196.398828" transform="rotate(-0 16.325 196.398828)">0</text>
+     </g>
+    </g>
+    <g id="svg_be8d40d4d9f054582659_ytick_2">
+     <g id="svg_be8d40d4d9f054582659_line2d_6">
+      <path d="M 22.325 148.84459 
+L 266.960353 148.84459 
+" clip-path="url(#svg_be8d40d4d9f054582659_p5e58008657)" style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linecap: round" />
+     </g>
+     <g id="svg_be8d40d4d9f054582659_line2d_7"></g>
+     <g id="svg_be8d40d4d9f054582659_text_5">
+      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: end; fill: #666666" x="16.325" y="152.643418" transform="rotate(-0 16.325 152.643418)">20</text>
+     </g>
+    </g>
+    <g id="svg_be8d40d4d9f054582659_ytick_3">
+     <g id="svg_be8d40d4d9f054582659_line2d_8">
+      <path d="M 22.325 105.08918 
+L 266.960353 105.08918 
+" clip-path="url(#svg_be8d40d4d9f054582659_p5e58008657)" style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linecap: round" />
+     </g>
+     <g id="svg_be8d40d4d9f054582659_line2d_9"></g>
+     <g id="svg_be8d40d4d9f054582659_text_6">
+      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: end; fill: #666666" x="16.325" y="108.888008" transform="rotate(-0 16.325 108.888008)">40</text>
+     </g>
+    </g>
+    <g id="svg_be8d40d4d9f054582659_ytick_4">
+     <g id="svg_be8d40d4d9f054582659_line2d_10">
+      <path d="M 22.325 61.33377 
+L 266.960353 61.33377 
+" clip-path="url(#svg_be8d40d4d9f054582659_p5e58008657)" style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linecap: round" />
+     </g>
+     <g id="svg_be8d40d4d9f054582659_line2d_11"></g>
+     <g id="svg_be8d40d4d9f054582659_text_7">
+      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: end; fill: #666666" x="16.325" y="65.132598" transform="rotate(-0 16.325 65.132598)">60</text>
+     </g>
+    </g>
+    <g id="svg_be8d40d4d9f054582659_ytick_5">
+     <g id="svg_be8d40d4d9f054582659_line2d_12">
+      <path d="M 22.325 17.578359 
+L 266.960353 17.578359 
+" clip-path="url(#svg_be8d40d4d9f054582659_p5e58008657)" style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linecap: round" />
+     </g>
+     <g id="svg_be8d40d4d9f054582659_line2d_13"></g>
+     <g id="svg_be8d40d4d9f054582659_text_8">
+      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: end; fill: #666666" x="16.325" y="21.377188" transform="rotate(-0 16.325 21.377188)">80</text>
+     </g>
+    </g>
    </g>
-   <g id="svg_b871fe2bdeb1012a122c_line2d_19">
+   <g id="svg_be8d40d4d9f054582659_line2d_14">
+    <path d="M 29.591397 101.248451 
+L 41.702058 105.594864 
+L 53.812719 114.327446 
+L 65.92338 129.732817 
+L 78.034041 133.34305 
+L 90.144702 120.935725 
+L 102.255363 114.536169 
+L 114.366024 121.665364 
+L 126.476685 119.618151 
+L 138.587346 81.415163 
+L 150.698007 99.706463 
+L 162.808668 97.661719 
+L 174.919329 82.079801 
+L 187.02999 73.619891 
+" clip-path="url(#svg_be8d40d4d9f054582659_p5e58008657)" style="fill: none; stroke: #6b6b6b; stroke-width: 2; stroke-linecap: round" />
+   </g>
+   <g id="svg_be8d40d4d9f054582659_line2d_15">
     <defs>
-     <path id="svg_b871fe2bdeb1012a122c_m141d0e21cf" d="M 0 3.5 
-C 0.928211 3.5 1.81853 3.131218 2.474874 2.474874 
-C 3.131218 1.81853 3.5 0.928211 3.5 0 
-C 3.5 -0.928211 3.131218 -1.81853 2.474874 -2.474874 
-C 1.81853 -3.131218 0.928211 -3.5 0 -3.5 
-C -0.928211 -3.5 -1.81853 -3.131218 -2.474874 -2.474874 
-C -3.131218 -1.81853 -3.5 -0.928211 -3.5 0 
-C -3.5 0.928211 -3.131218 1.81853 -2.474874 2.474874 
-C -1.81853 3.131218 -0.928211 3.5 0 3.5 
+     <path id="svg_be8d40d4d9f054582659_ma87c244369" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
 z
-" style="stroke: #f47230; stroke-width: 2" />
+" style="stroke: #6b6b6b; stroke-width: 2" />
     </defs>
-    <g>
-     <use xlink:href="#svg_b871fe2bdeb1012a122c_m141d0e21cf" x="216.413243" y="15.002227" style="fill: #ffffff; stroke: #f47230; stroke-width: 2" />
+    <g clip-path="url(#svg_be8d40d4d9f054582659_p5e58008657)">
+     <use xlink:href="#svg_be8d40d4d9f054582659_ma87c244369" x="199.140651" y="48.252394" style="fill: #ffffff; stroke: #6b6b6b; stroke-width: 2" />
     </g>
    </g>
-   <g id="svg_b871fe2bdeb1012a122c_line2d_20">
-    <path d="M 30.301229 100.046867 
-L 43.594944 97.397551 
-L 56.88866 93.444702 
-L 70.182375 111.650143 
-L 83.47609 107.01679 
-L 96.769806 105.155711 
-L 110.063521 90.408298 
-L 123.357236 95.229704 
-L 136.650951 104.705187 
-L 149.944667 87.639625 
-L 163.238382 45.753027 
-L 176.532097 52.344386 
-L 189.825813 58.274557 
-L 203.119528 51.225464 
-L 216.413243 41.212188 
-" clip-path="url(#svg_b871fe2bdeb1012a122c_p856e849581)" style="fill: none; stroke: #00b894; stroke-width: 2; stroke-linecap: round" />
+   <g id="svg_be8d40d4d9f054582659_line2d_16">
+    <path d="M 29.591397 101.248451 
+L 41.702058 98.443665 
+L 53.812719 99.575963 
+L 65.92338 96.932893 
+L 78.034041 93.00178 
+L 90.144702 95.564796 
+L 102.255363 89.931695 
+L 114.366024 92.019324 
+L 126.476685 91.341746 
+L 138.587346 92.341957 
+L 150.698007 100.092114 
+L 162.808668 99.682174 
+L 174.919329 91.852 
+L 187.02999 95.722885 
+" clip-path="url(#svg_be8d40d4d9f054582659_p5e58008657)" style="fill: none; stroke: #b87700; stroke-width: 2; stroke-linecap: round" />
    </g>
-   <g id="svg_b871fe2bdeb1012a122c_line2d_21">
+   <g id="svg_be8d40d4d9f054582659_line2d_17">
     <defs>
-     <path id="svg_b871fe2bdeb1012a122c_m60c416ff06" d="M 0 3.5 
-C 0.928211 3.5 1.81853 3.131218 2.474874 2.474874 
-C 3.131218 1.81853 3.5 0.928211 3.5 0 
-C 3.5 -0.928211 3.131218 -1.81853 2.474874 -2.474874 
-C 1.81853 -3.131218 0.928211 -3.5 0 -3.5 
-C -0.928211 -3.5 -1.81853 -3.131218 -2.474874 -2.474874 
-C -3.131218 -1.81853 -3.5 -0.928211 -3.5 0 
-C -3.5 0.928211 -3.131218 1.81853 -2.474874 2.474874 
-C -1.81853 3.131218 -0.928211 3.5 0 3.5 
+     <path id="svg_be8d40d4d9f054582659_m8cf8c02934" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
 z
-" style="stroke: #00b894; stroke-width: 2" />
+" style="stroke: #b87700; stroke-width: 2" />
     </defs>
-    <g>
-     <use xlink:href="#svg_b871fe2bdeb1012a122c_m60c416ff06" x="216.413243" y="41.212188" style="fill: #ffffff; stroke: #00b894; stroke-width: 2" />
+    <g clip-path="url(#svg_be8d40d4d9f054582659_p5e58008657)">
+     <use xlink:href="#svg_be8d40d4d9f054582659_m8cf8c02934" x="199.140651" y="105.781819" style="fill: #ffffff; stroke: #b87700; stroke-width: 2" />
     </g>
    </g>
-   <g id="svg_b871fe2bdeb1012a122c_patch_3">
-    <path d="M 22.325 209.465068 
-L 261.611875 209.465068 
+   <g id="svg_be8d40d4d9f054582659_patch_3">
+    <path d="M 22.325 192.6 
+L 266.960353 192.6 
 " style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square" />
    </g>
-   <g id="svg_b871fe2bdeb1012a122c_text_11">
-    <text style="font-size: 9.5px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; fill: #191919" transform="translate(224.413243 11.769443)">Cobre</text>
-    <text style="font-size: 9.5px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; fill: #191919" transform="translate(224.413243 23.171299)">66</text>
+   <g id="svg_be8d40d4d9f054582659_text_9">
+    <text style="font-size: 9.5px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: start; fill: #191919" x="207.140651" y="50.720168" transform="rotate(-0 207.140651 50.720168)">FOB</text>
    </g>
-   <g id="svg_b871fe2bdeb1012a122c_text_12">
-    <text style="font-size: 9.5px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; fill: #191919" transform="translate(224.413243 37.979404)">No cobre</text>
-    <text style="font-size: 9.5px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; fill: #191919" transform="translate(224.413243 49.38126)">57</text>
+   <g id="svg_be8d40d4d9f054582659_text_10">
+    <text style="font-size: 9.5px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: start; fill: #191919" x="207.140651" y="108.249963" transform="rotate(-0 207.140651 108.249963)">Deflactado</text>
+   </g>
+   <g id="svg_be8d40d4d9f054582659_text_11">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: start; fill: #191919" x="22.325" y="11.578359" transform="rotate(-0 22.325 11.578359)">Cobre</text>
+   </g>
+  </g>
+  <g id="svg_be8d40d4d9f054582659_axes_2">
+   <g id="svg_be8d40d4d9f054582659_patch_4">
+    <path d="M 22.325 418.6 
+L 266.960353 418.6 
+L 266.960353 243.578359 
+L 22.325 243.578359 
+z
+" style="fill: #ffffff" />
+   </g>
+   <g id="svg_be8d40d4d9f054582659_matplotlib.axis_3">
+    <g id="svg_be8d40d4d9f054582659_xtick_4">
+     <g id="svg_be8d40d4d9f054582659_line2d_18"></g>
+     <g id="svg_be8d40d4d9f054582659_text_12">
+      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: middle; fill: #666666" x="29.591397" y="433.197656" transform="rotate(-0 29.591397 433.197656)">2012</text>
+     </g>
+    </g>
+    <g id="svg_be8d40d4d9f054582659_xtick_5">
+     <g id="svg_be8d40d4d9f054582659_line2d_19"></g>
+     <g id="svg_be8d40d4d9f054582659_text_13">
+      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: middle; fill: #666666" x="114.366024" y="433.197656" transform="rotate(-0 114.366024 433.197656)">2019</text>
+     </g>
+    </g>
+    <g id="svg_be8d40d4d9f054582659_xtick_6">
+     <g id="svg_be8d40d4d9f054582659_line2d_20"></g>
+     <g id="svg_be8d40d4d9f054582659_text_14">
+      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: middle; fill: #666666" x="199.140651" y="433.197656" transform="rotate(-0 199.140651 433.197656)">2026</text>
+     </g>
+    </g>
+   </g>
+   <g id="svg_be8d40d4d9f054582659_matplotlib.axis_4">
+    <g id="svg_be8d40d4d9f054582659_ytick_6">
+     <g id="svg_be8d40d4d9f054582659_line2d_21">
+      <path d="M 22.325 418.6 
+L 266.960353 418.6 
+" clip-path="url(#svg_be8d40d4d9f054582659_p01428546a6)" style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linecap: round" />
+     </g>
+     <g id="svg_be8d40d4d9f054582659_line2d_22"></g>
+     <g id="svg_be8d40d4d9f054582659_text_15">
+      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: end; fill: #666666" x="16.325" y="422.398828" transform="rotate(-0 16.325 422.398828)">0</text>
+     </g>
+    </g>
+    <g id="svg_be8d40d4d9f054582659_ytick_7">
+     <g id="svg_be8d40d4d9f054582659_line2d_23">
+      <path d="M 22.325 374.84459 
+L 266.960353 374.84459 
+" clip-path="url(#svg_be8d40d4d9f054582659_p01428546a6)" style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linecap: round" />
+     </g>
+     <g id="svg_be8d40d4d9f054582659_line2d_24"></g>
+     <g id="svg_be8d40d4d9f054582659_text_16">
+      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: end; fill: #666666" x="16.325" y="378.643418" transform="rotate(-0 16.325 378.643418)">20</text>
+     </g>
+    </g>
+    <g id="svg_be8d40d4d9f054582659_ytick_8">
+     <g id="svg_be8d40d4d9f054582659_line2d_25">
+      <path d="M 22.325 331.08918 
+L 266.960353 331.08918 
+" clip-path="url(#svg_be8d40d4d9f054582659_p01428546a6)" style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linecap: round" />
+     </g>
+     <g id="svg_be8d40d4d9f054582659_line2d_26"></g>
+     <g id="svg_be8d40d4d9f054582659_text_17">
+      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: end; fill: #666666" x="16.325" y="334.888008" transform="rotate(-0 16.325 334.888008)">40</text>
+     </g>
+    </g>
+    <g id="svg_be8d40d4d9f054582659_ytick_9">
+     <g id="svg_be8d40d4d9f054582659_line2d_27">
+      <path d="M 22.325 287.33377 
+L 266.960353 287.33377 
+" clip-path="url(#svg_be8d40d4d9f054582659_p01428546a6)" style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linecap: round" />
+     </g>
+     <g id="svg_be8d40d4d9f054582659_line2d_28"></g>
+     <g id="svg_be8d40d4d9f054582659_text_18">
+      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: end; fill: #666666" x="16.325" y="291.132598" transform="rotate(-0 16.325 291.132598)">60</text>
+     </g>
+    </g>
+    <g id="svg_be8d40d4d9f054582659_ytick_10">
+     <g id="svg_be8d40d4d9f054582659_line2d_29">
+      <path d="M 22.325 243.578359 
+L 266.960353 243.578359 
+" clip-path="url(#svg_be8d40d4d9f054582659_p01428546a6)" style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linecap: round" />
+     </g>
+     <g id="svg_be8d40d4d9f054582659_line2d_30"></g>
+     <g id="svg_be8d40d4d9f054582659_text_19">
+      <text style="font-size: 10px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: end; fill: #666666" x="16.325" y="247.377188" transform="rotate(-0 16.325 247.377188)">80</text>
+     </g>
+    </g>
+   </g>
+   <g id="svg_be8d40d4d9f054582659_line2d_31">
+    <path d="M 29.591397 337.380086 
+L 41.702058 332.97795 
+L 53.812719 318.443391 
+L 65.92338 325.876531 
+L 78.034041 323.909581 
+L 90.144702 316.480647 
+L 102.255363 289.256657 
+L 114.366024 295.697578 
+L 126.476685 249.177591 
+L 138.587346 354.073575 
+L 150.698007 347.628895 
+L 162.808668 341.296769 
+L 174.919329 338.170049 
+L 187.02999 338.538737 
+" clip-path="url(#svg_be8d40d4d9f054582659_p01428546a6)" style="fill: none; stroke-dasharray: 2.8,2.1; stroke-dashoffset: 0; stroke: #b87700; stroke-width: 1.4" />
+   </g>
+   <g id="svg_be8d40d4d9f054582659_line2d_32">
+    <defs>
+     <path id="svg_be8d40d4d9f054582659_m9fafa4d67b" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #b87700; stroke-width: 1.4" />
+    </defs>
+    <g clip-path="url(#svg_be8d40d4d9f054582659_p01428546a6)">
+     <use xlink:href="#svg_be8d40d4d9f054582659_m9fafa4d67b" x="199.140651" y="337.47222" style="fill: #ffffff; stroke: #b87700; stroke-width: 1.4" />
+    </g>
+   </g>
+   <g id="svg_be8d40d4d9f054582659_line2d_33">
+    <path d="M 29.591397 337.380086 
+L 41.702058 335.413528 
+L 53.812719 332.479372 
+L 65.92338 345.993068 
+L 78.034041 342.553782 
+L 90.144702 341.172324 
+L 102.255363 330.225483 
+L 114.366024 333.804359 
+L 126.476685 340.837905 
+L 138.587346 328.170328 
+L 150.698007 297.078372 
+L 162.808668 301.971064 
+L 174.919329 306.372964 
+L 187.02999 301.140501 
+" clip-path="url(#svg_be8d40d4d9f054582659_p01428546a6)" style="fill: none; stroke: #6b6b6b; stroke-width: 2; stroke-linecap: round" />
+   </g>
+   <g id="svg_be8d40d4d9f054582659_line2d_34">
+    <g clip-path="url(#svg_be8d40d4d9f054582659_p01428546a6)">
+     <use xlink:href="#svg_be8d40d4d9f054582659_ma87c244369" x="199.140651" y="293.707757" style="fill: #ffffff; stroke: #6b6b6b; stroke-width: 2" />
+    </g>
+   </g>
+   <g id="svg_be8d40d4d9f054582659_line2d_35">
+    <path d="M 29.591397 337.380086 
+L 41.702058 333.948158 
+L 53.812719 326.971732 
+L 65.92338 330.882695 
+L 78.034041 327.569769 
+L 90.144702 329.14758 
+L 102.255363 317.911708 
+L 114.366024 318.920467 
+L 126.476685 322.816011 
+L 138.587346 323.884676 
+L 150.698007 316.591846 
+L 162.808668 316.050056 
+L 174.919329 309.473818 
+L 187.02999 299.650274 
+" clip-path="url(#svg_be8d40d4d9f054582659_p01428546a6)" style="fill: none; stroke: #b87700; stroke-width: 2; stroke-linecap: round" />
+   </g>
+   <g id="svg_be8d40d4d9f054582659_line2d_36">
+    <g clip-path="url(#svg_be8d40d4d9f054582659_p01428546a6)">
+     <use xlink:href="#svg_be8d40d4d9f054582659_m8cf8c02934" x="199.140651" y="304.592685" style="fill: #ffffff; stroke: #b87700; stroke-width: 2" />
+    </g>
+   </g>
+   <g id="svg_be8d40d4d9f054582659_patch_5">
+    <path d="M 22.325 418.6 
+L 266.960353 418.6 
+" style="fill: none; stroke: #e4e4e4; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square" />
+   </g>
+   <g id="svg_be8d40d4d9f054582659_text_20">
+    <text style="font-size: 9.5px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; fill: #191919" transform="translate(207.140651 334.049066)">Deflactado,</text>
+    <text style="font-size: 9.5px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; fill: #191919" transform="translate(207.140651 345.831663)">con atípicos</text>
+   </g>
+   <g id="svg_be8d40d4d9f054582659_text_21">
+    <text style="font-size: 9.5px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: start; fill: #191919" x="207.140651" y="296.17553" transform="rotate(-0 207.140651 296.17553)">FOB</text>
+   </g>
+   <g id="svg_be8d40d4d9f054582659_text_22">
+    <text style="font-size: 9.5px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: start; fill: #191919" x="207.140651" y="307.06083" transform="rotate(-0 207.140651 307.06083)">Deflactado</text>
+   </g>
+   <g id="svg_be8d40d4d9f054582659_text_23">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif; text-anchor: start; fill: #191919" x="22.325" y="237.578359" transform="rotate(-0 22.325 237.578359)">No cobre</text>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="svg_b871fe2bdeb1012a122c_p856e849581">
-   <rect x="22.325" y="9.270586" width="239.286875" height="200.194482" />
+  <clipPath id="svg_be8d40d4d9f054582659_p5e58008657">
+   <rect x="22.325" y="17.578359" width="244.635353" height="175.021641" />
+  </clipPath>
+  <clipPath id="svg_be8d40d4d9f054582659_p01428546a6">
+   <rect x="22.325" y="243.578359" width="244.635353" height="175.021641" />
   </clipPath>
  </defs>
 </svg></span></p>
 <p><span class="fig-fuente">Fuente: elaboración propia con datos del Servicio Nacional de Aduanas</span></p>
 </div>
+<p>El valor deflactado mide volumen. Para medir poder de compra haría falta un índice de precios externo. El índice de cada grupo se aplica a todo su valor, incluidos los servicios y los productos sin par comparable. Como cada grupo usa su propio índice, el cobre y lo demás no suman el total deflactado.</p>
+<details>
+<summary>
+Principales productos en dólares FOB y deflactados, en millones de US$
+</summary>
+<div class="ancho-tabla">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Producto</th>
+<th style="text-align: right;">FOB 2012</th>
+<th style="text-align: right;">FOB 2025</th>
+<th style="text-align: right;">Cambio FOB</th>
+<th style="text-align: right;">Índice 2025</th>
+<th style="text-align: right;">Deflactado 2025</th>
+<th style="text-align: right;">Cambio deflactado</th>
+<th style="text-align: right;">Años con aviso</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Concentrados de cobre</td>
+<td style="text-align: right;">15.736</td>
+<td style="text-align: right;">35.492</td>
+<td style="text-align: right;">126%</td>
+<td style="text-align: right;">116,8</td>
+<td style="text-align: right;">30.392</td>
+<td style="text-align: right;">93%</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cobre refinado</td>
+<td style="text-align: right;">22.419</td>
+<td style="text-align: right;">16.341</td>
+<td style="text-align: right;">−27%</td>
+<td style="text-align: right;">125,6</td>
+<td style="text-align: right;">13.007</td>
+<td style="text-align: right;">−42%</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Salmones y truchas</td>
+<td style="text-align: right;">2.890</td>
+<td style="text-align: right;">6.553</td>
+<td style="text-align: right;">127%</td>
+<td style="text-align: right;">149,2</td>
+<td style="text-align: right;">4.393</td>
+<td style="text-align: right;">52%</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Oro</td>
+<td style="text-align: right;">1.179</td>
+<td style="text-align: right;">3.375</td>
+<td style="text-align: right;">186%</td>
+<td style="text-align: right;">53,3</td>
+<td style="text-align: right;">6.330</td>
+<td style="text-align: right;">437%</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Celulosa</td>
+<td style="text-align: right;">2.529</td>
+<td style="text-align: right;">3.174</td>
+<td style="text-align: right;">26%</td>
+<td style="text-align: right;">101,3</td>
+<td style="text-align: right;">3.133</td>
+<td style="text-align: right;">24%</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cerezas</td>
+<td style="text-align: right;">376</td>
+<td style="text-align: right;">3.059</td>
+<td style="text-align: right;">713%</td>
+<td style="text-align: right;">65,6</td>
+<td style="text-align: right;">4.661</td>
+<td style="text-align: right;">1.138%</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Otro cobre</td>
+<td style="text-align: right;">3.600</td>
+<td style="text-align: right;">2.551</td>
+<td style="text-align: right;">−29%</td>
+<td style="text-align: right;">125,4</td>
+<td style="text-align: right;">2.035</td>
+<td style="text-align: right;">−43%</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Minerales de molibdeno y sus concentrados</td>
+<td style="text-align: right;">1.210</td>
+<td style="text-align: right;">2.529</td>
+<td style="text-align: right;">109%</td>
+<td style="text-align: right;">179,4</td>
+<td style="text-align: right;">1.410</td>
+<td style="text-align: right;">17%</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Litio</td>
+<td style="text-align: right;">306</td>
+<td style="text-align: right;">2.180</td>
+<td style="text-align: right;">613%</td>
+<td style="text-align: right;">224,4</td>
+<td style="text-align: right;">971</td>
+<td style="text-align: right;">218%</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Madera y sus manufacturas</td>
+<td style="text-align: right;">2.083</td>
+<td style="text-align: right;">2.090</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">107,1</td>
+<td style="text-align: right;">1.951</td>
+<td style="text-align: right;">−6%</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Yodo</td>
+<td style="text-align: right;">906</td>
+<td style="text-align: right;">1.529</td>
+<td style="text-align: right;">69%</td>
+<td style="text-align: right;">128,6</td>
+<td style="text-align: right;">1.189</td>
+<td style="text-align: right;">31%</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Vinos</td>
+<td style="text-align: right;">1.440</td>
+<td style="text-align: right;">1.316</td>
+<td style="text-align: right;">−9%</td>
+<td style="text-align: right;">97,9</td>
+<td style="text-align: right;">1.344</td>
+<td style="text-align: right;">−7%</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Minerales de hierro y sus concentrados</td>
+<td style="text-align: right;">1.339</td>
+<td style="text-align: right;">1.288</td>
+<td style="text-align: right;">−4%</td>
+<td style="text-align: right;">81,6</td>
+<td style="text-align: right;">1.579</td>
+<td style="text-align: right;">18%</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Uvas</td>
+<td style="text-align: right;">1.596</td>
+<td style="text-align: right;">1.167</td>
+<td style="text-align: right;">−27%</td>
+<td style="text-align: right;">94,7</td>
+<td style="text-align: right;">1.232</td>
+<td style="text-align: right;">−23%</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Productos con índice propio y más de US$ 1.000 millones en 2025. El índice de 2012 es 100. Un año lleva aviso si las celdas comparables cubren menos de 80% del valor o si las dos fórmulas que promedia el índice se alejan más de 5%; el máximo es 13.</p>
+<p>El valor deflactado del oro no es confiable. Se registra en kilos sin informar su pureza, y su índice baja aunque el precio internacional del oro subió 106%.</p>
+</details>
+<details>
+<summary>
+Dólares FOB y valor deflactado por año, en millones de US$
+</summary>
+<div class="ancho-tabla">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Año</th>
+<th style="text-align: right;">Cobre: FOB</th>
+<th style="text-align: right;">Cobre: deflactado</th>
+<th style="text-align: right;">No cobre: FOB</th>
+<th style="text-align: right;">No cobre: deflactado</th>
+<th style="text-align: right;">Total: FOB</th>
+<th style="text-align: right;">Total: deflactado</th>
+<th style="text-align: right;">No cobre: deflactado con todos los registros</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">2012</td>
+<td style="text-align: right;">41.756</td>
+<td style="text-align: right;">41.756</td>
+<td style="text-align: right;">37.125</td>
+<td style="text-align: right;">37.125</td>
+<td style="text-align: right;">78.880</td>
+<td style="text-align: right;">78.880</td>
+<td style="text-align: right;">37.125</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2013</td>
+<td style="text-align: right;">39.769</td>
+<td style="text-align: right;">43.038</td>
+<td style="text-align: right;">38.023</td>
+<td style="text-align: right;">38.693</td>
+<td style="text-align: right;">77.792</td>
+<td style="text-align: right;">81.921</td>
+<td style="text-align: right;">39.137</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2014</td>
+<td style="text-align: right;">35.777</td>
+<td style="text-align: right;">42.520</td>
+<td style="text-align: right;">39.365</td>
+<td style="text-align: right;">41.882</td>
+<td style="text-align: right;">75.142</td>
+<td style="text-align: right;">84.990</td>
+<td style="text-align: right;">45.780</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2015</td>
+<td style="text-align: right;">28.736</td>
+<td style="text-align: right;">43.728</td>
+<td style="text-align: right;">33.188</td>
+<td style="text-align: right;">40.094</td>
+<td style="text-align: right;">61.923</td>
+<td style="text-align: right;">84.532</td>
+<td style="text-align: right;">42.383</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2016</td>
+<td style="text-align: right;">27.086</td>
+<td style="text-align: right;">45.525</td>
+<td style="text-align: right;">34.760</td>
+<td style="text-align: right;">41.609</td>
+<td style="text-align: right;">61.845</td>
+<td style="text-align: right;">88.202</td>
+<td style="text-align: right;">43.282</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2017</td>
+<td style="text-align: right;">32.757</td>
+<td style="text-align: right;">44.353</td>
+<td style="text-align: right;">35.391</td>
+<td style="text-align: right;">40.887</td>
+<td style="text-align: right;">68.148</td>
+<td style="text-align: right;">85.813</td>
+<td style="text-align: right;">46.677</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2018</td>
+<td style="text-align: right;">35.682</td>
+<td style="text-align: right;">46.928</td>
+<td style="text-align: right;">40.395</td>
+<td style="text-align: right;">46.023</td>
+<td style="text-align: right;">76.077</td>
+<td style="text-align: right;">93.783</td>
+<td style="text-align: right;">59.121</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2019</td>
+<td style="text-align: right;">32.423</td>
+<td style="text-align: right;">45.974</td>
+<td style="text-align: right;">38.759</td>
+<td style="text-align: right;">45.562</td>
+<td style="text-align: right;">71.182</td>
+<td style="text-align: right;">92.567</td>
+<td style="text-align: right;">56.177</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2020</td>
+<td style="text-align: right;">33.359</td>
+<td style="text-align: right;">46.284</td>
+<td style="text-align: right;">35.544</td>
+<td style="text-align: right;">43.782</td>
+<td style="text-align: right;">68.903</td>
+<td style="text-align: right;">90.663</td>
+<td style="text-align: right;">77.441</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2021</td>
+<td style="text-align: right;">50.821</td>
+<td style="text-align: right;">45.827</td>
+<td style="text-align: right;">41.334</td>
+<td style="text-align: right;">43.293</td>
+<td style="text-align: right;">92.155</td>
+<td style="text-align: right;">88.913</td>
+<td style="text-align: right;">29.494</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2022</td>
+<td style="text-align: right;">42.460</td>
+<td style="text-align: right;">42.284</td>
+<td style="text-align: right;">55.546</td>
+<td style="text-align: right;">46.627</td>
+<td style="text-align: right;">98.006</td>
+<td style="text-align: right;">89.999</td>
+<td style="text-align: right;">32.440</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2023</td>
+<td style="text-align: right;">43.395</td>
+<td style="text-align: right;">42.471</td>
+<td style="text-align: right;">53.309</td>
+<td style="text-align: right;">46.874</td>
+<td style="text-align: right;">96.704</td>
+<td style="text-align: right;">90.182</td>
+<td style="text-align: right;">35.334</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2024</td>
+<td style="text-align: right;">50.517</td>
+<td style="text-align: right;">46.051</td>
+<td style="text-align: right;">51.297</td>
+<td style="text-align: right;">49.880</td>
+<td style="text-align: right;">101.815</td>
+<td style="text-align: right;">96.148</td>
+<td style="text-align: right;">36.763</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2025</td>
+<td style="text-align: right;">54.384</td>
+<td style="text-align: right;">44.281</td>
+<td style="text-align: right;">53.689</td>
+<td style="text-align: right;">54.370</td>
+<td style="text-align: right;">108.073</td>
+<td style="text-align: right;">97.831</td>
+<td style="text-align: right;">36.595</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2026 (ene–nov)</td>
+<td style="text-align: right;">65.979</td>
+<td style="text-align: right;">39.683</td>
+<td style="text-align: right;">57.087</td>
+<td style="text-align: right;">52.111</td>
+<td style="text-align: right;">123.066</td>
+<td style="text-align: right;">89.881</td>
+<td style="text-align: right;">37.082</td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
 </section>
 <section id="descomposición-del-crecimiento-20122025" class="level2">
 <h2 class="anchored" data-anchor-id="descomposición-del-crecimiento-20122025">Descomposición del crecimiento, 2012–2025</h2>
+<p>El aumento en dólares FOB se reparte entre valor unitario, cantidad y una parte que no se puede separar.</p>
 <div class="ancho-tabla">
 <table class="caption-top table">
 <thead>
@@ -3783,7 +4512,7 @@ L 261.611875 209.465068
 <li><strong>No cobre.</strong> La cantidad domina en todas las variantes: entre US$ 7.199 y 14.504 millones. El aporte del valor unitario es menor y su signo es incierto: de −1.147 a 3.231.</li>
 <li><strong>Total.</strong> Los dos efectos son positivos en todas las variantes, pero cuál es mayor cambia en 3 de ellas. Los datos no permiten afirmar que uno domine.</li>
 </ul>
-<p>Las cuatro últimas filas del cuadro reúnen lo que no se puede separar en precio y cantidad: productos exportados en uno solo de los dos años o sin par en el mismo país y mes, registros atípicos, servicios, maquinaria y bienes únicos.</p>
+<p>Las cuatro últimas filas del cuadro reúnen lo que no se puede separar en precio y cantidad: productos exportados en uno solo de los dos años o sin par en el mismo país y mes, registros atípicos, servicios, maquinaria y bienes únicos. El valor deflactado les aplica el mismo índice que al resto del grupo, así que sus porcentajes no son comparables con los de este cuadro.</p>
 <div class="figura">
 <p><span class="fig-titulo">Variación anual de las exportaciones y sus componentes</span></p>
 <p><span class="fig-unidad">Miles de millones de US$ corrientes. 2026 compara enero a noviembre de ambos años</span></p>
@@ -6697,7 +7426,7 @@ L 254.055646 418.6
 <p>Los tres meses más alejados del refinado tienen valores provisorios: noviembre de 2026 (9,8% sobre el precio), diciembre de 2020 (7,4% bajo el precio) y diciembre de 2025 (7,3% bajo el precio). En esos casos el valor del refinado se parece al precio del mes anterior: mientras más cambió el precio entre ambos meses, mayor es la diferencia (correlación de 0,97).</p>
 <p>La comparación también muestra el efecto de excluir los registros atípicos. Con todos los registros, septiembre de 2013 queda 21,8% bajo el precio, por dos registros que suman 49.945 toneladas y solo US$ 394 mil. Sin ellos, la diferencia es 0,5%.</p>
 <p>Con el precio ya definido, la diferencia de los concentrados se mueve sobre todo con el precio del tercer mes después del embarque (correlación de 0,74); la del refinado, con el del mes siguiente (0,63). Es coherente con los contratos de concentrados, que <a href="https://www.cochilco.cl/web/download/302/2021/8110/exportacion-de-concentrados-de-cobre-caracterizacion-de-condiciones-comerciales.pdf">según Cochilco</a> pueden usar el precio de un período posterior. En abril de 2020 los concentrados quedaron 19,2% sobre el precio, que después subió 14,5%. En abril de 2022 quedaron 13,3% bajo el precio, que después bajó 14,9%. El mes con mayor diferencia, enero de 2015 (21,8% sobre el precio), no tiene causa identificada.</p>
-<p>La pestaña «Precio del cobre» del <a href="#tablero-de-exportaciones-reales">tablero</a> muestra todos los meses.</p>
+<p>La pestaña «Precio del cobre» del <a href="#tablero-exportaciones">tablero</a> muestra todos los meses.</p>
 </section>
 </section>
 <section id="no-cobre-cerezas-litio-y-salmones" class="level2">
@@ -8593,6 +9322,46 @@ Controles de calidad, con y sin los registros atípicos
 </section>
 <section id="enero-a-noviembre-de-2026-cifras-provisorias" class="level2">
 <h2 class="anchored" data-anchor-id="enero-a-noviembre-de-2026-cifras-provisorias">Enero a noviembre de 2026, cifras provisorias</h2>
+<p>Las exportaciones suman US$ 123.066 millones, 26% más que en los mismos meses de 2025. Deflactadas suben 1%: las de cobre bajan 2% y las demás suben 7%.</p>
+<div class="ancho-tabla">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Cambio frente a los mismos meses de 2025</th>
+<th style="text-align: right;">Cobre</th>
+<th style="text-align: right;">No cobre</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Dólares FOB</td>
+<td style="text-align: right;">33%</td>
+<td style="text-align: right;">18%</td>
+<td style="text-align: right;">26%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Índice de valor unitario</td>
+<td style="text-align: right;">35%</td>
+<td style="text-align: right;">11%</td>
+<td style="text-align: right;">24%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Valor deflactado</strong></td>
+<td style="text-align: right;"><strong>−2%</strong></td>
+<td style="text-align: right;"><strong>7%</strong></td>
+<td style="text-align: right;"><strong>1%</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Valor deflactado, con todos los registros</td>
+<td style="text-align: right;">−2%</td>
+<td style="text-align: right;">13%</td>
+<td style="text-align: right;">5%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>La descomposición muestra lo mismo en dólares: el valor unitario explica 84% del aumento.</p>
 <div class="ancho-tabla">
 <table class="caption-top table">
 <thead>
@@ -8649,12 +9418,12 @@ Controles de calidad, con y sin los registros atípicos
 </tbody>
 </table>
 </div>
-<p>El valor unitario explica 84% del aumento respecto de los mismos meses de 2025. En cobre, el valor unitario sube 35% y la cantidad comparable baja 6%.</p>
+<p>En cobre, el valor unitario sube 35% y la cantidad comparable baja 6%. El valor deflactado baja menos porque incluye las exportaciones sin celda comparable.</p>
 <p>Estas cifras pueden cambiar. Gran parte del cobre se vende con un precio que se define después del embarque, y 74% del valor del cobre exportado desde julio de 2026 todavía no trae ese ajuste.</p>
 </section>
 <section id="confianza-en-los-resultados" class="level2">
 <h2 class="anchored" data-anchor-id="confianza-en-los-resultados">Confianza en los resultados</h2>
-<p><strong>Variantes.</strong> El cálculo se repitió con 17 variantes, que cambian un criterio a la vez. Las reglas para leer los resultados se fijaron antes de calcularlos. La regla de registros atípicos se agregó con la serie ya publicada, y sus límites se fijaron sin conocer su efecto. El precio internacional en los concentrados se agregó después de ver los resultados.</p>
+<p><strong>Variantes.</strong> El cálculo se repitió con 17 variantes, que cambian un criterio a la vez. Las reglas para leer los resultados se fijaron antes de calcularlos. La regla de registros atípicos se agregó con la serie ya publicada, y sus límites se fijaron sin conocer su efecto. El precio internacional en los concentrados y el valor deflactado se agregaron después de ver los resultados.</p>
 <details>
 <summary>
 Efectos 2012–2025 en cada variante, en millones de US$
@@ -9042,7 +9811,7 @@ Efectos hasta 2025 según el año de inicio, en millones de US$
 </table>
 </div>
 <p>El total se acerca al índice del Banco Central cuando se excluyen los registros atípicos. En concentrados la distancia es mayor: entre 2013 y 2025 este índice sube 26% y el del Banco Central, 65%. Con el índice del Banco Central, el precio pesaría todavía más en el aumento del cobre, y la cantidad, menos.</p>
-<p>Buena parte de la distancia se forma entre 2013 y 2016, cuando este índice baja 40% y el del Banco Central, 27%. Una parte menor viene del peso: el neto equivalía a 95,8% del bruto en 2013 y a 99,7% en 2016, lo que apunta a un cambio en la forma de registrarlo. Por tonelada neta, el valor baja 40%; por tonelada bruta, 38%. El precio internacional baja 34% en el mismo período. El resto de la distancia con el Banco Central no tiene causa establecida. El <a href="#tablero-de-exportaciones-reales">tablero</a> compara más productos.</p>
+<p>Buena parte de la distancia se forma entre 2013 y 2016, cuando este índice baja 40% y el del Banco Central, 27%. Una parte menor viene del peso: el neto equivalía a 95,8% del bruto en 2013 y a 99,7% en 2016, lo que apunta a un cambio en la forma de registrarlo. Por tonelada neta, el valor baja 40%; por tonelada bruta, 38%. El precio internacional baja 34% en el mismo período. El resto de la distancia con el Banco Central no tiene causa establecida. El <a href="#tablero-exportaciones">tablero</a> compara más productos.</p>
 <p><strong>Límites</strong></p>
 <ul>
 <li><strong>Precios provisorios en 2025.</strong> En el segundo semestre, 65% del valor del cobre no trae ajuste de precio. El Banco Central publicó US$ 107.004 millones de exportaciones de bienes para 2025 y después los revisó a US$ 110.363 millones, en línea con sus estimaciones del precio final del cobre. Los archivos de Aduanas usados aquí suman US$ 108.073 millones. Es probable que el efecto valor unitario de 2025 esté subestimado.</li>
@@ -9061,7 +9830,7 @@ Efectos hasta 2025 según el año de inicio, en millones de US$
 <li>Los índices usan la fórmula de Fisher, ponderada por valor FOB y encadenada por año, según el manual de índices de precios de exportación del FMI.</li>
 <li>Los cambios del arancel de 2017, 2020 y 2022 se tratan con familias de códigos vinculados.</li>
 <li>Las celdas comparables cubren al menos 80% del valor de los bienes no cobre en cada par de años.</li>
-<li>El tablero divide el valor nominal de los productos elegidos por su índice de Fisher. Lo recalcula para cada selección, y aplica el mismo índice a la parte sin celda comparable.</li>
+<li>El valor deflactado divide los dólares FOB de un grupo o producto por su índice de Fisher encadenado, y aplica el mismo índice a la parte sin celda comparable. El tablero recalcula el índice para cada selección de productos.</li>
 <li>En el cobre, cada mes se contrasta con el precio internacional. La causa de las diferencias se busca con reglas fijas y no cambia los índices.</li>
 </ol>
 <p>El detalle está en la <a href="https://github.com/Carlospcorreai/indicadores-exportaciones-chile/blob/main/METODOLOGIA_IVU.md">metodología</a>, en los <a href="https://github.com/Carlospcorreai/indicadores-exportaciones-chile/blob/main/docs/indices_2012_2026.md">resultados completos</a> y en la <a href="https://github.com/Carlospcorreai/indicadores-exportaciones-chile/blob/main/docs/auditoria.md">auditoría del proceso</a>.</p>
@@ -9072,7 +9841,7 @@ Efectos hasta 2025 según el año de inicio, en millones de US$
 <li><strong>Servicio Nacional de Aduanas de Chile:</strong> operaciones de salida 2012–2026, descargadas hasta el 22 de diciembre de 2026. Aduanas puede reemplazar sus archivos; el proyecto registra la huella digital (SHA-256) de cada uno.</li>
 <li><strong>Banco Mundial:</strong> <a href="https://www.worldbank.org/en/research/commodity-markets">Commodity Price Data (The Pink Sheet)</a>, con licencia <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
 <li><strong>Cochilco:</strong> <a href="https://www.cochilco.cl/web/download/302/2021/8110/exportacion-de-concentrados-de-cobre-caracterizacion-de-condiciones-comerciales.pdf">Exportación de concentrados de cobre: caracterización de condiciones comerciales</a>, 2021.</li>
-<li><strong>Banco Central de Chile:</strong> <a href="https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_BDP/MN_BDP42/BP6M_IND_EXPORT_CR2018_B">Base de Datos Estadísticos</a>, <a href="https://si3.bcentral.cl/estadisticas/Principal1/enlaces/Informes/BOLETIN/pdf/BE20260107.pdf">Boletín Estadístico del 7 de enero de 2026</a> y <a href="https://si3.bcentral.cl/estadisticas/Principal1/Informes/AnuarioBDP/pdf/Anuario_BDP_2025.pdf">Anuario de Balanza de Pagos 2025</a>, tabla 4. La información de origen es propiedad del Banco Central. Las variaciones, los valores reales y las comparaciones calculadas con ella son responsabilidad exclusiva de este informe.</li>
+<li><strong>Banco Central de Chile:</strong> <a href="https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_BDP/MN_BDP42/BP6M_IND_EXPORT_CR2018_B">Base de Datos Estadísticos</a>, <a href="https://si3.bcentral.cl/estadisticas/Principal1/enlaces/Informes/BOLETIN/pdf/BE20260107.pdf">Boletín Estadístico del 7 de enero de 2026</a> y <a href="https://si3.bcentral.cl/estadisticas/Principal1/Informes/AnuarioBDP/pdf/Anuario_BDP_2025.pdf">Anuario de Balanza de Pagos 2025</a>, tabla 4. La información de origen es propiedad del Banco Central. Las variaciones, los valores deflactados y las comparaciones calculadas con ella son responsabilidad exclusiva de este informe.</li>
 </ul>
 <p>Las <a href="https://github.com/Carlospcorreai/indicadores-exportaciones-chile/tree/main/informe/datos">tablas agregadas</a> que sostienen las cifras propias y el <a href="https://github.com/Carlospcorreai/indicadores-exportaciones-chile">código</a> están en GitHub.</p>
 <p>© 2026 Carlos Correa Iñiguez. El texto, las figuras y las tablas tienen todos los derechos reservados y se pueden citar con mención del autor y la fuente. El código tiene licencia MIT. <a href="https://github.com/Carlospcorreai/indicadores-exportaciones-chile#licencia-y-derechos-de-autor">Condiciones</a>.</p>
@@ -9085,7 +9854,8 @@ Efectos hasta 2025 según el año de inicio, en millones de US$
 const calculo = (() => {
   const suma = (filas, i) => filas.reduce((s, f) => s + f[i], 0);
 
-  /* Serie de una selección de productos: nominal, IVU encadenado (Fisher) y real.
+  /* Serie de una selección de productos: valor FOB (nominal), IVU encadenado (Fisher) y
+     valor deflactado (real), que es el valor FOB dividido por el IVU.
      Las cuatro sumas de cada producto se agregan antes de aplicar la fórmula.
      conAtipicos: usa todos los registros, también los atípicos. */
   function serie(datos, productos, conAtipicos, base) {
@@ -9146,7 +9916,7 @@ if (typeof document !== "undefined") (() => {
   const ultimo = D.anios.length - 1, resp = D.anios.indexOf(D.respuesta);
   const porNombre = new Map(D.productos.map((p) => [p.nombre, p]));
   const orden = [...D.productos].sort((a, b) => b.fob[resp] - a.fob[resp]);
-  const estado = { sel: new Set(), base: D.base_externa, atipicos: false, vista: "evolucion",
+  const estado = { sel: new Set(), base: D.inicio, atipicos: false, vista: "evolucion",
     busca: "", todos: false, columna: "nominal", sentido: -1, cobre: Object.keys(D.cobre.productos)[0] };
 
   const num = (v, d = 0) => (v === null || !isFinite(v) ? "s/d" :
@@ -9193,9 +9963,9 @@ if (typeof document !== "undefined") (() => {
         <div class="tb-lista" data-lista></div>
         <button type="button" class="tb-enlace" data-todos></button>
       </fieldset>
-      <fieldset><legend>2 · A precios de</legend><div class="tb-opciones" data-base></div></fieldset>
+      <fieldset><legend>2 · Deflactar a precios de</legend><div class="tb-opciones" data-base></div></fieldset>
       <fieldset><legend>3 · Registros atípicos</legend><div class="tb-opciones" data-atipicos></div>
-        <p class="tb-ayuda">Registros con un valor unitario muy lejos del habitual de su producto. Al excluirlos no entran al índice; el valor nominal los conserva.</p></fieldset>
+        <p class="tb-ayuda">Registros con un valor unitario muy lejos del habitual de su producto. Al excluirlos no entran al índice; el valor FOB los conserva.</p></fieldset>
     </form>
     <div class="tb-cuerpo">
       <div class="tb-pestanas" role="tablist"></div>
@@ -9324,30 +10094,30 @@ if (typeof document !== "undefined") (() => {
 
   function vistaEvolucion(s) {
     const nodo = q("[data-vista]"), t = titulo();
-    nodo.innerHTML = figura("Valor nominal y valor real", `Miles de millones de US$. El valor real descuenta el cambio del IVU y usa precios de ${estado.base}`, "nivel") +
+    nodo.innerHTML = figura("Valor FOB y valor deflactado", `Miles de millones de US$. El valor deflactado divide el valor FOB por el IVU, a precios de ${estado.base}`, "nivel") +
       figura("Índice de valor unitario (IVU)", `${estado.base} = 100. Fisher encadenado`, "ivu") +
       `<p class="fig-fuente">* ${D.final} cubre enero a ${D.mes} y no se compara con años completos. Fuente: elaboración propia con datos del Servicio Nacional de Aduanas</p>
-      <details><summary>Ver los datos en una tabla</summary>${tabla(["Año", "Nominal, US$ MM", `Real, US$ MM de ${estado.base}`, "IVU"],
+      <details><summary>Ver los datos en una tabla</summary>${tabla(["Año", "FOB, US$ MM", `Deflactado, US$ MM a precios de ${estado.base}`, "IVU"],
         D.anios.map((a, i) => [i === ultimo ? `${a}*` : a, num(s.nominal[i]), num(s.real[i]), num(s.ivu[i], 1)]))}</details>`;
     const mil = (v) => v.map((x) => (x === null ? null : x / 1000));
     const nominal = mil(s.nominal), real = mil(s.real);
     const mayor = Math.max(...nominal), d = mayor < 1 ? 2 : 1;
-    lineas(q('[data-g="nivel"]'), { unidad: "mil MM", decimales: d, desdeCero: true, descripcion: `${t}: valor nominal y real por año`,
-      series: [{ nombre: "Nominal", color: COLOR.nominal, valores: nominal, parcial: nominal[ultimo] },
-        { nombre: "Real", color: COLOR.real, valores: real, parcial: real[ultimo] }] });
+    lineas(q('[data-g="nivel"]'), { unidad: "mil MM", decimales: d, desdeCero: true, descripcion: `${t}: valor FOB y valor deflactado por año`,
+      series: [{ nombre: "FOB", color: COLOR.nominal, valores: nominal, parcial: nominal[ultimo] },
+        { nombre: "Deflactado", color: COLOR.real, valores: real, parcial: real[ultimo] }] });
     lineas(q('[data-g="ivu"]'), { unidad: "", decimales: 1, alto: 200, descripcion: `${t}: índice de valor unitario por año`,
       series: [{ nombre: "IVU", color: COLOR.ivu, valores: s.ivu, parcial: s.ivu[ultimo] }] });
-    exportar = [["anio", "meses", "nominal_usd_mm", `real_usd_mm_de_${estado.base}`, `ivu_${estado.base}_100`],
+    exportar = [["anio", "meses", "fob_usd_mm", `deflactado_usd_mm_a_precios_de_${estado.base}`, `ivu_${estado.base}_100`],
       ...D.anios.map((a, i) => [a, i === ultimo ? D.meses : 12, s.nominal[i], s.real[i], s.ivu[i]])];
   }
 
-  const COLUMNAS = [["nombre", "Producto"], ["nominal", `Nominal ${D.respuesta}`], ["real", `Real ${D.respuesta}`],
-    ["dreal", "Cambio real"], ["divu", "Cambio IVU"], ["duda", "Años con aviso"]];
+  const COLUMNAS = [["nombre", "Producto"], ["nominal", `FOB ${D.respuesta}`], ["real", `Deflactado ${D.respuesta}`],
+    ["dfob", "Cambio FOB"], ["dreal", "Cambio deflactado"], ["divu", "Cambio IVU"], ["duda", "Años con aviso"]];
   function vistaProductos() {
     const filas = elegidos().map((p) => {
       const s = calculo.serie(D, [p], estado.atipicos, estado.base);
       const cambio = (v) => (v[0] === null || v[resp] === null || !v[0] ? null : v[resp] / v[0] - 1);
-      return { nombre: p.nombre, nominal: s.nominal[resp], real: s.real[resp], dreal: cambio(s.real), divu: cambio(s.ivu),
+      return { nombre: p.nombre, nominal: s.nominal[resp], real: s.real[resp], dfob: cambio(s.nominal), dreal: cambio(s.real), divu: cambio(s.ivu),
         duda: p.con_indice ? s.dudas.filter((a) => a <= D.respuesta).length : null };
     });
     const c = estado.columna;
@@ -9355,15 +10125,15 @@ if (typeof document !== "undefined") (() => {
       a[c] === null ? 1 : b[c] === null ? -1 : estado.sentido * (a[c] - b[c])));
     const mayor = Math.max(...filas.map((f) => f.real || 0)) || 1;
     q("[data-vista]").innerHTML = `<p class="fig-titulo">Cada producto con su propio índice</p>
-      <p class="fig-unidad">US$ millones; real a precios de ${estado.base}. Cambios entre ${D.inicio} y ${D.respuesta}. Pulsa un producto para verlo solo</p>
+      <p class="fig-unidad">US$ millones; deflactado a precios de ${estado.base}. Cambios entre ${D.inicio} y ${D.respuesta}. Pulsa un producto para verlo solo</p>
       <div class="tb-tabla tb-ranking"><table><thead><tr>${COLUMNAS.map(([k, t]) => `<th scope="col"
         aria-sort="${k === c ? (estado.sentido < 0 ? "descending" : "ascending") : "none"}"><button type="button" data-orden="${k}">${t}${k === c ? (estado.sentido < 0 ? " ↓" : " ↑") : ""}</button></th>`).join("")}</tr></thead>
       <tbody>${filas.map((f) => `<tr><th scope="row"><button type="button" class="tb-enlace" data-solo="${esc(f.nombre)}">${esc(f.nombre)}</button></th>
         <td>${num(f.nominal)}</td><td class="tb-barra"><i style="--parte:${((f.real || 0) / mayor).toFixed(4)}"></i><span>${num(f.real)}</span></td>
-        <td>${pct(f.dreal)}</td><td>${pct(f.divu)}</td><td>${f.duda === null ? "s/d" : f.duda}</td></tr>`).join("")}</tbody></table></div>
-      <p class="fig-fuente">Años con aviso: de ${resp} comparaciones anuales, en cuántas las celdas comparables cubren menos de ${num(100 * D.cobertura_min)}% del valor o Laspeyres y Paasche se alejan más de 5%. Mientras más avisos, menos confiable es el índice. s/d: sin índice. Los valores reales de cada producto no suman el total real, porque los índices encadenados no son aditivos.</p>`;
-    exportar = [["producto", `nominal_${D.respuesta}_usd_mm`, `real_${D.respuesta}_usd_mm_de_${estado.base}`, "cambio_real", "cambio_ivu", "anios_con_aviso"],
-      ...filas.map((f) => [f.nombre, f.nominal, f.real, f.dreal, f.divu, f.duda])];
+        <td>${pct(f.dfob)}</td><td>${pct(f.dreal)}</td><td>${pct(f.divu)}</td><td>${f.duda === null ? "s/d" : f.duda}</td></tr>`).join("")}</tbody></table></div>
+      <p class="fig-fuente">Años con aviso: de ${resp} comparaciones anuales, en cuántas las celdas comparables cubren menos de ${num(100 * D.cobertura_min)}% del valor o Laspeyres y Paasche se alejan más de 5%. Mientras más avisos, menos confiable es el índice. s/d: sin índice. Los valores deflactados de cada producto no suman el total deflactado, porque los índices encadenados no son aditivos.</p>`;
+    exportar = [["producto", `fob_${D.respuesta}_usd_mm`, `deflactado_${D.respuesta}_usd_mm_a_precios_de_${estado.base}`, "cambio_fob", "cambio_deflactado", "cambio_ivu", "anios_con_aviso"],
+      ...filas.map((f) => [f.nombre, f.nominal, f.real, f.dfob, f.dreal, f.divu, f.duda])];
   }
 
   function vistaComparacion() {
@@ -9386,9 +10156,9 @@ if (typeof document !== "undefined") (() => {
       if (e.valor) e.real = e.valor.map((v, t) => (v === null || !e.precio[t] ? null : 100 * v / e.precio[t]));
       externas[fuente_] = e;
     }
-    const paneles = [["real", "Exportaciones reales", "Valor dividido por el índice de precio"],
+    const paneles = [["real", "Valor deflactado", "Valor dividido por el índice de precio"],
       ["precio", "Precio", "Este informe usa valor unitario; el Banco Mundial, el precio internacional"],
-      ["valor", "Valor nominal", "Sirve para ver si ambas fuentes miden lo mismo"]]
+      ["valor", "Valor en dólares", "Sirve para ver si ambas fuentes miden lo mismo"]]
       .filter(([k]) => k === "precio" || Object.values(externas).some((e) => e[k]));
     const series = (k) => [{ nombre: "Este informe", color: COLOR.propio, valores: propio[k] },
       ...Object.entries(externas).filter(([, e]) => e[k]).map(([f, e]) => ({ nombre: f, corto: f.replace("Banco ", "B. "), color: COLOR[f], valores: e[k] }))];
@@ -9397,7 +10167,7 @@ if (typeof document !== "undefined") (() => {
     nodo.innerHTML = botones + tabla([`Cambio ${D.inicio_externa}–${D.respuesta}`, "Este informe", ...Object.keys(externas)],
       paneles.map(([k, t]) => [t, pct(cambio(propio[k])), ...Object.values(externas).map((e) => (e[k] ? pct(cambio(e[k])) : "–"))])) +
       paneles.map(([k, t, u]) => figura(t, `${D.base_externa} = 100. ${u}`, k)).join("") +
-      `<p class="fig-fuente">Fuentes: elaboración propia con datos del Servicio Nacional de Aduanas${externas["Banco Central"] ? "; Banco Central de Chile, Base de Datos Estadísticos. La información de origen es propiedad del Banco Central; el valor real se calcula aquí y es responsabilidad de este informe" : ""}${externas["Banco Mundial"] ? "; Banco Mundial, Commodity Price Data (CC BY 4.0), promedio anual" : ""}. Las definiciones de producto son parecidas, no idénticas.${c.nombre === "Total de bienes" ? " Aquí el total no incluye servicios." : ""}</p>`;
+      `<p class="fig-fuente">Fuentes: elaboración propia con datos del Servicio Nacional de Aduanas${externas["Banco Central"] ? "; Banco Central de Chile, Base de Datos Estadísticos. La información de origen es propiedad del Banco Central; el valor deflactado se calcula aquí y es responsabilidad de este informe" : ""}${externas["Banco Mundial"] ? "; Banco Mundial, Commodity Price Data (CC BY 4.0), promedio anual" : ""}. Las definiciones de producto son parecidas, no idénticas.${c.nombre === "Total de bienes" ? " Aquí el total no incluye servicios." : ""}</p>`;
     for (const [k, t] of paneles) lineas(q(`[data-g="${k}"]`), { series: series(k), unidad: "", decimales: 1, alto: 210, descripcion: `${c.nombre}: ${t}, comparación entre fuentes` });
     exportar = [["medida", "fuente", "anio", `indice_${D.base_externa}_100`]];
     for (const [k] of paneles) for (const x of series(k)) x.valores.forEach((v, t) => { if (v !== null) exportar.push([k, x.nombre, D.anios[t], v]); });
@@ -9486,10 +10256,10 @@ if (typeof document !== "undefined") (() => {
     q("[data-titulo]").textContent = titulo();
     const alterna = estado.atipicos ? "sin registros atípicos" : "con todos los registros";
     q("[data-cifras]").innerHTML = [
-      [`Valor nominal ${D.respuesta}`, `US$\u00a0${num(s.nominal[resp])}\u00a0MM`, `${pct(cambio(s.nominal))} desde ${D.inicio}`],
-      [`Valor real ${D.respuesta}`, s.real[resp] === null ? "s/d" : `US$\u00a0${num(s.real[resp])}\u00a0MM`, `a precios de ${estado.base}`],
-      [`Cambio real ${D.inicio}–${D.respuesta}`, pct(cambio(s.real)), `${pct(cambio(otra.real))} ${alterna}`],
-      [`Cambio real ${parcial}`, pct(s.parcialReal), `frente a los mismos meses de ${D.respuesta}; ${pct(otra.parcialReal)} ${alterna}`],
+      [`Valor FOB ${D.respuesta}`, `US$\u00a0${num(s.nominal[resp])}\u00a0MM`, `${pct(cambio(s.nominal))} desde ${D.inicio}`],
+      [`Valor deflactado ${D.respuesta}`, s.real[resp] === null ? "s/d" : `US$\u00a0${num(s.real[resp])}\u00a0MM`, `a precios de ${estado.base}`],
+      [`Cambio deflactado ${D.inicio}–${D.respuesta}`, pct(cambio(s.real)), `${pct(cambio(otra.real))} ${alterna}`],
+      [`Cambio deflactado ${parcial}`, pct(s.parcialReal), `frente a los mismos meses de ${D.respuesta}; ${pct(otra.parcialReal)} ${alterna}`],
     ].map(([a, b, c]) => `<div><span>${a}</span><strong>${b}</strong><small>${c}</small></div>`).join("");
     ({ evolucion: () => vistaEvolucion(s), productos: vistaProductos, comparacion: vistaComparacion })[estado.vista]();
     const sinIndice = p.every((x) => !x.con_indice);
