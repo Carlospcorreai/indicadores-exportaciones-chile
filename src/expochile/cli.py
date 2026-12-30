@@ -265,7 +265,9 @@ def preparar_informe() -> None:
     """Tablas publicables, cifras, cuadros y gráficos que usa Quarto."""
     comparables = tablero.cargar_comparables(EXTERNAS)
     parametros = configuracion.cargar()
-    cambios = informe.preparar(parametros, INDICADORES, MANIFIESTO, INFORME, comparables)
+    cambios = informe.preparar(
+        parametros, INDICADORES, MANIFIESTO, INFORME, CONTRASTE, comparables
+    )
     print(f"Tablas que cambiaron: {', '.join(cambios) if cambios else 'ninguna'}")
 
 
@@ -276,7 +278,9 @@ def contrastar_concentrados() -> None:
     rutas = [SALIDAS / f"{a}.parquet" for a in configuracion.anios(parametros) if a <= fin]
     if not all(r.exists() for r in [LIMITES, REFERENCIAS / "oficial_codigo.parquet", *rutas]):
         raise limpieza.ErrorLimpieza("Faltan datos limpios: ejecuta make serie")
-    series = concentrados.leer_series(INFORME / "datos", CONTRASTE / "cochilco.csv", fin)
+    if not all((INDICES / f"{t}.csv").exists() for t in ("cobre_mensual", "comparables")):
+        raise concentrados.ErrorConcentrados("Faltan las series de contraste: ejecuta make indices")
+    series = concentrados.leer_series(INDICES, CONTRASTE / "cochilco.csv", fin)
     with base.conectar(parametros, rutas, REFERENCIAS, base.UN_HILO, LIMITES) as con:
         filas, reparto = concentrados.calcular(con, fin, *series)
     concentrados.guardar(CONTRASTE / "concentrados.csv", concentrados.COLUMNAS, filas)

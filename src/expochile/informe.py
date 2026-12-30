@@ -13,6 +13,7 @@ from typing import Any
 import duckdb
 
 from expochile import cobre as cobre_mes
+from expochile import concentrados as contraste
 from expochile import descarga, graficos, tablero
 from expochile.indices import (
     BENNET,
@@ -452,6 +453,16 @@ class Lector:
         filas = [f for f in self.cobre("Concentrados de cobre") if f["anio"] == anio]
         return math.fsum(f["fob_usd"] for f in filas) / math.fsum(f[peso] for f in filas)
 
+    def contraste_concentrados(self, anio: int) -> dict[str, Any]:
+        """Peso, cobre fino e índices de make concentrados."""
+        return next(f for f in self.datos["contraste_concentrados"] if f["anio"] == anio)
+
+    def parte_distancia(self, parte: str) -> tuple[float, float]:
+        """Parte de la distancia de los concentrados con el Banco Central, mínima y máxima."""
+        partes = [f[parte] / f["distancia"] for f in self.datos["contraste_reparto"]
+                  if f["hasta"] == self.respuesta]  # fmt: skip
+        return min(partes), max(partes)
+
     def precio_cobre(self, anio: int) -> float:
         return statistics.fmean(
             f["precio_internacional"] for f in self.cobre("Cobre refinado") if f["anio"] == anio
@@ -472,6 +483,19 @@ class Lector:
         return [s for s in orden if not s["categoria"].startswith("Resto")][:PRODUCTOS]
 
 
+def revisar_contraste(x: Lector) -> None:
+    """El informe cita las tablas de make concentrados: deben partir de estos mismos índices."""
+    anios = range(contraste.INICIO, x.respuesta + 1)
+    filas = {f["anio"]: (f["ivu_proyecto"], f["ivu_banco_central"])
+             for f in x.datos["contraste_concentrados"]}  # fmt: skip
+    if set(filas) != set(anios) or any(
+        not math.isclose(tabla, 100 * indice, abs_tol=1e-4)
+        for a in anios
+        for tabla, indice in zip(filas[a], x.concentrados(contraste.INICIO, a), strict=True)
+    ):
+        raise ErrorInforme("contraste/ no corresponde a estos índices: ejecuta make concentrados")
+
+
 def revisar_lectura(x: Lector) -> None:
     """El texto del informe afirma esto. Si deja de cumplirse, hay que reescribirlo."""
     cobre, no_cobre, total = (
@@ -486,6 +510,7 @@ def revisar_lectura(x: Lector) -> None:
                  for f in x.variantes("Total", x.tramo))  # fmt: skip
     respuesta = x.respuesta
     concentrados, acumulados = x.concentrados(2013, 2016), x.concentrados(2013, respuesta)
+    medidas = {a: x.contraste_concentrados(a) for a in (2013, respuesta)}
     ivu_no_cobre = x.ivu_por_calculo("No cobre")
     cambios = {s: x.cambio(s) for s in ("Total cobre", "Cobre refinado", "Concentrados de cobre",
                                         "No cobre", "Litio", "Total")}  # fmt: skip
@@ -557,6 +582,9 @@ def revisar_lectura(x: Lector) -> None:
             < central[TODOS]["distancia_media_absoluta"] / 2,
         "en concentrados el valor unitario baja más que el índice del Banco Central en 2013-2016":
             concentrados[0] < concentrados[1] < 1,
+        "la mayor parte de la distancia de los concentrados se forma entre 2013 y 2016":
+            math.log(concentrados[1] / concentrados[0])
+            > math.log(acumulados[1] / acumulados[0]) / 2,
         "el índice de concentrados sube menos que el del Banco Central hasta el año final":
             1 < acumulados[0] < acumulados[1],
         "medida con el precio internacional, la cantidad de concentrados sube menos":
@@ -580,8 +608,18 @@ def revisar_lectura(x: Lector) -> None:
             x.correlacion_precio("Cobre refinado", -1, provisorio=True) > 0.9,
         "la diferencia sigue al primer mes en refinado y al tercero en concentrados":
             (x.mejor_plazo("Cobre refinado"), x.mejor_plazo("Concentrados de cobre")) == (1, 3),
-        "por tonelada bruta los concentrados bajan menos que por tonelada neta en 2013-2016":
-            neto < bruto < concentrados[1],
+        "el peso neto de los concentrados se acerca al bruto entre 2013 y 2016":
+            neto < bruto,
+        "en 2013, cerca de la mitad del peso de los concentrados se declaraba seco":
+            0.4 < medidas[2013]["parte_seca"] < 0.55,
+        "las tres diferencias de medición cierran la mayor parte de la distancia y queda un resto":
+            min(x.parte_distancia(p)[0] for p in ("peso", "precio_definitivo", "ley")) > 0
+            and 0 < x.parte_distancia("sin_causa")[0] < x.parte_distancia("sin_causa")[1] < 0.5,
+        "con el precio definitivo estimado, el valor de los concentrados sube en el año final":
+            0 < medidas[respuesta]["alza_definitivo_min"] < medidas[respuesta]["alza_definitivo_max"],
+        "el cobre fino de los concentrados crece menos que su peso bruto":
+            1 < medidas[respuesta]["cobre_fino_t"] / medidas[2013]["cobre_fino_t"]
+            < medidas[respuesta]["peso_bruto_t"] / medidas[2013]["peso_bruto_t"],
         "las tres categorías con mayor efecto cantidad son cerezas, litio y salmones":
             [c["categoria"] for c in sorted(x.categorias(), key=lambda c: -c["cantidad"])[:3]]
             == ["Cerezas", "Litio", "Salmones y truchas"],
@@ -674,7 +712,7 @@ def variables(x: Lector, parametros: dict[str, Any], corte: str) -> dict[str, st
     v["concentrados_baja"], v["concentrados_baja_bc"] = pct(1 - propio), pct(1 - central)
     propio, central = x.concentrados(2013, x.respuesta)
     v["concentrados_sube"], v["concentrados_sube_bc"] = pct(propio - 1), pct(central - 1)
-    v |= variables_cobre(x) | variables_deflactado(x)
+    v |= variables_cobre(x) | variables_deflactado(x) | variables_contraste(x)
     coberturas = [
         min(f["cobertura_anterior"], f["cobertura_actual"])
         for f in x.datos["descomposicion"]
@@ -743,10 +781,31 @@ def variables_cobre(x: Lector) -> dict[str, str]:
         v[f"concentrados_{clave}_despues"] = pct(abs(f["cambio_precio_posterior"]), 1)
     neto, bruto = ({a: x.concentrado_por_tonelada(a, p) for a in (2013, 2016)}
                    for p in ("peso_neto_t", "peso_bruto_t"))  # fmt: skip
-    v["concentrados_baja_neto"] = pct(1 - neto[2016] / neto[2013])
-    v["concentrados_baja_bruto"] = pct(1 - bruto[2016] / bruto[2013])
     v["neto_bruto_2013"], v["neto_bruto_2016"] = (pct(bruto[a] / neto[a], 1) for a in (2013, 2016))
     v["precio_baja_2016"] = pct(1 - x.precio_cobre(2016) / x.precio_cobre(2013))
+    return v
+
+
+def variables_contraste(x: Lector) -> dict[str, str]:
+    """Cómo se reparte la distancia de los concentrados con el índice del Banco Central."""
+    v = {}
+    for clave in ("peso", "ley"):
+        v[f"distancia_{clave}"] = pct(x.parte_distancia(clave)[0])
+    resto = x.parte_distancia("sin_causa")
+    extremos = {
+        "distancia_definitivo": x.parte_distancia("precio_definitivo"),
+        "distancia_resto": resto,
+        "distancia_medicion": (1 - resto[1], 1 - resto[0]),
+    }
+    antes, ahora = (x.contraste_concentrados(a) for a in (contraste.INICIO, x.respuesta))
+    extremos["concentrados_definitivo"] = tuple(
+        ahora[f"alza_definitivo_{e}"] for e in ("min", "max")
+    )
+    for clave, (minimo, maximo) in extremos.items():
+        v[f"{clave}_min"], v[f"{clave}_max"] = pct(minimo), pct(maximo)
+    v["concentrados_sin_ajuste"] = pct(ahora["parte_sin_ajuste"])
+    for clave, columna in (("fino", "cobre_fino_t"), ("bruto", "peso_bruto_t")):
+        v[f"concentrados_{clave}_alza"] = pct(ahora[columna] / antes[columna] - 1)
     return v
 
 
@@ -928,11 +987,13 @@ def preparar(
     indicadores: Path,
     manifiesto: Path,
     carpeta: Path,
+    carpeta_contraste: Path,
     comparables: list[dict[str, Any]],
 ) -> list[str]:
     """Deja en informe/ todo lo que Quarto necesita. Devuelve las tablas que cambiaron."""
     datos, cambios = publicar_datos(indicadores, carpeta / "datos")
-    x = Lector(datos, parametros)
+    x = Lector(datos | contraste.leer_tablas(carpeta_contraste), parametros)
+    revisar_contraste(x)
     revisar_lectura(x)
     registros = descarga.vigentes(descarga.leer_manifiesto(manifiesto))
     fecha = max(f["fecha_descarga_utc"] for c, f in registros.items() if c.startswith("salidas_"))

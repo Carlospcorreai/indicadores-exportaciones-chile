@@ -1,7 +1,8 @@
 """Distancia entre los concentrados de este proyecto y el índice del Banco Central.
 
-Es una revisión posterior a los resultados: no entra al cálculo de los índices ni al
-informe. Agrega tres diferencias de medición, una sobre otra, al Fisher del proyecto:
+Es una revisión posterior a los resultados y no entra al cálculo de los índices. El
+informe cita sus tablas, así que se ejecuta antes. Agrega tres diferencias de medición,
+una sobre otra, al Fisher del proyecto:
 
 1. peso bruto en todos los años, porque parte del peso neto se declaraba seco hasta 2014;
 2. precio definitivo estimado en los embarques que conservan el valor declarado al salir;
@@ -46,6 +47,8 @@ COLUMNAS_REPARTO = {
     "hasta": "INTEGER", "traspaso": "DOUBLE", "distancia": "DOUBLE", "peso": "DOUBLE",
     "precio_definitivo": "DOUBLE", "ley": "DOUBLE", "sin_causa": "DOUBLE",
 }  # fmt: skip
+
+TABLAS = {"concentrados": COLUMNAS, "reparto": COLUMNAS_REPARTO}
 
 REGISTROS = """
 SELECT anio, mes, coalesce(pais, '') AS pais,
@@ -277,3 +280,19 @@ def guardar(ruta: Path, columnas: dict[str, str], filas: list[tuple[Any, ...]]) 
         escritor = csv.writer(archivo, lineterminator="\n")
         escritor.writerow(columnas)
         escritor.writerows(filas)
+
+
+def leer_tablas(carpeta: Path) -> dict[str, list[dict[str, Any]]]:
+    """Las tablas que escribe guardar, para el informe. Los vacíos quedan como nulos."""
+    tablas = {}
+    for nombre, columnas in TABLAS.items():
+        ruta = carpeta / f"{nombre}.csv"
+        if not ruta.exists():
+            raise ErrorConcentrados(f"Falta {ruta.name}: ejecuta make concentrados")
+        tipos = {c: int if tipo == "INTEGER" else float for c, tipo in columnas.items()}
+        with ruta.open(encoding="utf-8", newline="") as archivo:
+            tablas[f"contraste_{nombre}"] = [
+                {c: tipos[c](valor) if valor else None for c, valor in f.items()}
+                for f in csv.DictReader(archivo)
+            ]
+    return tablas

@@ -115,6 +115,18 @@ def test_falta_un_anio_de_cochilco(tmp_path):
         concentrados.leer_series(cli.INFORME / "datos", ruta, FIN)
 
 
+def test_leer_tablas_devuelve_lo_que_guardar_escribe(tmp_path):
+    fila_anual = (2013, *[0.5] * (len(concentrados.COLUMNAS) - 2), None)
+    concentrados.guardar(tmp_path / "concentrados.csv", concentrados.COLUMNAS, [fila_anual])
+    with pytest.raises(ErrorConcentrados, match="reparto.csv: ejecuta make concentrados"):
+        concentrados.leer_tablas(tmp_path)
+    fila_reparto = (2025, *[0.25] * (len(concentrados.COLUMNAS_REPARTO) - 1))
+    concentrados.guardar(tmp_path / "reparto.csv", concentrados.COLUMNAS_REPARTO, [fila_reparto])
+    tablas = concentrados.leer_tablas(tmp_path)
+    assert [tuple(f.values()) for f in tablas["contraste_concentrados"]] == [fila_anual]
+    assert [tuple(f.values()) for f in tablas["contraste_reparto"]] == [fila_reparto]
+
+
 # --- Tablas publicadas
 
 

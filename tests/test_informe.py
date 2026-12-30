@@ -8,7 +8,7 @@ import re
 import duckdb
 import pytest
 
-from expochile import cli, configuracion, graficos, informe, limpieza
+from expochile import cli, concentrados, configuracion, graficos, informe, limpieza
 from expochile.indices import TODOS
 from expochile.informe import ErrorInforme, Lector
 
@@ -30,7 +30,8 @@ def publicados():
 
 @pytest.fixture
 def lector(publicados):
-    return Lector(copy.deepcopy(publicados), PARAMETROS)
+    datos = copy.deepcopy(publicados) | concentrados.leer_tablas(cli.CONTRASTE)
+    return Lector(datos, PARAMETROS)
 
 
 def test_huellas_de_las_tablas_publicadas():
@@ -125,6 +126,59 @@ def test_un_cambio_de_resultado_detiene_el_informe(lector):
             fila["misma_lectura"] = False
     with pytest.raises(ErrorInforme, match="en cobre domina el valor unitario"):
         informe.revisar_lectura(lector)
+
+
+def test_un_contraste_de_otros_datos_detiene_el_informe(lector):
+    informe.revisar_contraste(lector)
+    lector.indice("Concentrados de cobre", 2020)["ivu_encadenado"] += 0.01
+    with pytest.raises(ErrorInforme, match="make concentrados"):
+        informe.revisar_contraste(lector)
+
+
+def test_un_contraste_sin_el_ultimo_anio_detiene_el_informe(lector):
+    lector.datos["contraste_concentrados"].pop()
+    with pytest.raises(ErrorInforme, match="make concentrados"):
+        informe.revisar_contraste(lector)
+
+
+def test_el_parrafo_de_los_concentrados_corresponde_al_contraste(lector):
+    """Recalcula desde los CSV, sin usar el código del informe."""
+
+    def leer(nombre):
+        with (cli.CONTRASTE / f"{nombre}.csv").open(encoding="utf-8") as archivo:
+            return list(csv.DictReader(archivo))
+
+    def pct(valor):
+        return f"{100 * valor:.0f}%"
+
+    reparto = [f for f in leer("reparto") if f["hasta"] == "2025"]
+    anual = {f["anio"]: f for f in leer("concentrados")}
+    antes, ahora = anual["2013"], anual["2025"]
+    minimo, maximo = {}, {}
+    for parte in ("peso", "precio_definitivo", "ley", "sin_causa"):
+        valores = sorted(float(f[parte]) / float(f["distancia"]) for f in reparto)
+        minimo[parte], maximo[parte] = valores[0], valores[-1]
+    # El peso y la ley no dependen del traspaso: el texto da una sola cifra.
+    assert all(pct(minimo[p]) == pct(maximo[p]) for p in ("peso", "ley"))
+    esperadas = {
+        "distancia_peso": pct(minimo["peso"]),
+        "distancia_ley": pct(minimo["ley"]),
+        "distancia_definitivo_min": pct(minimo["precio_definitivo"]),
+        "distancia_definitivo_max": pct(maximo["precio_definitivo"]),
+        "distancia_resto_min": pct(minimo["sin_causa"]),
+        "distancia_resto_max": pct(maximo["sin_causa"]),
+        "distancia_medicion_min": pct(1 - maximo["sin_causa"]),
+        "distancia_medicion_max": pct(1 - minimo["sin_causa"]),
+        "concentrados_sin_ajuste": pct(float(ahora["parte_sin_ajuste"])),
+        "concentrados_definitivo_min": pct(float(ahora["alza_definitivo_min"])),
+        "concentrados_definitivo_max": pct(float(ahora["alza_definitivo_max"])),
+        "concentrados_fino_alza": pct(float(ahora["cobre_fino_t"]) / float(antes["cobre_fino_t"]) - 1),
+        "concentrados_bruto_alza": pct(float(ahora["peso_bruto_t"]) / float(antes["peso_bruto_t"]) - 1),
+    }  # fmt: skip
+    cifras = informe.variables(lector, PARAMETROS, "hoy")
+    assert {c: cifras[c] for c in esperadas} == esperadas
+    parrafo = TEXTO.split("Buena parte de esa distancia")[1].split("**Límites**")[0]
+    assert [c for c in esperadas if f"{{{{< var {c} >}}}}" not in parrafo] == []
 
 
 def test_los_registros_atipicos_y_los_demas_suman_lo_exportado(publicados):

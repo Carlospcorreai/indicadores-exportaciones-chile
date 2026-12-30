@@ -43,7 +43,6 @@ Todos los datos son públicos y se descargan sin costo. El repositorio no incluy
 make test      # pruebas, sin descargar datos
 make all       # descarga, cálculo e informe
 make replica   # réplica independiente, después de make descargar
-make concentrados   # contraste de los concentrados, después de make serie
 ```
 
 | Paso | Programa | Resultado | Tiempo aproximado |
@@ -54,15 +53,15 @@ make concentrados   # contraste de los concentrados, después de make serie
 | `make piloto` | `resultados.py`, `celdas.py`, `ivu.py` | Prueba inicial 2023–2024 | 9 s |
 | `make serie` | `limpieza.py`, `atipicos.py`, `validacion.py`, `conciliacion.py`, `cobertura.py` | Base limpia, registros atípicos y conciliación | 51 s |
 | `make indices` | `indices.py`, `familias.py`, `cobre.py` | Índices, descomposición y variantes | 2 min 22 s |
+| `make concentrados` | `concentrados.py` | `contraste/concentrados.csv` y `contraste/reparto.csv` | Unos segundos |
 | `make informe` | `informe.py`, `tablero.py`, `graficos.py`, Quarto | Tablas publicadas e `informe/informe.html` | 4 s |
 | `make replica` | `replica/replica.py` | Comparación con lo publicado | 1 minuto |
-| `make concentrados` | `concentrados.py` | `contraste/concentrados.csv` y `contraste/reparto.csv`. Fuera de `make all` | Unos segundos |
 
 Los tiempos se midieron el 23 de diciembre de 2026 en un clon limpio, con los archivos originales ya descargados, en un equipo de 8 núcleos. Los programas están en `src/expochile/` y las consultas, en `sql/`. `informe/datos/SHA256SUMS` permite comprobar que una corrida da los mismos archivos.
 
 ## 4. Origen de cada cuadro y figura
 
-Todos usan las tablas de `informe/datos/`. Los cuadros los escribe `src/expochile/informe.py`; las figuras, `src/expochile/graficos.py`, y el tablero, `src/expochile/tablero.py` con `informe/tablero.js`.
+Los cuadros y las figuras usan las tablas de `informe/datos/`. Los cuadros los escribe `src/expochile/informe.py`; las figuras, `src/expochile/graficos.py`, y el tablero, `src/expochile/tablero.py` con `informe/tablero.js`.
 
 | Elemento del informe | Tabla de origen | Paso que la calcula |
 |---|---|---|
@@ -78,10 +77,11 @@ Todos usan las tablas de `informe/datos/`. Los cuadros los escribe `src/expochil
 | Cuadro: variantes | `variantes.csv` | `indices` |
 | Cuadro: año de inicio | `descomposicion.csv` | `indices` |
 | Cuadro: contraste externo | `contrastes.csv` | `indices` |
+| Texto: distancia de los concentrados con el Banco Central | `contraste/concentrados.csv` y `contraste/reparto.csv` | `concentrados` |
 | Regla de registros atípicos | `registros_atipicos.csv`, `atipicos_codigos.csv`, `atipicos_deteccion.csv` | `serie` |
 | Influencia de cada producto y año | `influencia.csv` | `indices` |
 
-El cuadro de la sección 7.1.1 de [`indices_2012_2026.md`](indices_2012_2026.md) usa `contraste/concentrados.csv` y `contraste/reparto.csv`, que calcula `make concentrados`.
+El cuadro de la sección 7.1.1 de [`indices_2012_2026.md`](indices_2012_2026.md) usa las dos tablas de `contraste/`.
 
 Las columnas de cada tabla están en [`diccionario_datos.md`](diccionario_datos.md) y las referencias bibliográficas, en [`METODOLOGIA_IVU.md`](../METODOLOGIA_IVU.md).
 

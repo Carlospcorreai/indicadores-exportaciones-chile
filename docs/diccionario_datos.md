@@ -249,7 +249,7 @@ Series anuales externas que usa el tablero. Las del Banco Central son propiedad 
 
 ## 3. Contraste de los concentrados: `contraste/`
 
-Datos de la sección 7.1.1 de [`indices_2012_2026.md`](indices_2012_2026.md). `cochilco.csv` se transcribió a mano y `make concentrados` calcula las otras dos. Los índices tienen base 2013 = 100. Los índices y las partes excluyen los registros atípicos; los totales de valor y peso los incluyen.
+Datos de la sección 7.1.1 de [`indices_2012_2026.md`](indices_2012_2026.md), que el informe cita en su contraste externo. `cochilco.csv` se transcribió a mano y `make concentrados` calcula las otras dos. Los índices tienen base 2013 = 100. Los índices y las partes excluyen los registros atípicos; los totales de valor y peso los incluyen.
 
 ### `cochilco.csv`
 

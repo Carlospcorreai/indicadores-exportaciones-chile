@@ -15,9 +15,9 @@ uv run --locked pytest tests/test_ivu.py::test_tabla_6_2   # una prueba
 uv run --locked python -m expochile.cli esquemas       # revisa las columnas de lo descargado
 ```
 
-- Orden del proceso: `descargar`, `externas`, `referencias`, `serie`, `indices`, `informe`, cada uno como objetivo de `make`. `make actualizar` los ejecuta todos; `make all` agrega el piloto. Con los datos ya descargados basta repetir desde el primer paso afectado: `serie` tarda cerca de un minuto, `indices` más de dos e `informe` unos segundos.
+- Orden del proceso: `descargar`, `externas`, `referencias`, `serie`, `indices`, `concentrados`, `informe`, cada uno como objetivo de `make`. `make actualizar` los ejecuta todos; `make all` agrega el piloto. Con los datos ya descargados basta repetir desde el primer paso afectado: `serie` tarda cerca de un minuto, `indices` más de dos e `informe` unos segundos.
 - `make replica` compara lo publicado en `informe/datos/` con un cálculo independiente. Ejecutarlo después de cualquier cambio que toque el cálculo.
-- `make concentrados` reparte la distancia de los concentrados con el Banco Central y escribe `contraste/`. Está fuera de `make all` y de `make actualizar`: repetirlo si cambian los datos o las tablas del informe, porque una prueba las compara.
+- `make concentrados` reparte la distancia de los concentrados con el Banco Central y escribe `contraste/`, que el informe cita. No entra al cálculo de los índices. `make informe` se detiene si `contraste/` quedó atrás.
 - `make publicar` sube el informe compuesto a GitHub Pages con `git push`. Solo con autorización explícita del autor, igual que cualquier otra subida (`PLAN.md`, fase 6).
 - Algunas pruebas de `test_tablero.py` ejecutan `informe/tablero.js` con `node` y se omiten si no está instalado.
 - No hay linter configurado. Los `# fmt: skip` protegen tablas alineadas a mano.
@@ -39,7 +39,7 @@ uv run --locked python -m expochile.cli esquemas       # revisa las columnas de 
 
 ## Lugares que deben cambiar juntos
 
-- **Un mes o un año nuevo:** `[periodo]` en `config/parametros.toml` y las constantes del inicio de `replica/replica.py` (`ANIOS`, `ULTIMO_MES`, `TRIMESTRES`), porque la réplica no lee `config/`.
+- **Un mes o un año nuevo:** `[periodo]` en `config/parametros.toml` y las constantes del inicio de `replica/replica.py` (`ANIOS`, `ULTIMO_MES`, `TRIMESTRES`), porque la réplica no lee `config/`. Si cambia `anio_respuesta`, agregar ese año a `contraste/cochilco.csv`.
 - **Un parámetro nuevo:** agregarlo también a `CLAVES` en `configuracion.py`; si no, no se valida.
 - **Un cambio en los resultados:** `informe.revisar_lectura` contiene cada afirmación del texto y detiene el proceso si los datos dejan de sostenerla. Hay que reescribir el texto y la afirmación, no relajar la condición. Las pruebas exigen además que los cuadros de `README.md` y `docs/indices_2012_2026.md` coincidan con `informe/datos/`.
 - **Una columna o tabla publicada nueva:** `informe.CONSULTAS` y `docs/diccionario_datos.md`, que una prueba compara con las tablas.
