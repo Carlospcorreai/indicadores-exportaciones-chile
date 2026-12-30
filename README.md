@@ -51,6 +51,7 @@ El informe queda en `informe/informe.html`. La primera descarga es de unos 117 M
 | `make serie` | Limpia 2012–2026, valida y concilia |
 | `make indices` | Calcula índices, descomposición y variantes. Tarda unos dos minutos |
 | `make replica` | Recalcula la respuesta desde los archivos originales con un programa independiente |
+| `make concentrados` | Reparte la distancia de los concentrados con el índice del Banco Central. No forma parte del cálculo principal |
 | `make informe` | Prepara gráficos y cifras, y compone el informe |
 | `make publicar` | Sube el informe ya compuesto a GitHub Pages |
 
@@ -91,9 +92,9 @@ GitHub muestra la cita en «Cite this repository», a partir de [`CITATION.cff`]
 
 | Parte | Condiciones |
 |---|---|
-| La metodología (`METODOLOGIA_IVU.md`), el informe, `docs/` y los demás textos, figuras y tablas | **Todos los derechos reservados.** Se pueden leer, enlazar, usar para verificar los resultados y citar con mención del autor y la fuente. Reproducirlos, traducirlos, adaptarlos o publicarlos en otro lugar requiere autorización escrita |
+| La metodología (`METODOLOGIA_IVU.md`), el informe, `docs/`, `contraste/` y los demás textos, figuras y tablas | **Todos los derechos reservados.** Se pueden leer, enlazar, usar para verificar los resultados y citar con mención del autor y la fuente. Reproducirlos, traducirlos, adaptarlos o publicarlos en otro lugar requiere autorización escrita |
 | El código: `src/`, `sql/`, `tests/`, `replica/`, `config/`, `.github/`, `Makefile`, `pyproject.toml`, `uv.lock` y, en `informe/`, `tablero.js`, `estilo.css` y `_quarto.yml` | Licencia [MIT](LICENSE) |
-| Los datos de origen, incluidas las series externas que aparecen en las tablas | Condiciones de Aduanas, del Banco Mundial (CC BY 4.0) y del Banco Central |
+| Los datos de origen, incluidas las series externas que aparecen en las tablas | Condiciones de Aduanas, del Banco Mundial (CC BY 4.0), del Banco Central y de Cochilco (reproducción permitida con mención de la fuente) |
 
 La reserva cubre la redacción y la presentación de este proyecto. No alcanza a los métodos y fórmulas en sí ni a las obras citadas, como el manual del FMI. GitHub permite a sus usuarios ver y bifurcar los repositorios públicos dentro de su servicio; eso no autoriza otros usos.
 

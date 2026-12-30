@@ -13,6 +13,7 @@ from expochile import (
     celdas,
     cobertura,
     cobre,
+    concentrados,
     conciliacion,
     configuracion,
     descarga,
@@ -50,6 +51,7 @@ CONCILIACION = RAIZ / "docs" / "conciliacion.md"
 DETALLE_INDICES = RAIZ / "docs" / "indices_detalle.md"
 ATIPICOS = RAIZ / "docs" / "atipicos.md"
 INFORME = RAIZ / "informe"
+CONTRASTE = RAIZ / "contraste"
 
 
 def descargar() -> None:
@@ -267,6 +269,21 @@ def preparar_informe() -> None:
     print(f"Tablas que cambiaron: {', '.join(cambios) if cambios else 'ninguna'}")
 
 
+def contrastar_concentrados() -> None:
+    """Reparto de la distancia de los concentrados con el índice del Banco Central."""
+    parametros = configuracion.cargar()
+    fin = parametros["lectura"]["anio_respuesta"]
+    rutas = [SALIDAS / f"{a}.parquet" for a in configuracion.anios(parametros) if a <= fin]
+    if not all(r.exists() for r in [LIMITES, REFERENCIAS / "oficial_codigo.parquet", *rutas]):
+        raise limpieza.ErrorLimpieza("Faltan datos limpios: ejecuta make serie")
+    series = concentrados.leer_series(INFORME / "datos", CONTRASTE / "cochilco.csv", fin)
+    with base.conectar(parametros, rutas, REFERENCIAS, base.UN_HILO, LIMITES) as con:
+        filas, reparto = concentrados.calcular(con, fin, *series)
+    concentrados.guardar(CONTRASTE / "concentrados.csv", concentrados.COLUMNAS, filas)
+    concentrados.guardar(CONTRASTE / "reparto.csv", concentrados.COLUMNAS_REPARTO, reparto)
+    print(f"concentrados: {len(filas)} filas\nreparto: {len(reparto)} filas")
+
+
 COMANDOS = {
     "descargar": descargar,
     "esquemas": verificar_esquemas,
@@ -276,6 +293,7 @@ COMANDOS = {
     "externas": descargar_externas,
     "indices": calcular_indices,
     "informe": preparar_informe,
+    "concentrados": contrastar_concentrados,
 }
 ERRORES = (
     configuracion.ErrorConfiguracion,
@@ -286,6 +304,7 @@ ERRORES = (
     celdas.ErrorCriterio,
     referencias.ErrorReferencia,
     externas.ErrorExternas,
+    concentrados.ErrorConcentrados,
     informe.ErrorInforme,
     tablero.ErrorTablero,
 )

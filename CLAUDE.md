@@ -17,6 +17,7 @@ uv run --locked python -m expochile.cli esquemas       # revisa las columnas de 
 
 - Orden del proceso: `descargar`, `externas`, `referencias`, `serie`, `indices`, `informe`, cada uno como objetivo de `make`. `make actualizar` los ejecuta todos; `make all` agrega el piloto. Con los datos ya descargados basta repetir desde el primer paso afectado: `serie` tarda cerca de un minuto, `indices` más de dos e `informe` unos segundos.
 - `make replica` compara lo publicado en `informe/datos/` con un cálculo independiente. Ejecutarlo después de cualquier cambio que toque el cálculo.
+- `make concentrados` reparte la distancia de los concentrados con el Banco Central y escribe `contraste/`. Está fuera de `make all` y de `make actualizar`: repetirlo si cambian los datos o las tablas del informe, porque una prueba las compara.
 - `make publicar` sube el informe compuesto a GitHub Pages con `git push`. Solo con autorización explícita del autor, igual que cualquier otra subida (`PLAN.md`, fase 6).
 - Algunas pruebas de `test_tablero.py` ejecutan `informe/tablero.js` con `node` y se omiten si no está instalado.
 - No hay linter configurado. Los `# fmt: skip` protegen tablas alineadas a mano.

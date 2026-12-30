@@ -1,6 +1,6 @@
 # Diccionario de datos
 
-Dos grupos de tablas: la base limpia, que se construye en tu equipo y no se publica, y las tablas agregadas del informe, que están en `informe/datos/`.
+Tres grupos de tablas: la base limpia, que se construye en tu equipo y no se publica; las tablas agregadas del informe, en `informe/datos/`, y las del contraste de los concentrados, en `contraste/`.
 
 ## 1. Base limpia: `data/limpios/salidas/{año}.parquet`
 
@@ -246,3 +246,52 @@ Series anuales externas que usa el tablero. Las del Banco Central son propiedad 
 | `medida` | `precio` o `valor` |
 | `anio` | Año |
 | `valor` | Banco Central: índice con 2018 = 100. Banco Mundial: promedio anual en la unidad de origen; el último año, si está incompleto, usa la variación entre los mismos meses |
+
+## 3. Contraste de los concentrados: `contraste/`
+
+Datos de la sección 7.1.1 de [`indices_2012_2026.md`](indices_2012_2026.md). `cochilco.csv` se transcribió a mano y `make concentrados` calcula las otras dos. Los índices tienen base 2013 = 100. Los índices y las partes excluyen los registros atípicos; los totales de valor y peso los incluyen.
+
+### `cochilco.csv`
+
+| Columna | Descripción |
+|---|---|
+| `anio` | Año |
+| `cobre_fino_kt` | Cobre fino exportado en concentrados, en miles de toneladas |
+| `publicacion`, `cuadro` | Publicación de Cochilco y cuadro de donde viene la cifra |
+| `enlace`, `sha256` | Dirección del PDF y su huella |
+
+### `concentrados.csv`
+
+`min` y `max` son los dos extremos del traspaso del cambio de precio al valor: el estimado y uno completo.
+
+| Columna | Descripción |
+|---|---|
+| `anio` | Año |
+| `fob_usd` | Valor exportado |
+| `peso_neto_t`, `peso_bruto_t` | Peso en toneladas |
+| `parte_seca` | Parte del peso bruto en registros con un neto menor que 96% del bruto |
+| `neto_bruto_seco` | Neto sobre bruto en esos registros |
+| `cobre_fino_t` | Cobre fino según Cochilco, en toneladas |
+| `ley` | Cobre fino sobre peso bruto |
+| `parte_sin_ajuste` | Parte del valor que conserva el FOB declarado al exportar |
+| `alza_definitivo_min`, `alza_definitivo_max` | Aumento del valor con el precio definitivo estimado |
+| `alza_oficial` | Diferencia de la tabla anual de Aduanas con el archivo. En 2025 es cero, porque esa tabla todavía no trae revisiones |
+| `ivu_proyecto` | Índice de valor unitario de este proyecto, con peso neto |
+| `ivu_bruto` | Con peso bruto |
+| `ivu_bruto_sin_pais`, `ivu_bruto_puerto` | Con peso bruto y celdas sin separar por país, o por región y puerto de embarque en vez de país |
+| `ivu_definitivo_min`, `ivu_definitivo_max` | Con peso bruto y precio definitivo estimado |
+| `ivu_fino_min`, `ivu_fino_max` | Lo anterior, por tonelada de cobre fino |
+| `ivu_banco_central`, `valor_banco_central` | Índices de precio y de valor del Banco Central |
+| `cantidad_banco_central` | Cantidad implícita: valor sobre precio |
+
+### `reparto.csv`
+
+Una fila por año final y traspaso. Las partes están en logaritmos y suman la distancia.
+
+| Columna | Descripción |
+|---|---|
+| `hasta` | Último año de la comparación, que parte en 2013 |
+| `traspaso` | Parte del cambio de precio que pasa al valor |
+| `distancia` | Logaritmo del índice del Banco Central sobre el del proyecto |
+| `peso`, `precio_definitivo`, `ley` | Parte que corresponde a cada diferencia de medición |
+| `sin_causa` | Lo que queda sin causa establecida |
