@@ -462,6 +462,18 @@ class Lector:
         fino = {f["anio"]: f["cobre_fino_kt"] for f in self.datos["contraste_cochilco"]}
         return {a: fino[a] / fino[self.inicio] for a in range(self.inicio, self.respuesta + 1)}
 
+    def banco_sobre_fino(self) -> dict[str, tuple[float, float]]:
+        """Concentrados que publica el Banco Central sobre el cobre fino de Cochilco.
+
+        Mínimo y máximo de los años anteriores a la separación y de los siguientes.
+        """
+        fino = {f["anio"]: 1000 * f["cobre_fino_kt"] for f in self.datos["contraste_cochilco"]}
+        tramos: dict[str, list[float]] = {"antes": [], "despues": []}
+        for f in self.datos["contraste_banco_central"]:
+            tramo = "antes" if f["anio"] < contraste.SEPARACION else "despues"
+            tramos[tramo].append(f["cantidad_t"] / fino[f["anio"]])
+        return {tramo: (min(partes), max(partes)) for tramo, partes in tramos.items()}
+
     def cantidad_equivalente(self) -> dict[int, float]:
         """Cantidad de concentrados valorada con el precio internacional, año inicial = 1."""
         tramos = {f["tramo"]: f["cantidad"] for f in self.datos["variantes"]
@@ -530,6 +542,7 @@ def revisar_lectura(x: Lector) -> None:
     concentrados, acumulados = x.concentrados(2013, 2016), x.concentrados(2013, respuesta)
     medidas = {a: x.contraste_concentrados(a) for a in (2013, respuesta)}
     fino, equivalente = x.cobre_fino(), x.cantidad_equivalente()
+    banco = x.banco_sobre_fino()
     ivu_no_cobre = x.ivu_por_calculo("No cobre")
     cambios = {s: x.cambio(s) for s in ("Total cobre", "Cobre refinado", "Concentrados de cobre",
                                         "No cobre", "Litio", "Total")}  # fmt: skip
@@ -645,6 +658,8 @@ def revisar_lectura(x: Lector) -> None:
         "el cobre fino de los concentrados crece menos que su peso bruto":
             1 < medidas[respuesta]["cobre_fino_t"] / medidas[2013]["cobre_fino_t"]
             < medidas[respuesta]["peso_bruto_t"] / medidas[2013]["peso_bruto_t"],
+        "desde 2016 los concentrados que publica el Banco Central se alejan del cobre fino":
+            banco["despues"][1] < banco["antes"][0],
         "las tres categorías con mayor efecto cantidad son cerezas, litio y salmones":
             [c["categoria"] for c in sorted(x.categorias(), key=lambda c: -c["cantidad"])[:3]]
             == ["Cerezas", "Litio", "Salmones y truchas"],
@@ -821,6 +836,7 @@ def variables_contraste(x: Lector) -> dict[str, str]:
         "distancia_definitivo": x.parte_distancia("precio_definitivo"),
         "distancia_resto": resto,
         "distancia_medicion": (1 - resto[1], 1 - resto[0]),
+        **{f"banco_fino_{tramo}": partes for tramo, partes in x.banco_sobre_fino().items()},
     }
     antes, ahora = (x.contraste_concentrados(a) for a in (contraste.INICIO, x.respuesta))
     extremos["concentrados_definitivo"] = tuple(

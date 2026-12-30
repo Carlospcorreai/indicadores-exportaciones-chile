@@ -249,7 +249,7 @@ Series anuales externas que usa el tablero. Las del Banco Central son propiedad 
 
 ## 3. Contraste de los concentrados: `contraste/`
 
-Datos de la sección 7.1.1 de [`indices_2012_2026.md`](indices_2012_2026.md), que el informe cita en su contraste externo. `cochilco.csv` se transcribió a mano y `make concentrados` calcula las otras dos. Los índices tienen base 2013 = 100. Los índices y las partes excluyen los registros atípicos; los totales de valor y peso los incluyen.
+Datos de la sección 7.1.1 de [`indices_2012_2026.md`](indices_2012_2026.md), que el informe cita en su contraste externo. `cochilco.csv` y `banco_central.csv` se transcribieron de los PDF y `make concentrados` calcula las otras dos. Los índices tienen base 2013 = 100. Los índices y las partes excluyen los registros atípicos; los totales de valor y peso los incluyen.
 
 ### `cochilco.csv`
 
@@ -258,6 +258,17 @@ Datos de la sección 7.1.1 de [`indices_2012_2026.md`](indices_2012_2026.md), qu
 | `anio` | Año |
 | `cobre_fino_kt` | Cobre fino exportado en concentrados, en miles de toneladas |
 | `publicacion`, `cuadro` | Publicación de Cochilco y cuadro de donde viene la cifra |
+| `enlace`, `sha256` | Dirección del PDF y su huella |
+
+### `banco_central.csv`
+
+Cantidad de concentrado de cobre que publica el Banco Central en sus *Indicadores de Comercio Exterior*. De 2013 a 2019 es el total revisado que trae el informe del año siguiente; la de 2020 suma los cuatro trimestres de su propio informe.
+
+| Columna | Descripción |
+|---|---|
+| `anio` | Año |
+| `cantidad_t` | Cantidad exportada, en toneladas. El informe no precisa si son de mineral o de cobre fino |
+| `publicacion`, `cuadro` | Informe y cuadro de donde viene la cifra |
 | `enlace`, `sha256` | Dirección del PDF y su huella |
 
 ### `concentrados.csv`

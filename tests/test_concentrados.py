@@ -118,6 +118,10 @@ def test_falta_un_anio_de_cochilco(tmp_path):
 def test_leer_tablas_devuelve_lo_que_guardar_escribe(tmp_path):
     cochilco = (2012, 2092.3, "Anuario", "Tabla 13.2", "https://x.cl/a.pdf", "ab" * 32)
     concentrados.guardar(tmp_path / "cochilco.csv", concentrados.COLUMNAS_COCHILCO, [cochilco])
+    banco = (2013, 2482694, "Indicadores", "Principales productos", "https://x.cl/b.pdf", "cd" * 32)
+    concentrados.guardar(
+        tmp_path / "banco_central.csv", concentrados.COLUMNAS_BANCO_CENTRAL, [banco]
+    )
     fila_anual = (2013, *[0.5] * (len(concentrados.COLUMNAS) - 2), None)
     concentrados.guardar(tmp_path / "concentrados.csv", concentrados.COLUMNAS, [fila_anual])
     with pytest.raises(ErrorConcentrados, match="reparto.csv: ejecuta make concentrados"):
@@ -126,6 +130,7 @@ def test_leer_tablas_devuelve_lo_que_guardar_escribe(tmp_path):
     concentrados.guardar(tmp_path / "reparto.csv", concentrados.COLUMNAS_REPARTO, [fila_reparto])
     tablas = concentrados.leer_tablas(tmp_path)
     assert [tuple(f.values()) for f in tablas["contraste_cochilco"]] == [cochilco]
+    assert [tuple(f.values()) for f in tablas["contraste_banco_central"]] == [banco]
     assert [tuple(f.values()) for f in tablas["contraste_concentrados"]] == [fila_anual]
     assert [tuple(f.values()) for f in tablas["contraste_reparto"]] == [fila_reparto]
 
@@ -175,7 +180,7 @@ def test_las_tablas_corresponden_a_las_del_informe(anual, reparto):
 
 def test_diccionario_describe_las_tablas_de_contraste():
     diccionario = (cli.RAIZ / "docs" / "diccionario_datos.md").read_text(encoding="utf-8")
-    for nombre in ("cochilco", "concentrados", "reparto"):
+    for nombre in concentrados.TABLAS:
         texto = diccionario.split(f"### `{nombre}.csv`")[1].split("###")[0]
         columnas = leer(cli.CONTRASTE / f"{nombre}.csv")[0]
         assert [c for c in columnas if f"`{c}`" not in texto] == []
@@ -187,6 +192,10 @@ def test_diccionario_describe_las_tablas_de_contraste():
 def rango(valores, separador=" a "):
     """Extremos redondeados; una sola cifra si coinciden."""
     return separador.join(dict.fromkeys(pct(v) for v in sorted(valores)))
+
+
+def extremos(valores):
+    return rango([min(valores), max(valores)], " y ")
 
 
 def test_el_cuadro_del_documento_corresponde_a_la_tabla(anual, reparto, seccion):
@@ -274,8 +283,38 @@ def test_el_texto_del_documento_corresponde_a_la_tabla(anual, reparto, seccion):
     assert corregido[0] < final["valor_banco_central"] < corregido[1]  # "en línea"
 
 
-def test_el_documento_cita_las_fuentes_de_la_tabla(seccion):
-    filas = leer(cli.CONTRASTE / "cochilco.csv")
+def test_la_cantidad_del_banco_central_corresponde_a_su_tabla(anual, seccion):
+    banco = {int(f["anio"]): f["cantidad_t"] for f in leer(cli.CONTRASTE / "banco_central.csv")}
+    fino = {a: anual[a]["cobre_fino_t"] for a in banco}
+    sobre_fino = {a: banco[a] / fino[a] for a in banco}
+    cuadro = {
+        "Miles de toneladas": [str(a) for a in banco],
+        "Banco Central": [numero(v / 1000, 0) for v in banco.values()],
+        "Cochilco, cobre fino": [numero(v / 1000, 0) for v in fino.values()],
+        "Banco Central sobre Cochilco": [pct(v) for v in sobre_fino.values()],
+    }
+    lineas = seccion.splitlines()
+    assert [n for n, v in cuadro.items() if f"| {n} | {' | '.join(v)} |" not in lineas] == []
+
+    antes = range(concentrados.INICIO, concentrados.SEPARACION)
+    sobre_bruto = [banco[a] / anual[a]["peso_bruto_t"] for a in antes]
+    implicita = {a: f["cantidad_banco_central"] for a, f in anual.items()}
+    bajas = [1 - serie[2016] / serie[2015] for serie in (banco, implicita)]
+    frases = [
+        f"Hasta 2015 queda entre {extremos([sobre_fino[a] for a in antes])} del cobre fino de "
+        f"Cochilco y entre {extremos(sobre_bruto)} del peso bruto",
+        f"En 2016 baja {pct(bajas[0])}, igual que la cantidad implícita en el índice",
+    ]
+    assert [f for f in frases if f not in seccion] == []
+    assert bajas[0] == pytest.approx(bajas[1], abs=5e-4)  # "igual"
+
+
+@pytest.mark.parametrize(
+    ("tabla", "anios"),
+    [("cochilco", range(2012, FIN + 1)), ("banco_central", range(concentrados.INICIO, 2021))],
+)
+def test_el_documento_cita_las_fuentes_de_la_tabla(seccion, tabla, anios):
+    filas = leer(cli.CONTRASTE / f"{tabla}.csv")
     assert {f["enlace"] for f in filas if f["enlace"] not in seccion} == set()
     assert all(len(f["sha256"]) == 64 for f in filas)
-    assert [f["anio"] for f in filas] == list(range(2012, FIN + 1))
+    assert [f["anio"] for f in filas] == list(anios)

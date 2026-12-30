@@ -148,6 +148,13 @@ def test_un_anio_sin_dato_de_cochilco_detiene_el_informe(lector):
         informe.revisar_contraste(lector)
 
 
+def test_un_banco_central_mas_cerca_del_cobre_fino_detiene_el_informe(lector):
+    ultimo = lector.datos["contraste_banco_central"][-1]
+    ultimo["cantidad_t"] = 3_300_000
+    with pytest.raises(ErrorInforme, match="se alejan del cobre fino"):
+        informe.revisar_lectura(lector)
+
+
 def test_el_parrafo_de_los_concentrados_corresponde_al_contraste(lector):
     """Recalcula desde los CSV, sin usar el código del informe."""
 
@@ -182,6 +189,14 @@ def test_el_parrafo_de_los_concentrados_corresponde_al_contraste(lector):
         "concentrados_fino_alza": pct(float(ahora["cobre_fino_t"]) / float(antes["cobre_fino_t"]) - 1),
         "concentrados_bruto_alza": pct(float(ahora["peso_bruto_t"]) / float(antes["peso_bruto_t"]) - 1),
     }  # fmt: skip
+    # El texto separa los años hasta 2015 y de 2016 a 2020.
+    fino = {f["anio"]: 1000 * float(f["cobre_fino_kt"]) for f in leer("cochilco")}
+    banco = {int(f["anio"]): float(f["cantidad_t"]) / fino[f["anio"]] for f in leer("banco_central")}
+    assert list(banco) == list(range(2013, 2021))
+    for tramo, anios in (("antes", range(2013, 2016)), ("despues", range(2016, 2021))):
+        partes = sorted(banco[a] for a in anios)
+        esperadas[f"banco_fino_{tramo}_min"] = pct(partes[0])
+        esperadas[f"banco_fino_{tramo}_max"] = pct(partes[-1])
     cifras = informe.variables(lector, PARAMETROS, "hoy")
     assert {c: cifras[c] for c in esperadas} == esperadas
     parrafo = TEXTO.split("Buena parte de esa distancia")[1].split("**Límites**")[0]

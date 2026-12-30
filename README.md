@@ -80,7 +80,7 @@ El informe queda en `informe/informe.html`. La primera descarga es de unos 117 M
 
 Los archivos de Aduanas quedan en `data/`, fuera del repositorio, porque su sitio reserva los derechos. El repositorio incluye solo tablas agregadas, en `informe/datos/`.
 
-El precio del cobre viene de *Commodity Price Data (The Pink Sheet)*, del Banco Mundial, con licencia CC BY 4.0. Los índices de contraste vienen de la Base de Datos Estadísticos, propiedad del Banco Central de Chile; las comparaciones calculadas con ellos son responsabilidad exclusiva de este proyecto.
+El precio del cobre viene de *Commodity Price Data (The Pink Sheet)*, del Banco Mundial, con licencia CC BY 4.0. Los índices de contraste vienen de la Base de Datos Estadísticos, propiedad del Banco Central de Chile, y la cantidad de concentrados que se compara con la de Cochilco, de sus *Indicadores de Comercio Exterior*. Las comparaciones calculadas con ellos son responsabilidad exclusiva de este proyecto.
 
 ## Cómo citarlo
 

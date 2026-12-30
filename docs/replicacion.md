@@ -11,6 +11,7 @@ Todos los datos son públicos y se descargan sin costo. El repositorio no incluy
 | [Servicio Nacional de Aduanas](https://www.aduana.cl/) | Operaciones de salida 2012–2026, tablas oficiales, códigos, clasificadores y correlaciones: 15 archivos anuales y 67 de referencia | Derechos reservados | No. `make descargar` los obtiene |
 | [Banco Mundial](https://www.worldbank.org/en/research/commodity-markets), Commodity Price Data | Precios mensuales del cobre y de otros productos | CC BY 4.0 | Promedios anuales y precio mensual del cobre |
 | [Banco Central de Chile](https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_BDP/MN_BDP42/BP6M_IND_EXPORT_CR2018_B), Base de Datos Estadísticos | Índices de precio y de valor de exportaciones | Uso permitido con cita. Información propiedad del Banco Central | Series anuales |
+| Banco Central de Chile, [*Indicadores de Comercio Exterior*](https://si3.bcentral.cl/estadisticas/principal1/informes/se/comex/indicadores.html) | Cantidad exportada de concentrado de cobre, 2013–2020 | Se pueden reproducir fragmentos con mención de la fuente, el título y el autor | Sí, en `contraste/banco_central.csv`, transcrita de los PDF |
 | [Comisión Chilena del Cobre](https://www.cochilco.cl/) (Cochilco), anuarios e informe de concentrados | Cobre fino exportado en concentrados, 2012–2025 | Reproducción permitida con mención de la fuente | Sí, en `contraste/cochilco.csv`, transcrita de los PDF |
 
 **Citas de los datos**
@@ -19,6 +20,7 @@ Todos los datos son públicos y se descargan sin costo. El repositorio no incluy
 - Servicio Nacional de Aduanas de Chile. [*Exportación por código arancelario*](https://www.aduana.cl/exportacion-por-codigo-arancelario/aduana/2018-12-14/095532.html) y [*Exportación por productos*](https://www.aduana.cl/exportacion-por-productos/aduana/2020-04-02/091449.html). Descarga del 22 de diciembre de 2026.
 - Banco Mundial. [*Commodity Price Data (The Pink Sheet)*](https://www.worldbank.org/en/research/commodity-markets), precios mensuales. Descarga del 23 de diciembre de 2026.
 - Banco Central de Chile. *Base de Datos Estadísticos*, [índices de precio](https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_BDP/MN_BDP42/BP6M_IND_EXPORT_CR2018_B) y de [valor](https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_BDP/MN_BDP42/BP6M_INV_EXPORT_A_CR2018_B) de exportaciones, 2018 = 100. Descarga del 23 de diciembre de 2026.
+- Banco Central de Chile. [*Indicadores de Comercio Exterior*](https://si3.bcentral.cl/estadisticas/principal1/informes/se/comex/indicadores.html), informes del cuarto trimestre de 2014 a 2020. Consulta del 29 de diciembre de 2026. `contraste/banco_central.csv` trae el enlace, el cuadro y la huella SHA-256 de cada PDF.
 - Comisión Chilena del Cobre. *Anuario de estadísticas del cobre y otros minerales*, ediciones 1999–2018 y 2005–2024, y *Mercado de concentrados e industria de fundiciones 2026*. Consulta del 29 de diciembre de 2026. `contraste/cochilco.csv` trae el enlace, el cuadro y la huella SHA-256 de cada PDF.
 
 **Versión de los datos.** `manifest/descargas.csv` registra la dirección, la fecha de descarga, el tamaño y la huella SHA-256 de cada archivo. Aduanas reemplaza sus archivos cuando los corrige. Si una huella cambia, el proceso conserva ambas versiones y los resultados pueden variar.
@@ -77,11 +79,11 @@ Los cuadros y las figuras usan las tablas de `informe/datos/`. Los cuadros los e
 | Cuadro: variantes | `variantes.csv` | `indices` |
 | Cuadro: año de inicio | `descomposicion.csv` | `indices` |
 | Cuadro: contraste externo | `contrastes.csv` | `indices` |
-| Texto: distancia de los concentrados con el Banco Central | `contraste/concentrados.csv` y `contraste/reparto.csv` | `concentrados` |
+| Texto: distancia de los concentrados con el Banco Central | `contraste/concentrados.csv`, `contraste/reparto.csv` y `contraste/banco_central.csv` | `concentrados`. La última se transcribió de los PDF |
 | Regla de registros atípicos | `registros_atipicos.csv`, `atipicos_codigos.csv`, `atipicos_deteccion.csv` | `serie` |
 | Influencia de cada producto y año | `influencia.csv` | `indices` |
 
-El cuadro de la sección 7.1.1 de [`indices_2012_2026.md`](indices_2012_2026.md) usa las dos tablas de `contraste/`.
+Los cuadros de la sección 7.1.1 de [`indices_2012_2026.md`](indices_2012_2026.md) usan las tablas de `contraste/`.
 
 Las columnas de cada tabla están en [`diccionario_datos.md`](diccionario_datos.md) y las referencias bibliográficas, en [`METODOLOGIA_IVU.md`](../METODOLOGIA_IVU.md).
 

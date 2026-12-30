@@ -24,6 +24,7 @@ from expochile import ivu
 
 PRODUCTO = "Concentrados de cobre"
 INICIO = 2013  # primer año del índice del Banco Central
+SEPARACION = 2016  # desde este año la cantidad que publica se aleja del cobre fino
 # El cambio de precio va del mes anterior al embarque al tercer mes posterior.
 MES_DECLARADO, MES_DEFINITIVO = -1, 3
 TOTAL = 1.0  # el valor recoge todo el cambio de precio
@@ -52,8 +53,14 @@ COLUMNAS_COCHILCO = {
     "anio": "INTEGER", "cobre_fino_kt": "DOUBLE", "publicacion": "VARCHAR", "cuadro": "VARCHAR",
     "enlace": "VARCHAR", "sha256": "VARCHAR",
 }  # fmt: skip
+COLUMNAS_BANCO_CENTRAL = {
+    "anio": "INTEGER", "cantidad_t": "INTEGER", "publicacion": "VARCHAR", "cuadro": "VARCHAR",
+    "enlace": "VARCHAR", "sha256": "VARCHAR",
+}  # fmt: skip
+# Las dos primeras se transcriben de los PDF; make concentrados calcula las otras.
 TABLAS = {
-    "cochilco": COLUMNAS_COCHILCO, "concentrados": COLUMNAS, "reparto": COLUMNAS_REPARTO,
+    "banco_central": COLUMNAS_BANCO_CENTRAL, "cochilco": COLUMNAS_COCHILCO,
+    "concentrados": COLUMNAS, "reparto": COLUMNAS_REPARTO,
 }  # fmt: skip
 LECTURA = {"INTEGER": int, "DOUBLE": float, "VARCHAR": str}
 
@@ -290,7 +297,7 @@ def guardar(ruta: Path, columnas: dict[str, str], filas: list[tuple[Any, ...]]) 
 
 
 def leer_tablas(carpeta: Path) -> dict[str, list[dict[str, Any]]]:
-    """Los datos de Cochilco y las tablas calculadas, para el informe. Los vacíos son nulos."""
+    """Las tablas transcritas y las calculadas, para el informe. Los vacíos son nulos."""
     tablas = {}
     for nombre, columnas in TABLAS.items():
         ruta = carpeta / f"{nombre}.csv"
