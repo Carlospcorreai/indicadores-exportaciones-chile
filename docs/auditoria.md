@@ -1,6 +1,6 @@
 # Auditoría del proceso
 
-Fecha: 23 de diciembre de 2026. Revisa el proceso completo, desde los archivos de Aduanas hasta el informe, con la exigencia de un artículo de investigación reproducible.
+Fecha: 23 de diciembre de 2026. El 29 de diciembre se actualizó el hallazgo 3 y se agregó el 16. Revisa el proceso completo, desde los archivos de Aduanas hasta el informe, con la exigencia de un artículo de investigación reproducible.
 
 La hizo Claude (Anthropic) por encargo de Carlos Correa Iñiguez. Es el mismo asistente que escribió el código, así que no reemplaza la revisión de una persona ajena al proyecto.
 
@@ -18,7 +18,7 @@ La hizo Claude (Anthropic) por encargo de Carlos Correa Iñiguez. Es el mismo as
 |---|---|---|---|
 | 1 | Pocos registros con cantidades o montos imposibles determinaban el índice de no cobre: 146,7 en 2025, frente a 98,7 sin ellos | Alta | Corregido. Regla de registros atípicos, fijada antes de calcular su efecto (`METODOLOGIA_IVU.md`, sección 7) |
 | 2 | La lectura del total depende del año de inicio y no se decía | Alta | Corregido. Cuadro por año de inicio en el informe |
-| 3 | Entre 2013 y 2025 el valor unitario de los concentrados sube 26% y el índice del Banco Central, 65% | Alta | Declarado. Se agregó una variante con el precio internacional. La causa sigue abierta |
+| 3 | Entre 2013 y 2025 el valor unitario de los concentrados sube 26% y el índice del Banco Central, 65% | Alta | Declarado. Entre 70% y 78% de la distancia corresponde al peso declarado, los precios definitivos de 2025 y la ley del mineral. El resto sigue abierto (`docs/indices_2012_2026.md`, sección 7.1.1) |
 | 4 | Con la fórmula de Bennet, el efecto valor unitario de no cobre cambia de signo | Media | Declarado. Se publican tres fórmulas de índice y dos de descomposición |
 | 5 | La comparación directa entre 2012 y 2025 se publicaba solo como índice. En dólares, el valor unitario explica 65% del aumento del cobre, frente a 87% encadenado | Media | Corregido. Es una variante más |
 | 6 | Los montos en dólares corrientes incluyen la inflación internacional en el efecto valor unitario | Media | En parte. Los resultados se muestran también deflactados por el índice de valor unitario, que mide volumen. La inflación sigue en el efecto valor unitario (sección 5) |
@@ -31,6 +31,7 @@ La hizo Claude (Anthropic) por encargo de Carlos Correa Iñiguez. Es el mismo as
 | 13 | Los cuadros del documento de resultados se copiaban a mano | Baja | Corregido. Una prueba exige que correspondan a las tablas publicadas |
 | 14 | Los filtros del índice del Banco Central se citan desde el resumen de su Estudio N.° 59, porque el documento completo no se pudo leer | Baja | En parte. Otra fuente del Banco confirma la fórmula (Moya, 2009). Faltan los filtros |
 | 15 | Deflactadas con el índice principal, las exportaciones de no cobre crecen 46% entre 2012 y 2025. Con los otros cuatro cálculos crecen entre 32% y 36% | Media | Declarado. El informe muestra el rango junto al cálculo principal. Su fórmula se fijó antes de calcular el índice; la regla de registros atípicos, después de publicar la serie y sin conocer su efecto (sección 4) |
+| 16 | Desde 2014 Aduanas pide declarar los productos mineros en kilos netos húmedos. Antes, cerca de la mitad del peso de los concentrados se declaraba seco. El cálculo principal junta ambas medidas: con peso bruto, el valor unitario de los concentrados sube 31% entre 2013 y 2025, frente a 26% en el cálculo principal. El hierro 26011110 tiene el mismo cambio, con un efecto de 0,1 a 0,2% en el índice de no cobre | Media | Declarado. El cálculo principal no cambia, porque el hallazgo es posterior a los resultados. La variante con peso bruto ya mostraba el efecto y mantiene la lectura |
 
 ## 3. Verificaciones
 
@@ -71,6 +72,7 @@ Los criterios del cálculo principal quedaron en un commit anterior al de sus re
 | 23 de diciembre, 14:39 | Törnqvist, Montgomery–Vartia y precio internacional en los concentrados | Todos los resultados | `3ea5088` |
 | 23 de diciembre | Cuadro por año de inicio | Todos los resultados | `c6d3cc2` |
 | 23 de diciembre | Valor deflactado por el índice de valor unitario | Todos los resultados | El que agrega `valor_deflactado.csv` |
+| 28 y 29 de diciembre | Revisión de la distancia de los concentrados con el Banco Central. El cálculo principal se mantiene | Todos los resultados | El que agrega la sección 7.1.1 de `docs/indices_2012_2026.md` |
 
 Las decisiones tomadas con resultados a la vista no cambian el cálculo principal. La regla de registros atípicos sí lo cambia, y por eso el informe muestra siempre el resultado anterior.
 
@@ -82,6 +84,6 @@ Las decisiones tomadas con resultados a la vista no cambian el cálculo principa
 4. **Depósito permanente y licencia.** Un DOI para el código y las tablas agregadas, por ejemplo en Zenodo, que también acepta archivos con [embargo](https://about.zenodo.org/policies/) hasta la fecha que fije el autor. Los textos, las figuras y las tablas tienen los derechos reservados; la revista puede pedir una licencia abierta o una cesión de derechos.
 5. **Deflactor.** El autor eligió mostrar los resultados en dólares FOB y deflactados por el índice de valor unitario. Un revisor puede pedir además dólares de poder de compra constante, que requieren un índice de precios externo.
 6. **Documentos del Banco Central.** Leer completo el [Estudio N.° 59](https://www.bcentral.cl/contenido/-/details/estudio-economico-estadistico-n-59) y confirmar los filtros. Leer también su nota sobre las [diferencias con las cifras de Aduanas](https://www.bcentral.cl/w/publicaciones/estadistica/bdp-fuentes-y-metodos-2026/1-medicion-del-comercio-exterior-de-bienes-diferencias-entre-cifras-del-bcch-y-aduanas) y su recuadro de noviembre de 2026 sobre la [valorización del cobre](https://www.bcentral.cl/documents/33528/2546144/BDP_20261811__Recuadro_Valorizaci%C3%B3n_cobre_fruta.pdf/9a65e52c-ec4b-42a3-e07d-d970de2d2347?t=1795026941335). El sitio no permitió leerlos de forma automática.
-7. **Concentrados.** Si esos documentos no explican la diferencia con el índice del Banco Central, consultar al Banco o a Cochilco.
+7. **Concentrados.** Consultar al Banco Central en qué unidad mide la cantidad de concentrados y si algo cambió en 2016. Es lo que falta para explicar el resto de la distancia. Falta también la fecha en que la Resolución Exenta 2941 se publicó en el Diario Oficial, y decidir si esta revisión se incorpora al código para que se pueda repetir.
 8. **Revisión externa.** Una persona ajena al proyecto debería repetir el cálculo y revisar los supuestos.
 9. **Declaraciones.** ORCID, financiamiento, conflictos de interés, contribuciones y uso de inteligencia artificial. Para esta última, el autor puede partir de este borrador y ajustarlo a lo que hizo: "El código, los documentos y la auditoría se prepararon con ayuda de Claude (Anthropic). El autor definió la pregunta, aprobó la metodología y asume la responsabilidad por el contenido".
