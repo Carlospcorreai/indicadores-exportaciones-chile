@@ -11,7 +11,7 @@ Todos los datos son públicos y se descargan sin costo. El repositorio no incluy
 | [Servicio Nacional de Aduanas](https://www.aduana.cl/) | Operaciones de salida 2012–2026, tablas oficiales, códigos, clasificadores y correlaciones: 15 archivos anuales y 67 de referencia | Derechos reservados | No. `make descargar` los obtiene |
 | [Banco Mundial](https://www.worldbank.org/en/research/commodity-markets), Commodity Price Data | Precios mensuales del cobre y de otros productos | CC BY 4.0 | Promedios anuales y precio mensual del cobre |
 | [Banco Central de Chile](https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_BDP/MN_BDP42/BP6M_IND_EXPORT_CR2018_B), Base de Datos Estadísticos | Índices de precio y de valor de exportaciones | Uso permitido con cita. Información propiedad del Banco Central | Series anuales |
-| [Comisión Chilena del Cobre](https://www.cochilco.cl/) (Cochilco), anuarios e informe de concentrados | Cobre fino exportado en concentrados, 2013–2025 | Reproducción permitida con mención de la fuente | Sí, en `contraste/cochilco.csv`, transcrita de los PDF |
+| [Comisión Chilena del Cobre](https://www.cochilco.cl/) (Cochilco), anuarios e informe de concentrados | Cobre fino exportado en concentrados, 2012–2025 | Reproducción permitida con mención de la fuente | Sí, en `contraste/cochilco.csv`, transcrita de los PDF |
 
 **Citas de los datos**
 

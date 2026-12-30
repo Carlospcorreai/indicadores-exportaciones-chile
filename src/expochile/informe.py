@@ -457,6 +457,21 @@ class Lector:
         """Peso, cobre fino e índices de make concentrados."""
         return next(f for f in self.datos["contraste_concentrados"] if f["anio"] == anio)
 
+    def cobre_fino(self) -> dict[int, float]:
+        """Cobre fino exportado en concentrados, según Cochilco, con el año inicial = 1."""
+        fino = {f["anio"]: f["cobre_fino_kt"] for f in self.datos["contraste_cochilco"]}
+        return {a: fino[a] / fino[self.inicio] for a in range(self.inicio, self.respuesta + 1)}
+
+    def cantidad_equivalente(self) -> dict[int, float]:
+        """Cantidad de concentrados valorada con el precio internacional, año inicial = 1."""
+        tramos = {f["tramo"]: f["cantidad"] for f in self.datos["variantes"]
+                  if (f["subindice"], f["variante"])
+                  == ("Concentrados de cobre", PRECIO_COBRE)}  # fmt: skip
+        serie = {self.inicio: 1.0}
+        for anio in range(self.inicio + 1, self.respuesta + 1):
+            serie[anio] = serie[anio - 1] * tramos[f"{anio - 1}–{anio}"]
+        return serie
+
     def parte_distancia(self, parte: str) -> tuple[float, float]:
         """Parte de la distancia de los concentrados con el Banco Central, mínima y máxima."""
         partes = [f[parte] / f["distancia"] for f in self.datos["contraste_reparto"]
@@ -494,6 +509,9 @@ def revisar_contraste(x: Lector) -> None:
         for tabla, indice in zip(filas[a], x.concentrados(contraste.INICIO, a), strict=True)
     ):
         raise ErrorInforme("contraste/ no corresponde a estos índices: ejecuta make concentrados")
+    con_fino = {f["anio"] for f in x.datos["contraste_cochilco"]}
+    if faltan := [str(a) for a in range(x.inicio, x.respuesta + 1) if a not in con_fino]:
+        raise ErrorInforme(f"Falta el cobre fino de {enumerar(faltan)} en contraste/cochilco.csv")
 
 
 def revisar_lectura(x: Lector) -> None:
@@ -511,6 +529,7 @@ def revisar_lectura(x: Lector) -> None:
     respuesta = x.respuesta
     concentrados, acumulados = x.concentrados(2013, 2016), x.concentrados(2013, respuesta)
     medidas = {a: x.contraste_concentrados(a) for a in (2013, respuesta)}
+    fino, equivalente = x.cobre_fino(), x.cantidad_equivalente()
     ivu_no_cobre = x.ivu_por_calculo("No cobre")
     cambios = {s: x.cambio(s) for s in ("Total cobre", "Cobre refinado", "Concentrados de cobre",
                                         "No cobre", "Litio", "Total")}  # fmt: skip
@@ -590,6 +609,12 @@ def revisar_lectura(x: Lector) -> None:
         "medida con el precio internacional, la cantidad de concentrados sube menos":
             1 < x.variante("Concentrados de cobre", PRECIO_COBRE)["cantidad"]
             < x.indice("Concentrados de cobre", respuesta)["cantidad_encadenada"] / 100,
+        "el cobre fino de los concentrados crece menos que su cantidad desde el año inicial":
+            1 < fino[respuesta]
+            < x.indice("Concentrados de cobre", respuesta)["cantidad_encadenada"] / 100,
+        "con el precio internacional, la cantidad solo iguala al cobre fino en el año final":
+            abs(equivalente[respuesta] / fino[respuesta] - 1) < 0.01
+            and all(equivalente[a] / fino[a] < 0.99 for a in range(x.inicio + 1, respuesta)),
         "con todos los registros, el refinado se aleja más en septiembre de 2013, y sin atípicos no":
             (registro["anio"], registro["mes"], registro["registros_atipicos"]) == (2013, 9, 2)
             and registro["diferencia_con_todos"] < 0 and abs(registro["diferencia"]) < 0.02,
@@ -787,7 +812,7 @@ def variables_cobre(x: Lector) -> dict[str, str]:
 
 
 def variables_contraste(x: Lector) -> dict[str, str]:
-    """Cómo se reparte la distancia de los concentrados con el índice del Banco Central."""
+    """Cobre fino de los concentrados y reparto de su distancia con el Banco Central."""
     v = {}
     for clave in ("peso", "ley"):
         v[f"distancia_{clave}"] = pct(x.parte_distancia(clave)[0])
@@ -806,6 +831,9 @@ def variables_contraste(x: Lector) -> dict[str, str]:
     v["concentrados_sin_ajuste"] = pct(ahora["parte_sin_ajuste"])
     for clave, columna in (("fino", "cobre_fino_t"), ("bruto", "peso_bruto_t")):
         v[f"concentrados_{clave}_alza"] = pct(ahora[columna] / antes[columna] - 1)
+    fino, equivalente = x.cobre_fino(), x.cantidad_equivalente()
+    v["concentrados_fino_alza_total"] = pct(fino[x.respuesta] - 1)
+    v["concentrados_equivalente_dista"] = pct(1 - min(equivalente[a] / fino[a] for a in fino))
     return v
 
 

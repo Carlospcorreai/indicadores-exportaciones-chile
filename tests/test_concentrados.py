@@ -116,6 +116,8 @@ def test_falta_un_anio_de_cochilco(tmp_path):
 
 
 def test_leer_tablas_devuelve_lo_que_guardar_escribe(tmp_path):
+    cochilco = (2012, 2092.3, "Anuario", "Tabla 13.2", "https://x.cl/a.pdf", "ab" * 32)
+    concentrados.guardar(tmp_path / "cochilco.csv", concentrados.COLUMNAS_COCHILCO, [cochilco])
     fila_anual = (2013, *[0.5] * (len(concentrados.COLUMNAS) - 2), None)
     concentrados.guardar(tmp_path / "concentrados.csv", concentrados.COLUMNAS, [fila_anual])
     with pytest.raises(ErrorConcentrados, match="reparto.csv: ejecuta make concentrados"):
@@ -123,6 +125,7 @@ def test_leer_tablas_devuelve_lo_que_guardar_escribe(tmp_path):
     fila_reparto = (2025, *[0.25] * (len(concentrados.COLUMNAS_REPARTO) - 1))
     concentrados.guardar(tmp_path / "reparto.csv", concentrados.COLUMNAS_REPARTO, [fila_reparto])
     tablas = concentrados.leer_tablas(tmp_path)
+    assert [tuple(f.values()) for f in tablas["contraste_cochilco"]] == [cochilco]
     assert [tuple(f.values()) for f in tablas["contraste_concentrados"]] == [fila_anual]
     assert [tuple(f.values()) for f in tablas["contraste_reparto"]] == [fila_reparto]
 
@@ -231,6 +234,13 @@ def test_el_texto_del_documento_corresponde_a_la_tabla(anual, reparto, seccion):
         return rango([signo * f[nombre] / f["distancia"] for f in corto], " y ")
 
     fino = [numero(f["cobre_fino_t"] / 1000, 0) for f in (inicio, final)]
+    cobre_2012 = next(f for f in leer(cli.CONTRASTE / "cochilco.csv") if f["anio"] == 2012)
+    peso_2012 = sum(
+        f["peso_bruto_t"] for f in leer(cli.INFORME / "datos" / "cobre_mensual.csv")
+        if (f["producto"], f["anio"]) == (concentrados.PRODUCTO, 2012)
+    )  # fmt: skip
+    ley_2012 = 1000 * cobre_2012["cobre_fino_kt"] / peso_2012
+    assert ley_2012 < inicio["ley"]
     frases = [
         f"declaraba seco, con un neto de {pct(inicio['neto_bruto_seco'])} del bruto",
         f"baja de US$ {mm(variantes['principal'])} a {mm(variantes['peso bruto'])} MM",
@@ -243,6 +253,7 @@ def test_el_texto_del_documento_corresponde_a_la_tabla(anual, reparto, seccion):
         f"(+{alza('cobre_fino_t', inicio, final)})",
         f"El peso bruto subió {alza('peso_bruto_t', inicio, final)}",
         f"bajó de {pct(inicio['ley'], 1)} a {pct(final['ley'], 1)}",
+        f"en 2012 la ley era de {pct(ley_2012, 1)}, menor que en 2013",
         f"el cobre fino exportado sube {alza('cobre_fino_t', previo, salto)}",
         f"Banco Central baja {pct(1 - salto['cantidad_banco_central'] / previo['cantidad_banco_central'])}",
         f"es {numero(final['ivu_bruto_puerto'])} con celdas por región y puerto, "
@@ -267,3 +278,4 @@ def test_el_documento_cita_las_fuentes_de_la_tabla(seccion):
     filas = leer(cli.CONTRASTE / "cochilco.csv")
     assert {f["enlace"] for f in filas if f["enlace"] not in seccion} == set()
     assert all(len(f["sha256"]) == 64 for f in filas)
+    assert [f["anio"] for f in filas] == list(range(2012, FIN + 1))

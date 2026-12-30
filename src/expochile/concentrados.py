@@ -48,7 +48,14 @@ COLUMNAS_REPARTO = {
     "precio_definitivo": "DOUBLE", "ley": "DOUBLE", "sin_causa": "DOUBLE",
 }  # fmt: skip
 
-TABLAS = {"concentrados": COLUMNAS, "reparto": COLUMNAS_REPARTO}
+COLUMNAS_COCHILCO = {
+    "anio": "INTEGER", "cobre_fino_kt": "DOUBLE", "publicacion": "VARCHAR", "cuadro": "VARCHAR",
+    "enlace": "VARCHAR", "sha256": "VARCHAR",
+}  # fmt: skip
+TABLAS = {
+    "cochilco": COLUMNAS_COCHILCO, "concentrados": COLUMNAS, "reparto": COLUMNAS_REPARTO,
+}  # fmt: skip
+LECTURA = {"INTEGER": int, "DOUBLE": float, "VARCHAR": str}
 
 REGISTROS = """
 SELECT anio, mes, coalesce(pais, '') AS pais,
@@ -283,13 +290,13 @@ def guardar(ruta: Path, columnas: dict[str, str], filas: list[tuple[Any, ...]]) 
 
 
 def leer_tablas(carpeta: Path) -> dict[str, list[dict[str, Any]]]:
-    """Las tablas que escribe guardar, para el informe. Los vacíos quedan como nulos."""
+    """Los datos de Cochilco y las tablas calculadas, para el informe. Los vacíos son nulos."""
     tablas = {}
     for nombre, columnas in TABLAS.items():
         ruta = carpeta / f"{nombre}.csv"
         if not ruta.exists():
             raise ErrorConcentrados(f"Falta {ruta.name}: ejecuta make concentrados")
-        tipos = {c: int if tipo == "INTEGER" else float for c, tipo in columnas.items()}
+        tipos = {c: LECTURA[tipo] for c, tipo in columnas.items()}
         with ruta.open(encoding="utf-8", newline="") as archivo:
             tablas[f"contraste_{nombre}"] = [
                 {c: tipos[c](valor) if valor else None for c, valor in f.items()}

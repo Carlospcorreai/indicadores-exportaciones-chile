@@ -110,7 +110,7 @@ Las cuatro últimas filas del cuadro reúnen lo que no se puede separar en preci
 
 El valor unitario de ambos productos siguió un recorrido parecido. La cantidad se movió en direcciones opuestas: entre 2012 y 2025, la de refinado bajó {{< var refinado_baja >}} y la de concentrados subió {{< var concentrados_alza >}}.
 
-La cantidad de concentrados se mide en peso del mineral, porque los datos no informan la ley. El cobre contenido puede haber crecido a otro ritmo. Si los concentrados se valoran con el precio internacional del metal, su cantidad sube {{< var concentrados_alza_equivalente >}}.
+La cantidad de concentrados se mide en peso del mineral, porque los datos no informan la ley. El cobre contenido creció menos en el mismo período: {{< var concentrados_fino_alza_total >}}, según Cochilco. Si los concentrados se valoran con el precio internacional del metal, su cantidad sube {{< var concentrados_alza_equivalente >}}. Esa estimación casi iguala al dato de Cochilco en 2025, pero queda hasta {{< var concentrados_equivalente_dista >}} por debajo en los años intermedios.
 
 ::: figura
 [Índices del cobre refinado y de los concentrados]{.fig-titulo}

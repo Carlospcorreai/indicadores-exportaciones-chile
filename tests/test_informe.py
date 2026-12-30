@@ -141,6 +141,13 @@ def test_un_contraste_sin_el_ultimo_anio_detiene_el_informe(lector):
         informe.revisar_contraste(lector)
 
 
+def test_un_anio_sin_dato_de_cochilco_detiene_el_informe(lector):
+    filas = lector.datos["contraste_cochilco"]
+    lector.datos["contraste_cochilco"] = [f for f in filas if f["anio"] not in (2012, 2020)]
+    with pytest.raises(ErrorInforme, match="cobre fino de 2012 y 2020"):
+        informe.revisar_contraste(lector)
+
+
 def test_el_parrafo_de_los_concentrados_corresponde_al_contraste(lector):
     """Recalcula desde los CSV, sin usar el código del informe."""
 
@@ -179,6 +186,36 @@ def test_el_parrafo_de_los_concentrados_corresponde_al_contraste(lector):
     assert {c: cifras[c] for c in esperadas} == esperadas
     parrafo = TEXTO.split("Buena parte de esa distancia")[1].split("**Límites**")[0]
     assert [c for c in esperadas if f"{{{{< var {c} >}}}}" not in parrafo] == []
+
+
+def test_el_cobre_contenido_en_los_concentrados_corresponde_a_cochilco(publicados, lector):
+    """Recalcula la frase del informe y la del documento, sin usar el código del informe."""
+    with (cli.CONTRASTE / "cochilco.csv").open(encoding="utf-8") as archivo:
+        fino = {int(f["anio"]): float(f["cobre_fino_kt"]) for f in csv.DictReader(archivo)}
+    variante = "precio internacional en cátodos y concentrados"
+    cantidad = {f["tramo"]: f["cantidad"] for f in publicados["variantes"]
+                if (f["subindice"], f["variante"]) == ("Concentrados de cobre", variante)}  # fmt: skip
+    nivel, distancias = 1.0, {}
+    for anio in range(2013, 2026):
+        nivel *= cantidad[f"{anio - 1}–{anio}"]
+        distancias[anio] = nivel / (fino[anio] / fino[2012]) - 1
+    assert nivel == pytest.approx(cantidad["2012–2025"], abs=1e-4)
+    assert max(distancias, key=distancias.get) == 2025
+    alza, estimada, dista = (
+        f"{100 * v:.0f}%" for v in (fino[2025] / fino[2012] - 1, nivel - 1, -min(distancias.values()))
+    )
+
+    cifras = informe.variables(lector, PARAMETROS, "hoy")
+    nombres = ["concentrados_fino_alza_total", "concentrados_alza_equivalente",
+               "concentrados_equivalente_dista"]  # fmt: skip
+    assert [cifras[n] for n in nombres] == [alza, estimada, dista]
+    parrafo = next(p for p in TEXTO.splitlines() if p.startswith("La cantidad de concentrados"))
+    assert [n for n in nombres if f"{{{{< var {n} >}}}}" not in parrafo] == []
+    documento = (cli.RAIZ / "docs" / "indices_2012_2026.md").read_text(encoding="utf-8")
+    parrafo = next(p for p in documento.splitlines() if p.startswith("**Cobre, 2012–2025.**"))
+    for frase in (f"contienen sube {alza}, según Cochilco", f"la cantidad sube {estimada}",
+                  f"queda hasta {dista} por debajo"):  # fmt: skip
+        assert frase in parrafo
 
 
 def test_los_registros_atipicos_y_los_demas_suman_lo_exportado(publicados):
