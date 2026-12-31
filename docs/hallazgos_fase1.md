@@ -4,7 +4,7 @@ Archivos descargados el 22 de diciembre de 2026 (15 anuales y 67 de referencia).
 
 ## 1. Peso neto
 
-Ninguna de las 19 columnas se llama peso neto. Sin embargo, `CANTIDAD_MERCANCIA` lo entrega cuando `COD_UNIDAD_MEDIDA` es 6, que la tabla de Aduanas define como "KILO NETO".
+Ninguna de las 19 columnas se llama peso neto. Sin embargo, `CANTIDAD_MERCANCIA` lo entrega cuando `COD_UNIDAD_MEDIDA` es 6, que la tabla de Aduanas define como "KILO NETO". Aduanas lo confirmó el 31 de diciembre de 2026, en respuesta a una consulta del autor: la variable es la cantidad declarada en su unidad, y el código 6 corresponde a kilos netos.
 
 | Medida | Resultado |
 |---|---|
@@ -40,7 +40,11 @@ Porcentaje de filas con valor ajustado distinto del original, en las modalidades
 
 Un porcentaje alto significa que la mayoría de las filas **ya tiene** su valor ajustado. En enero de 2024, 83% de las filas está ajustado; en diciembre, solo 4%. Medido por valor, 95% en enero y 9% en diciembre.
 
-Los archivos de 2012 a 2017 están ajustados en todos los meses. Los de 2018 a 2025 parecen generados al cierre de cada año y no actualizados después, por lo que el segundo semestre conserva en gran parte valores provisorios.
+Los archivos de 2012 a 2017 están ajustados en todos los meses. Los de 2018 a 2025 parecen generados al cierre de cada año y no actualizados después, por lo que el segundo semestre conserva en gran parte valores provisorios. Aduanas lo confirmó en la misma respuesta: cada publicación mensual actualiza el año en curso, y los archivos de años anteriores no se actualizan de forma periódica.
+
+El corte calza con el plazo legal. El exportador tiene 210 días corridos, desde que legaliza la salida, para informar el valor definitivo, y puede pedir una prórroga de hasta 90 ([Compendio de Normas Aduaneras, capítulo 4](https://www.aduana.cl/capitulo-4-salida-de-mercancias/aduana/2007-02-16/180251.html), numeral 12). En el archivo de 2025, publicado el 2 de enero de 2026, el porcentaje ajustado cae de 72% en mayo a 63% en junio y 38% en julio. En el de 2026, publicado el 4 de diciembre, cae un mes antes: de 74% en abril a 61% en mayo y 43% en junio.
+
+Los valores definitivos de 2025 ya deberían estar informados. Para una salida del 31 de diciembre, el plazo con todas sus prórrogas venció el 16 de diciembre de 2026: 50 días para legalizarla y 300 para el informe. Aduanas no respondió si puede entregar los archivos con esos valores. Su última tabla multianual, del 31 de marzo de 2026, trae revisados 2022 a 2024 y deja 2025 igual al archivo.
 
 Las tablas oficiales por código sí incluyen revisiones posteriores:
 

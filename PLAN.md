@@ -210,7 +210,7 @@ El piloto está en `docs/piloto_2024.md`. La serie está en `docs/serie_2012_202
 5. Productos no cobre que más aportan a cada efecto.
 
 **Qué se publica:** código, manifiesto, documentos, indicadores agregados y datos sintéticos de prueba.
-**Qué no se publica por ahora:** archivos originales, base limpia ni una muestra real, porque el sitio reserva derechos. La muestra real se agrega si Aduanas lo confirma por OIRS.
+**Qué no se publica por ahora:** archivos originales ni base limpia, porque el sitio reserva derechos, ni una muestra real. Aduanas confirmó por OIRS, el 31 de diciembre de 2026, que la muestra se puede incluir. Falta decidir si se agrega.
 
 ## 11. Riesgos
 
@@ -228,7 +228,7 @@ El piloto está en `docs/piloto_2024.md`. La serie está en `docs/serie_2012_202
 Banco Central: sus condiciones permiten publicar y adaptar los datos citando la fuente, y piden estar registrado para utilizarlos. El autor ya está registrado (23 de diciembre de 2026), así que el contraste se mantiene.
 
 No bloquean el avance:
-- Consulta a OIRS sobre la reutilización de los datos: por ahora no se envía. La base y los archivos originales siguen sin publicarse.
+- Consulta a OIRS sobre la reutilización de los datos: enviada el 24 de diciembre de 2026 y respondida el 31 (`docs/replicacion.md`, sección 1). La base y los archivos originales siguen sin publicarse.
 
 ## 13. Decisiones tomadas
 
@@ -257,7 +257,7 @@ No bloquean el avance:
 ## 14. Preguntas pendientes
 
 **Por resolver con los datos**
-1. ¿Cuánto cambia el efecto valor unitario de 2025 cuando Aduanas publique sus cifras revisadas?
+1. ¿Cuánto cambia el efecto valor unitario de 2025 cuando Aduanas publique sus cifras revisadas? El archivo de 2025 ya no se actualiza de forma periódica, así que la revisión vendría de sus tablas oficiales o de una entrega aparte (`docs/hallazgos_fase1.md`, sección 3).
 
 2. ¿Por qué el índice de precios de los concentrados del Banco Central sube más que el valor unitario de Aduanas entre 2013 y 2025 (65% frente a 26%)?
 

@@ -6,9 +6,11 @@ Describe los datos, los programas y los pasos para repetir los resultados de "Pr
 
 Todos los datos son públicos y se descargan sin costo. El repositorio no incluye los archivos originales de Aduanas, porque su sitio reserva los derechos. Incluye las tablas agregadas que sostienen cada cifra, en `informe/datos/`.
 
+El 31 de diciembre de 2026 Aduanas respondió una consulta del autor sobre el uso de sus datos. La información de su sitio es pública, se puede usar en investigaciones y publicaciones con mención de la fuente, y se pueden incluir muestras de registros. La respuesta no se refiere a la redistribución de los archivos completos, que siguen fuera del repositorio.
+
 | Fuente | Contenido | Condiciones | Incluida |
 |---|---|---|---|
-| [Servicio Nacional de Aduanas](https://www.aduana.cl/) | Operaciones de salida 2012–2026, tablas oficiales, códigos, clasificadores y correlaciones: 15 archivos anuales y 67 de referencia | Derechos reservados | No. `make descargar` los obtiene |
+| [Servicio Nacional de Aduanas](https://www.aduana.cl/) | Operaciones de salida 2012–2026, tablas oficiales, códigos, clasificadores y correlaciones: 15 archivos anuales y 67 de referencia | Uso permitido con mención de la fuente, según respondió al autor. Su sitio reserva los derechos | No. `make descargar` los obtiene |
 | [Banco Mundial](https://www.worldbank.org/en/research/commodity-markets), Commodity Price Data | Precios mensuales del cobre y de otros productos | CC BY 4.0 | Promedios anuales y precio mensual del cobre |
 | [Banco Central de Chile](https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_BDP/MN_BDP42/BP6M_IND_EXPORT_CR2018_B), Base de Datos Estadísticos | Índices de precio y de valor de exportaciones | Uso permitido con cita. Información propiedad del Banco Central | Series anuales |
 | Banco Central de Chile, [*Indicadores de Comercio Exterior*](https://si3.bcentral.cl/estadisticas/principal1/informes/se/comex/indicadores.html) | Cantidad exportada de concentrado de cobre, 2013–2020 | Se pueden reproducir fragmentos con mención de la fuente, el título y el autor | Sí, en `contraste/banco_central.csv`, transcrita de los PDF |
@@ -23,11 +25,11 @@ Todos los datos son públicos y se descargan sin costo. El repositorio no incluy
 - Banco Central de Chile. [*Indicadores de Comercio Exterior*](https://si3.bcentral.cl/estadisticas/principal1/informes/se/comex/indicadores.html), informes del cuarto trimestre de 2014 a 2020. Consulta del 29 de diciembre de 2026. `contraste/banco_central.csv` trae el enlace, el cuadro y la huella SHA-256 de cada PDF.
 - Comisión Chilena del Cobre. *Anuario de estadísticas del cobre y otros minerales*, ediciones 1999–2018 y 2005–2024, y *Mercado de concentrados e industria de fundiciones 2026*. Consulta del 29 de diciembre de 2026. `contraste/cochilco.csv` trae el enlace, el cuadro y la huella SHA-256 de cada PDF. La edición 2025 y su base de datos, consultadas el 31 de diciembre de 2026, solo comprueban esa serie.
 
-**Versión de los datos.** `manifest/descargas.csv` registra la dirección, la fecha de descarga, el tamaño y la huella SHA-256 de cada archivo. Aduanas reemplaza sus archivos cuando los corrige. Si una huella cambia, el proceso conserva ambas versiones y los resultados pueden variar.
+**Versión de los datos.** `manifest/descargas.csv` registra la dirección, la fecha de descarga, el tamaño y la huella SHA-256 de cada archivo. Aduanas publica dentro de los primeros diez días hábiles de cada mes y actualiza el archivo del año en curso. No actualiza de forma periódica los de años anteriores, aunque puede reemplazarlos. Si una huella cambia, el proceso conserva ambas versiones y los resultados pueden variar.
 
 **Licencias.** El código tiene licencia MIT. Los textos, las figuras y las tablas tienen los derechos reservados, y se pueden usar para verificar los resultados. Las [condiciones](../README.md#licencia-y-derechos-de-autor) están en el README.
 
-**Declaración para el artículo.** "Los datos de exportaciones son públicos y provienen del Servicio Nacional de Aduanas de Chile. Los archivos originales no se redistribuyen, porque su sitio reserva los derechos. El repositorio contiene el código que los descarga, la huella de cada archivo usado y las tablas agregadas."
+**Declaración para el artículo.** "Los datos de exportaciones son públicos y provienen del Servicio Nacional de Aduanas de Chile, que permite usarlos en publicaciones con mención de la fuente (comunicación personal, 31 de diciembre de 2026). Los archivos originales no se redistribuyen, porque su sitio reserva los derechos. El repositorio contiene el código que los descarga, la huella de cada archivo usado y las tablas agregadas."
 
 ## 2. Requisitos
 
