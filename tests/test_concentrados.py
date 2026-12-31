@@ -14,6 +14,13 @@ from expochile.informe import mm, numero, pct
 FIN = 2025
 PRECIOS = {(a, m): 100.0 for a in range(2012, 2027) for m in range(1, 13)}
 
+# Cobre fino que Chile exporta en concentrados, de 2012 a 2025, en miles de toneladas: hoja
+# "Tabla 8.14" de la base de datos del Anuario 2025 de Cochilco. Solo comprueba la serie usada.
+ANUARIO_2025 = [
+    2093.5, 2534.3, 2762.9, 2724.8, 2834.7, 2995.1, 3296.5,
+    3515.5, 3351.0, 3311.3, 2937.1, 3203.0, 3735.5, 3824.0,
+]  # fmt: skip
+
 
 def leer(ruta):
     """Filas con números. Los vacíos quedan como nulos y los textos, igual."""
@@ -307,6 +314,21 @@ def test_la_cantidad_del_banco_central_corresponde_a_su_tabla(anual, seccion):
     ]
     assert [f for f in frases if f not in seccion] == []
     assert bajas[0] == pytest.approx(bajas[1], abs=5e-4)  # "igual"
+
+
+def test_el_anuario_2025_confirma_la_serie_de_cochilco(seccion):
+    usada = {int(f["anio"]): f["cobre_fino_kt"] for f in leer(cli.CONTRASTE / "cochilco.csv")}
+    otra = dict(zip(range(2012, FIN + 1), ANUARIO_2025, strict=True))
+    assert otra[FIN] == usada[FIN]
+    alzas = [pct(serie[FIN] / serie[concentrados.INICIO] - 1) for serie in (usada, otra)]
+    assert alzas[0] == alzas[1]
+    distancia = max(abs(otra[a] / usada[a] - 1) for a in usada)
+    frases = [
+        f"trae {numero(usada[FIN])} miles de toneladas para {FIN}",
+        f"el alza entre 2013 y {FIN} también es de {alzas[0]}",
+        f"ningún año desde 2012 se aparta más de {pct(distancia, 1)} de la serie usada",
+    ]
+    assert [f for f in frases if f not in seccion] == []
 
 
 @pytest.mark.parametrize(
